@@ -12,20 +12,23 @@
 - 语法可视化：把变量、循环、数组等基础语法做成可交互的动画演示，帮助初学者理解每一行代码的执行过程。
 - 算法速懂卡：将算法拆成一句话讲清楚、适用场景、生活比喻、核心动作、算法小故事、C++ 最小模板和易错点，支持一键导出图片。
 - 算法可视化：支持递归、二分查找、排序、BFS、DFS、二叉树遍历、双指针、前缀和、差分、打家劫舍、LIS、背包 DP、并查集、最小生成树、最短路、拓扑排序、单调栈/队列和 Trie 树。
-- CSP-J/S 练习：选择题、阅读程序题和完善程序题，按年份组卷，整套提交后统一判分和解析，成绩自动存入个人记录。
-- 我的集训：查看教师按天布置的课程知识点、历年真题和东方博宜 OJ 题目链接；历年真题逐道提交，教师按题统一开放答案与解析。
-- 学习排行榜：查看刷题数和正确率排名，显示学生全名；CSP-J/S 练习与十天集训真题按小题统一统计，跨模块重复题只记录第一次有效提交，答题用时明显异常的数据自动排除。
-- 我的记录：查看自己历次 CSP 练习的成绩、用时和提交时间。
-- 错题集：自动收集做错的选择题，支持按题型筛选、回顾解析和重新作答。
+- **CSP-J/S 练习**按组别和年份提供选择题、阅读程序题、完善程序题。提交后可查看成绩和解析，题库包含 2026 年 CSP-J 试题。
+- **GESP 考级练习**按 C++ 级别和考期提供单选题、判断题、参考答案和解析。
+- **整卷任务与我的作业**汇总老师布置的任务。学生可逐题提交，解析在老师开放后按提交情况显示。
+- **我的集训**展示老师按天布置的知识点、真题和编程练习。真题逐道提交，答案与解析由老师按题开放。编程题链接至洛谷或东方博宜 OJ。
+- **学习排行榜**统计符合条件的 CSP-J/S、GESP 和集训作答，展示刷题数和正确率。跨模块按小题去重，采用第一次有效提交，并排除用时明显异常的记录。
+- **学习记录与错题本**可回顾练习成绩、用时、提交时间和错题解析，并重新作答。
 
 ### 老师端
 
 - 教学工具：算法教练、题目列表、选择题练习和 135 分钟课堂讲稿。
 - 课后反馈：填写上课日期（月视图日历）、主题、题号（可选）和课堂表现，一键生成面向家长的课评；每位老师可自定义课评风格规则；生成的课评可按学生保存为历史记录，并支持基于全部课评的 AI 阶段表现分析。
-- 学生记录：查看名下学生的练习记录、成绩统计，并可对单个学生发起 AI 学情分析。
-- 学习排行榜：查看名下学生的刷题数与正确率排名，支持按 CSP 组别、时间范围和班级筛选。
+- **整卷测评**可选取 CSP-J/S 或 GESP 试卷布置给学生，查看逐题提交、分项成绩和整卷记录，开放解析后供学生复盘。
+- **作业管理**可从 CSP-J/S、GESP 和 NOIP 题库按知识点选题，设置截止时间和同题练习锁定，跟踪提交并开放已交题目的解析。
+- **学生记录**支持查看名下学生的练习记录、成绩统计和 AI 学情分析，可导出 Markdown，导出时可排除整卷测评记录。
+- **学习排行榜**支持按 CSP 组别、GESP 级别、时间范围和班级筛选。
 - 学生管理：添加（单个/批量）、删除、重置密码、移交给其他老师。
-- 集训课程（管理员分配后可见）：查看和修改高阶组或进阶组十天集训的每日知识点、教学流程、GESP/CSP-J/S 历年选择/阅读/完善程序真题，以及通关线模板题和提高线迁移题；同一知识点共用课堂与真题，按学生掌握程度设置不同完成要求；可按学生或班级布置每天课程，查看逐题提交进度，并在全员提交后按题开放答案解析；东方博宜 OJ 题号仅作为外部提交链接。
+- **集训课程**由管理员分配给老师。老师可编辑高阶组或进阶组的十天课程，搭配 GESP/CSP-J/S 真题与分层编程练习，按学生或班级布置课程，查看逐题进度，并在全员提交后按题开放答案与解析。
 - 教师管理（仅管理员）：添加、删除老师、重置密码，以及分配或取消分配集训课程。
 
 ### 通用
@@ -69,12 +72,20 @@ server/                 Express 后端和 AI 接口
   public/panel.html     可嵌入 PPT 的独立教学面板
 web/                    Vue 前端
   src/components/       主要页面组件（登录、侧边栏、各功能模块）
-  src/data/             CSP 题库和题号索引
+  src/data/             CSP-J/S、GESP 题库及题号索引
   src/utils/            SSE 请求、鉴权工具和算法可视化逻辑
 knowledge/              算法知识库
 docker/                 Docker Compose、Dockerfile 和 Nginx 配置
 scripts/                CSP 题库导入脚本
 ```
+
+### GESP 试题来源
+
+考级练习使用仓库内的预生成题库，启动项目时可直接使用。[GESP 题库](web/src/data/gespPapers.js)
+
+本地题库维护资料包括 Gemini 根据原卷 PDF 转录的整卷 Markdown，文件名保留年份、月份和级别。一级至四级题源整理在 `sources/gesp/cpp/level-1/` 至 `sources/gesp/cpp/level-4/`，索引为 `sources/gesp/index.json`。每张完整试卷收录 15 道单选题和 10 道判断题。`sourceMarkdown` 记录题源的项目相对路径，`sourceFile` 记录原始 PDF 文件名。
+
+在备有本地题源并支持 `--level` 参数的维护版本中，可在项目根目录运行 `py -3 web/scripts/build_gesp_library.py --level 3` 单独重建三级题库。转录后的题面与答案应对照原卷确认。
 
 ## 本地运行
 
@@ -84,10 +95,9 @@ scripts/                CSP 题库导入脚本
 cd server
 cp .env.example .env
 npm install
-npm run dev
 ```
 
-在 `server/.env` 中填写：
+编辑 `server/.env`，填写模型服务的 API Key。首次配置时可参考下面的值，已有 `.env` 时直接编辑该文件。
 
 ```env
 DEEPSEEK_API_KEY=你的_API_Key
@@ -128,6 +138,8 @@ Windows PowerShell 可以使用：
 ```powershell
 Copy-Item .env.example .env
 ```
+
+配置完成后，在 `server` 目录运行 `npm run dev`。如需在本机使用代码调试，将 `CODE_RUNNER_MODE` 设为 `local`，并确认终端可找到 `g++`。
 
 数据库文件会在首次启动时自动创建在 `server/data/app.db`（WAL 模式），无需手动建表；旧版本升级时缺少的字段会自动迁移。
 
@@ -227,7 +239,20 @@ docker compose --env-file .env -f docker/docker-compose.yml up -d --build
 | `/api/practice/student/:id` | GET | 单个学生的记录（老师） |
 | `/api/practice/stats` | GET | 成绩统计（老师） |
 | `/api/practice/analyze` | POST | AI 学情分析，SSE |
-| `/api/leaderboard` | GET | CSP-J/S 练习与集训真题去重后的刷题数、正确率排行榜 |
+| `/api/leaderboard` | GET | 查询 CSP-J/S、GESP 和集训练习的刷题数、正确率排行榜 |
+
+### 整卷测评与作业
+
+| 接口 | 方法 | 用途 |
+| --- | --- | --- |
+| `/api/csp-papers/available` | GET | 查询可用于整卷测评的试卷 |
+| `/api/csp-papers/assignments` | GET / POST | 查询或布置整卷任务 |
+| `/api/csp-papers/assignments/:id/release` | POST | 开放整卷解析 |
+| `/api/csp-papers/student/assignments` | GET | 查询学生自己的整卷任务 |
+| `/api/homework/catalog` | GET | 筛选可供老师选用的作业题 |
+| `/api/homework/assignments` | GET / POST | 查询或布置作业 |
+| `/api/homework/assignments/:id/release` | POST | 开放作业解析 |
+| `/api/homework/student/assignments` | GET | 查询学生自己的作业 |
 
 ### 课后反馈
 
@@ -344,10 +369,13 @@ npm run test:debug-hint
 npm run test:debug-runner
 npm run test:coach
 npm run test:training-course
+npm run test:leaderboard
+npm run test:feedback
 
 cd ../web
 npm run test:problem-index
 npm run test:courseware-entry
+npm run test:gesp-practice
 npm run test:training-course
 npm run build
 ```
@@ -363,7 +391,7 @@ npm run build
 - AI 调试分析依赖模型服务的可用性和配置，模型不可用时不会影响本地编译与样例验证。
 - 规则守卫会在模型返回无效 JSON 或泄露过多时改用保守提示，因此极少数轮次的表达会比模型原回答简短。
 - Algorithm Coach v1.0 只负责思路训练，不自动判题，也不生成可提交代码。
-- 集训课程中的编程题只保存东方博宜 OJ 题号和跳转链接，不同步 OJ 提交记录、得分或代码。
+- 集训编程题通过洛谷和东方博宜 OJ 链接进入原平台，同步范围仅包含题号与链接。
 
 ## 安全约定
 
