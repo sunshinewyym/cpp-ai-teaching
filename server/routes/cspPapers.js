@@ -32,7 +32,7 @@ function normalizePaperType(value) {
 }
 
 function parseGespPaperKey(value) {
-  const match = /^gesp-cpp([2-8])-(20\d{2})-(0[36]|09|12)$/i.exec(String(value || '').trim());
+  const match = /^gesp-cpp([1-8])-(20\d{2})-(0[36]|09|12)$/i.exec(String(value || '').trim());
   if (!match) throw new Error('请选择有效的 GESP 试卷');
   return {
     levelNumber: Number(match[1]),
@@ -706,7 +706,7 @@ router.get('/available', auth, async (req, res, next) => {
     const bank = await loadQuestionBank();
     const gespKeys = new Set();
     for (const id of bank.keys()) {
-      const match = /^(gesp-cpp[2-8]-20\d{2}-(?:03|06|09|12))-(?:choice|judgment)-\d+$/i.exec(String(id));
+      const match = /^(gesp-cpp[1-8]-20\d{2}-(?:03|06|09|12))-(?:choice|judgment)-\d+$/i.exec(String(id));
       if (match) gespKeys.add(match[1].toLowerCase());
     }
     for (const paperKey of [...gespKeys].sort().reverse()) {

@@ -20,6 +20,15 @@
 
     <div class="fb-form">
       <div class="form-row">
+        <label for="feedback-course">课程类别</label>
+        <select id="feedback-course" v-model="courseType">
+          <option value="cpp">C++</option>
+          <option value="robotics">机器人</option>
+          <option value="graphical">图形化编程</option>
+          <option value="python">Python</option>
+        </select>
+      </div>
+      <div class="form-row">
         <label>学生</label>
         <div class="student-picker">
           <select v-model="selectedStudent">
@@ -64,13 +73,13 @@
 
       <div class="form-row">
         <label>上课主题</label>
-        <input v-model="topic" placeholder="例如：String 类、字符串应用" />
+        <input v-model="topic" :placeholder="topicPlaceholder" />
       </div>
-      <div class="form-row">
+      <div v-if="courseType === 'cpp'" class="form-row">
         <label>题号 <span class="optional-tag">（可选）</span></label>
         <input v-model="problemIds" placeholder="没有题号可留空；多个用逗号分隔，例如：1106,1111,1129" />
       </div>
-      <section v-if="selectedStudent" class="practice-material">
+      <section v-if="courseType === 'cpp' && selectedStudent" class="practice-material">
         <div class="practice-material-head">
           <div>
             <strong>当天做题记录</strong>
@@ -126,7 +135,7 @@
         <textarea
           v-model="performance"
           rows="6"
-          placeholder="描述学生表现。例如：ASCII 掌握清晰；统计单词个数思路清晰框架正确遍历不越界；习惯直接求助"
+          :placeholder="performancePlaceholder"
         ></textarea>
       </div>
       <button class="gen-btn" @click="generate" :disabled="generating || !topic || !performance">
@@ -202,14 +211,14 @@
     <div v-if="showAddStudent" class="modal-mask" @click.self="showAddStudent = false">
       <div class="modal">
         <h3>添加学生</h3>
-        <div class="field"><label>用户名</label><input v-model="addForm.username" placeholder="登录用户名" /></div>
-        <div class="field"><label>密码</label><input v-model="addForm.password" placeholder="默认 123456" /></div>
+        <div class="field"><label>用户名（可选）</label><input v-model="addForm.username" placeholder="仅学生需要登录主系统时填写" /></div>
+        <div class="field"><label>密码（可选）</label><input v-model="addForm.password" placeholder="仅学生需要登录主系统时填写" /></div>
         <div class="field"><label>姓名</label><input v-model="addForm.name" placeholder="学生真实姓名" /></div>
         <div class="field"><label>班级</label><input v-model="addForm.class_name" placeholder="如：六年级1班（可选）" /></div>
         <p v-if="addMsg" class="add-msg" :class="{ err: addIsErr }">{{ addMsg }}</p>
         <div class="modal-actions">
           <button @click="showAddStudent = false">取消</button>
-          <button class="btn-primary" @click="addStudent" :disabled="!addForm.username || !addForm.name || addingStudent">
+          <button class="btn-primary" @click="addStudent" :disabled="!addForm.name || addingStudent">
             {{ addingStudent ? '添加中……' : '确认添加' }}
           </button>
         </div>
@@ -220,8 +229,18 @@
 
 <script setup>
 import { ref, computed, onMounted, watch } from 'vue';
-import { authFetch } from '../utils/auth';
+import { feedbackFetch } from '../utils/feedbackAccess';
 
+const courseType = ref('cpp');
+const topicPlaceholder = computed(() => ({
+  cpp: '例如：String 类、字符串应用',
+  robotics: '例如：传感器与循线任务',
+  graphical: '例如：角色运动与条件判断',
+  python: '例如：列表与循环',
+})[courseType.value]);
+const performancePlaceholder = computed(() => courseType.value === 'cpp'
+  ? '描述学生表现，例如：思路清晰、能独立完成练习、遇到困难时如何处理'
+  : '描述课堂上实际观察到的操作、思考、合作及需要改进的地方');
 const date = ref('');
 const topic = ref('');
 const problemIds = ref('');
@@ -345,14 +364,14 @@ function openAddStudent() {
 }
 
 async function addStudent() {
-  if (!addForm.value.username || !addForm.value.name) return;
+  if (!addForm.value.name) return;
   addingStudent.value = true;
   addMsg.value = '';
   addIsErr.value = false;
   try {
-    const resp = await authFetch('/api/auth/students', {
+    const resp = await feedbackFetch('/api/feedback/students', {
       method: 'POST',
-      body: JSON.stringify({ ...addForm.value, password: addForm.value.password || '123456' }),
+      body: JSON.stringify(addForm.value),
     });
     const data = await resp.json();
     if (!resp.ok) throw new Error(data.error || '添加失败');
@@ -379,7 +398,8 @@ function toggleExpand(id) {
 
 async function loadStyle() {
   try {
-    const resp = await authFetch('/api/feedback/style');
+    const resp = await feedbackFetch(`/api/feedback/style?course_type=${courseType.value}`);
+    if (!resp.ok) throw new Error('读取风格设置失败');
     const data = await resp.json();
     defaultStyle.value = data.defaultStyle || '';
     styleText.value = data.style || '';
@@ -390,7 +410,8 @@ async function loadStyle() {
 
 async function loadStudents() {
   try {
-    const resp = await authFetch('/api/auth/students');
+    const resp = await feedbackFetch('/api/feedback/students');
+    if (!resp.ok) throw new Error('读取学生失败');
     students.value = await resp.json();
   } catch (e) {
     students.value = [];
@@ -409,11 +430,16 @@ async function loadPracticeSummary() {
     practiceSummaryError.value = '';
     return;
   }
+  if (courseType.value !== 'cpp') {
+    practiceSummary.value = null;
+    practiceSummaryError.value = '';
+    return;
+  }
   practiceSummaryLoading.value = true;
   practiceSummaryError.value = '';
   try {
     const query = new URLSearchParams({ student_id: selectedStudent.value, date: dateKey.value });
-    const resp = await authFetch(`/api/feedback/practice-summary?${query.toString()}`);
+    const resp = await feedbackFetch(`/api/feedback/practice-summary?${query.toString()}`);
     const data = await resp.json();
     if (!resp.ok) throw new Error(data.error || '读取当天做题记录失败');
     practiceSummary.value = data;
@@ -429,7 +455,7 @@ async function saveStyle() {
   savingStyle.value = true;
   styleMsg.value = '';
   try {
-    const resp = await authFetch('/api/feedback/style', { method: 'PUT', body: JSON.stringify({ style: styleText.value }) });
+    const resp = await feedbackFetch('/api/feedback/style', { method: 'PUT', body: JSON.stringify({ style: styleText.value, course_type: courseType.value }) });
     if (!resp.ok) throw new Error();
     styleMsg.value = '已保存 ✓';
     setTimeout(() => (styleMsg.value = ''), 2500);
@@ -452,9 +478,10 @@ async function generate() {
   copied.value = false;
   savedMsg.value = '';
   try {
-    const resp = await authFetch('/api/feedback/generate', {
+    const resp = await feedbackFetch('/api/feedback/generate', {
       method: 'POST',
       body: JSON.stringify({
+        course_type: courseType.value,
         date: date.value,
         date_key: dateKey.value,
         student_id: selectedStudent.value || '',
@@ -480,9 +507,10 @@ async function saveRecord() {
   savingRecord.value = true;
   savedMsg.value = '';
   try {
-    const resp = await authFetch('/api/feedback/save', {
+    const resp = await feedbackFetch('/api/feedback/save', {
       method: 'POST',
       body: JSON.stringify({
+        course_type: courseType.value,
         student_id: selectedStudent.value,
         date: date.value,
         topic: topic.value,
@@ -512,7 +540,8 @@ async function loadHistory() {
   analysis.value = '';
   analysisError.value = '';
   try {
-    const resp = await authFetch(`/api/feedback/history?student_id=${selectedStudent.value}`);
+    const query = new URLSearchParams({ student_id: selectedStudent.value, course_type: courseType.value });
+    const resp = await feedbackFetch(`/api/feedback/history?${query}`);
     const data = await resp.json();
     historyRecords.value = data.records || [];
   } catch (e) {
@@ -524,7 +553,7 @@ async function loadHistory() {
 async function deleteRecord(id) {
   if (!confirm('确定删除这条课评记录吗？')) return;
   try {
-    const resp = await authFetch(`/api/feedback/history/${id}`, { method: 'DELETE' });
+    const resp = await feedbackFetch(`/api/feedback/history/${id}`, { method: 'DELETE' });
     if (!resp.ok) throw new Error();
     loadHistory();
   } catch (e) {
@@ -538,9 +567,9 @@ async function analyzeStudent() {
   analysis.value = '';
   analysisError.value = '';
   try {
-    const resp = await authFetch('/api/feedback/analyze-student', {
+    const resp = await feedbackFetch('/api/feedback/analyze-student', {
       method: 'POST',
-      body: JSON.stringify({ student_id: selectedStudent.value }),
+      body: JSON.stringify({ student_id: selectedStudent.value, course_type: courseType.value }),
     });
     if (!resp.ok || !resp.body) {
       const data = await resp.json().catch(() => ({}));
@@ -595,6 +624,18 @@ watch(selectedStudent, () => {
   loadPracticeSummary();
 });
 watch(dateKey, loadPracticeSummary);
+watch(courseType, () => {
+  topic.value = '';
+  performance.value = '';
+  problemIds.value = '';
+  result.value = '';
+  analysis.value = '';
+  styleText.value = '';
+  defaultStyle.value = '';
+  loadStyle();
+  loadHistory();
+  loadPracticeSummary();
+});
 onMounted(() => {
   loadStyle();
   loadStudents();

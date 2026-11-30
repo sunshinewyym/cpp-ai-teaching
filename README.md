@@ -13,10 +13,10 @@
 - 算法速懂卡：将算法拆成一句话讲清楚、适用场景、生活比喻、核心动作、算法小故事、C++ 最小模板和易错点，支持一键导出图片。
 - 算法可视化：支持递归、二分查找、排序、BFS、DFS、二叉树遍历、双指针、前缀和、差分、打家劫舍、LIS、背包 DP、并查集、最小生成树、最短路、拓扑排序、单调栈/队列和 Trie 树。
 - **CSP-J/S 练习**按组别和年份提供选择题、阅读程序题、完善程序题。提交后可查看成绩和解析，题库包含 2026 年 CSP-J 试题。
-- **GESP 考级练习**按 C++ 级别和考期提供单选题、判断题、参考答案和解析。
+- **GESP 考级练习**按 C++ 一级至八级和考期提供单选题、判断题、参考答案和解析。
 - **整卷任务与我的作业**汇总老师布置的任务。学生可逐题提交，解析在老师开放后按提交情况显示。
 - **我的集训**展示老师按天布置的知识点、真题和编程练习。真题逐道提交，答案与解析由老师按题开放。编程题链接至洛谷或东方博宜 OJ。
-- **学习排行榜**统计符合条件的 CSP-J/S、GESP 和集训作答，展示刷题数和正确率。跨模块按小题去重，采用第一次有效提交，并排除用时明显异常的记录。
+- **学习排行榜**统计符合条件的 CSP-J/S、GESP 和集训作答，展示刷题数和正确率。跨模块按小题去重，采用第一次有效提交。
 - **学习记录与错题本**可回顾练习成绩、用时、提交时间和错题解析，并重新作答。
 
 ### 老师端
@@ -83,9 +83,9 @@ scripts/                CSP 题库导入脚本
 
 考级练习使用仓库内的预生成题库，启动项目时可直接使用。[GESP 题库](web/src/data/gespPapers.js)
 
-本地题库维护资料包括 Gemini 根据原卷 PDF 转录的整卷 Markdown，文件名保留年份、月份和级别。一级至四级题源整理在 `sources/gesp/cpp/level-1/` 至 `sources/gesp/cpp/level-4/`，索引为 `sources/gesp/index.json`。每张完整试卷收录 15 道单选题和 10 道判断题。`sourceMarkdown` 记录题源的项目相对路径，`sourceFile` 记录原始 PDF 文件名。
+一级至四级题源包含 Gemini 根据原卷 PDF 转录的整卷 Markdown，文件名保留年份、月份和级别。每张完整试卷收录 15 道单选题和 10 道判断题。`sourceMarkdown` 记录题源的项目相对路径，`sourceFile` 记录原始 PDF 文件名。[题源索引](sources/gesp/index.json)
 
-在备有本地题源并支持 `--level` 参数的维护版本中，可在项目根目录运行 `py -3 web/scripts/build_gesp_library.py --level 3` 单独重建三级题库。转录后的题面与答案应对照原卷确认。
+安装 `pdfplumber`、`pypdfium2` 和 `Pillow` 后，可在项目根目录运行 `py -3 web/scripts/build_gesp_library.py --level 3` 重建三级题库。转录后的题面与答案应对照原卷确认。
 
 ## 本地运行
 
@@ -264,6 +264,8 @@ docker compose --env-file .env -f docker/docker-compose.yml up -d --build
 | `/api/feedback/history` | GET | 获取某学生的历史课评 |
 | `/api/feedback/history/:id` | DELETE | 删除一条历史课评 |
 | `/api/feedback/analyze-student` | POST | 基于全部课评的阶段表现分析，SSE |
+| `/api/feedback/access-links` | POST | 创建老师的课后反馈专属链接（管理员） |
+| `/api/feedback/access-links/:id` | DELETE | 撤销专属链接及其会话（管理员） |
 
 ### AI 教学工具
 
@@ -303,7 +305,9 @@ docker compose --env-file .env -f docker/docker-compose.yml up -d --build
 
 ### 课后反馈说明
 
-老师在「课后反馈」页面填写上课日期、主题、题号（可选）和课堂表现后，系统会先按题号抓取东方博宜 OJ 的题目名称（正文中不出现数字题号），再结合老师自定义的风格规则流式生成课评。每位老师的风格规则保存在自己的账号下，留空时使用系统默认模板。生成的课评可以按学生保存为历史记录，「AI 阶段表现分析」会读取该学生全部历史课评，按时间线总结阶段总评、进步轨迹、持续薄弱点和下阶段建议。
+老师在「课后反馈」页面填写上课日期、主题和课堂表现后，系统结合自定义风格规则生成课评。C++ 课程可填写东方博宜 OJ 题号，系统会查询题目名称，并可引用学生当天的客观题练习记录。生成的课评可保存到学生档案，「AI 阶段表现分析」会读取所选课程类别的历史课评，总结进步、薄弱点和下阶段建议。
+
+课后反馈支持 C++、机器人、图形化编程和 Python，按课程类别保存风格规则并查询历史。管理员可通过上述接口创建专属链接，老师打开链接后进入 `/feedback/` 使用课后反馈。启用专属链接前，请设置自定义 `JWT_SECRET`，并可通过 `PUBLIC_BASE_URL` 为生成的链接指定站点地址。
 
 ### 选择题练习说明
 
@@ -371,11 +375,13 @@ npm run test:coach
 npm run test:training-course
 npm run test:leaderboard
 npm run test:feedback
+node feedbackPortal.test.js
 
 cd ../web
 npm run test:problem-index
 npm run test:courseware-entry
 npm run test:gesp-practice
+npm run test:gesp-source-review
 npm run test:training-course
 npm run build
 ```

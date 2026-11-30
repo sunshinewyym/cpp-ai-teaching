@@ -220,6 +220,10 @@ if (!paperAssignmentColumns.some(column => column.name === 'paper_key')) {
 
 // 数据修正：CSP-J 2024 完善程序第 1 题第 4 小问的系统答案为 C。
 // 该迁移同时修正已经提交的整卷记录，保证历史分数与新题库一致。
+// 空数据库也会执行下方迁移，因此先创建迁移所查询的关联字段。
+if (!db.prepare('PRAGMA table_info(practice_records)').all().some(column => column.name === 'paper_submission_id')) {
+  db.exec('ALTER TABLE practice_records ADD COLUMN paper_submission_id INTEGER');
+}
 db.exec(`
   CREATE TABLE IF NOT EXISTS app_migrations (
     name TEXT PRIMARY KEY,
@@ -327,6 +331,34 @@ db.exec(`
     content TEXT NOT NULL,
     created_at TEXT DEFAULT (datetime('now','localtime'))
   )
+`);
+
+const feedbackRecordColumns = db.prepare('PRAGMA table_info(feedback_records)').all();
+if (!feedbackRecordColumns.some(column => column.name === 'course_type')) {
+  db.exec("ALTER TABLE feedback_records ADD COLUMN course_type TEXT NOT NULL DEFAULT 'cpp'");
+}
+
+db.exec(`
+  CREATE TABLE IF NOT EXISTS feedback_styles (
+    teacher_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    course_type TEXT NOT NULL,
+    style TEXT NOT NULL DEFAULT '',
+    PRIMARY KEY (teacher_id, course_type)
+  );
+  CREATE TABLE IF NOT EXISTS feedback_access_links (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    teacher_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    token_hash TEXT NOT NULL UNIQUE,
+    expires_at TEXT NOT NULL,
+    revoked_at TEXT,
+    created_at TEXT NOT NULL DEFAULT (datetime('now'))
+  );
+  CREATE TABLE IF NOT EXISTS feedback_ai_usage (
+    teacher_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    day TEXT NOT NULL,
+    count INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (teacher_id, day)
+  );
 `);
 
 // 迁移：如果旧表缺少新字段，自动添加（必须在建索引之前）

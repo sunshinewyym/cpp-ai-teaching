@@ -10,6 +10,10 @@ function auth(req, res, next) {
   const token = header.slice(7);
   try {
     const payload = jwt.verify(token, JWT_SECRET);
+    // Feedback invitation sessions are intentionally limited to /api/feedback.
+    if (payload.scope === 'feedback') {
+      return res.status(403).json({ error: '该链接仅可访问课后反馈' });
+    }
     req.user = payload;
     next();
   } catch (err) {

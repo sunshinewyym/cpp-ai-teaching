@@ -1,5 +1,10 @@
 <template>
-  <LoginPanel v-if="!isLoggedIn" @login-success="onLoginSuccess" />
+  <ClassFeedback v-if="isFeedbackPortal && feedbackReady" />
+  <main v-else-if="isFeedbackPortal" class="feedback-portal-gate">
+    <h1>课后反馈</h1>
+    <p>{{ feedbackAccessError || '正在验证教师专属链接……' }}</p>
+  </main>
+  <LoginPanel v-else-if="!isLoggedIn" @login-success="onLoginSuccess" />
   <div v-else class="app-container" :class="{ 'courseware-compact': coursewareCompact }">
     <Sidebar
       v-if="!coursewareCompact"
@@ -107,7 +112,7 @@
 
       <CspPractice v-else-if="activeTool === 'csp-practice'" />
 
-      <GespPractice v-else-if="activeTool === 'gesp-practice'" />
+      <GespPractice v-else-if="activeTool === 'gesp-practice'" :initial-paper="linkedGespPaper" />
 
       <Leaderboard v-else-if="activeTool === 'leaderboard'" />
 
@@ -349,6 +354,7 @@ import AlgorithmVisualizer from './components/AlgorithmVisualizer.vue';
 import SyntaxVisualizer from './components/SyntaxVisualizer.vue';
 import CspPractice from './components/CspPractice.vue';
 import GespPractice from './components/GespPractice.vue';
+import { gespPapers } from './data/gespPapers';
 import Leaderboard from './components/Leaderboard.vue';
 import ProblemList from './components/ProblemList.vue';
 import PromptButtons from './components/PromptButtons.vue';
@@ -359,6 +365,7 @@ import TeacherDashboard from './components/TeacherDashboard.vue';
 import StudentManage from './components/StudentManage.vue';
 import TeacherManage from './components/TeacherManage.vue';
 import ClassFeedback from './components/ClassFeedback.vue';
+import { isFeedbackPortal, initializeFeedbackAccess } from './utils/feedbackAccess';
 import TrainingCourse from './components/TrainingCourse.vue';
 import StudentTraining from './components/StudentTraining.vue';
 import CspPaperAssignments from './components/CspPaperAssignments.vue';
@@ -386,7 +393,12 @@ marked.setOptions({
   breaks: true,
 });
 
-const activeTool = ref('chat');
+const paperLink = /^#gesp-cpp([1-8])-(\d{4}-\d{2})$/.exec(window.location.hash);
+const linkedGespPaper = paperLink ? gespPapers[`GESP-${paperLink[1]}`]?.[paperLink[2]] : null;
+const defaultTool = 'gesp-practice';
+const activeTool = ref(defaultTool);
+const feedbackReady = ref(false);
+const feedbackAccessError = ref('');
 const courseTopic = ref('');
 const loading = ref(false);
 const result = ref('');
@@ -485,7 +497,7 @@ function switchTool(tool) {
 }
 
 function onLoginSuccess() {
-  activeTool.value = 'chat';
+  activeTool.value = defaultTool;
   initializeCourseware();
 }
 
@@ -496,7 +508,7 @@ function handleLogout() {
   coursewareMessage.value = '';
   coursewareEntry.value = null;
   clearCoursewareQuery();
-  activeTool.value = 'chat';
+  activeTool.value = defaultTool;
 }
 
 const algorithmCardSections = computed(() => {
@@ -607,7 +619,7 @@ function leaveCourseware() {
   coursewareView.value = '';
   coursewareMessage.value = '';
   coursewareEntry.value = null;
-  activeTool.value = 'chat';
+  activeTool.value = defaultTool;
   clearCoursewareQuery();
 }
 
@@ -674,6 +686,12 @@ async function initializeCourseware() {
   }
 }
 onMounted(() => {
+  if (isFeedbackPortal) {
+    initializeFeedbackAccess()
+      .then(() => { feedbackReady.value = true; })
+      .catch((error) => { feedbackAccessError.value = error.message || '教师链接无法使用'; });
+    return;
+  }
   loadNewsTips();
   initializeCourseware();
 });
@@ -1193,6 +1211,8 @@ async function requestDebugAnalysis() {
 </script>
 
 <style>
+.feedback-portal-gate { min-height: 100vh; display: grid; place-content: center; text-align: center; gap: 12px; padding: 24px; color: #334155; background: #f7f9fc; }
+.feedback-portal-gate h1 { margin: 0; color: #4338ca; }
 * {
   margin: 0;
   padding: 0;

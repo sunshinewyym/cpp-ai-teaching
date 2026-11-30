@@ -212,10 +212,8 @@ onMounted(async () => {
     const data = await response.json();
     if (isTeacher.value) {
       hasTrainingCourse.value = response.ok && data.hasAccess === true;
-      if (hasTrainingCourse.value) selectTool('training-course', 'competition');
     } else {
       hasStudentTraining.value = response.ok && data.hasAccess === true;
-      if (hasStudentTraining.value) selectTool('student-training', 'competition');
     }
   } catch {
     if (isTeacher.value) hasTrainingCourse.value = false;

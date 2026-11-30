@@ -1,5 +1,5 @@
 function trainingRecordMeta(questionId) {
-  const gesp = /^gesp-cpp([2-8])-(\d{4})-(\d{2})-(choice|judgment)-\d+$/i.exec(questionId);
+  const gesp = /^gesp-cpp([1-8])-(\d{4})-(\d{2})-(choice|judgment)-\d+$/i.exec(questionId);
   if (gesp) {
     return {
       level: `GESP-${gesp[1]}`,

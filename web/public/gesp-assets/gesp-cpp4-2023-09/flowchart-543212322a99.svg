@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 506" width="510" height="506" role="img" aria-labelledby="title">
+  <title id="title">流程图：从 m=1、n=1 开始，根据 m*n 是否大于 20 更新 m，每轮 n 加 1，直到 n 大于 5 时输出 m。</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#475569"/>
+    </marker>
+  </defs>
+  <g fill="none" stroke="#475569" stroke-width="1.7" marker-end="url(#arrow)">
+    <path d="M235 44V66"/><path d="M235 100V123"/>
+    <path d="M167 156H95V207"/><path d="M303 156H375V207"/>
+    <path d="M95 242V266H235V282"/><path d="M375 242V266H235V282"/>
+    <path d="M235 317V335"/><path d="M296 363H468V113H235V123"/>
+    <path d="M235 391V415"/><path d="M235 449V465"/>
+  </g>
+  <g fill="#f4f7fb" stroke="#526781" stroke-width="1.5">
+    <rect x="189" y="10" width="92" height="34" rx="17"/>
+    <rect x="159" y="66" width="152" height="34"/>
+    <path d="M235 123L303 156L235 189L167 156Z"/>
+    <rect x="38" y="207" width="114" height="35"/><rect x="313" y="207" width="124" height="35"/>
+    <rect x="175" y="282" width="120" height="35"/><path d="M235 335L296 363L235 391L174 363Z"/>
+    <path d="M193 415H287L277 449H183Z"/><rect x="189" y="465" width="92" height="34" rx="17"/>
+  </g>
+  <g text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#25374d">
+    <text x="235" y="27">开始</text><text x="235" y="83">m=1, n=1</text>
+    <text x="235" y="156">m*n &gt; 20</text><text x="117" y="145">是</text><text x="355" y="145">否</text>
+    <text x="95" y="224">m = m-2</text><text x="375" y="224">m = 2*m+1</text>
+    <text x="235" y="299">n = n+1</text><text x="235" y="363">n &gt; 5</text>
+    <text x="381" y="352">否</text><text x="251" y="403">是</text>
+    <text x="235" y="432">输出 m</text><text x="235" y="482">结束</text>
+  </g>
+</svg>

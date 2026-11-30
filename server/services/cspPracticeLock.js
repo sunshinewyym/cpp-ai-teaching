@@ -10,7 +10,7 @@ function isCspPracticeLevel(level) {
 }
 
 function isGespPracticeLevel(level) {
-  return /^GESP(?:-[2-8])?$/i.test(String(level || '').trim());
+  return /^GESP(?:-[1-8])?$/i.test(String(level || '').trim());
 }
 
 function isCspPracticeQuestionId(questionId) {
@@ -18,7 +18,7 @@ function isCspPracticeQuestionId(questionId) {
 }
 
 function isGespPracticeQuestionId(questionId) {
-  return /^gesp-cpp[2-8]-20\d{2}-(?:03|06|09|12)-(?:choice|judgment)-\d+$/i.test(String(questionId || ''));
+  return /^gesp-cpp[1-8]-20\d{2}-(?:03|06|09|12)-(?:choice|judgment)-\d+$/i.test(String(questionId || ''));
 }
 
 function getPendingCspPaper(userId, role = 'student', paperType = 'CSP') {
@@ -42,8 +42,8 @@ function questionMatchesLevel(questionId, level) {
   if (normalized === 'NOIP') return /^noip-\d{4}-(?:reading|completion)-\d+(?:-|$)/i.test(value);
   if (normalized === 'CSP-J') return /^(?:csp-j-)?\d{4}-(?:choice|reading|completion)-\d+(?:-|$)/i.test(value);
   if (normalized === 'CSP-S') return /^csp-s-\d{4}-(?:choice|reading|completion)-\d+(?:-|$)/i.test(value);
-  if (normalized === 'GESP') return /^gesp-cpp[2-8]-20\d{2}-(?:03|06|09|12)-(?:choice|judgment)-\d+(?:-|$)$/i.test(value);
-  const gesp = /^GESP-([2-8])$/i.exec(normalized);
+  if (normalized === 'GESP') return /^gesp-cpp[1-8]-20\d{2}-(?:03|06|09|12)-(?:choice|judgment)-\d+(?:-|$)$/i.test(value);
+  const gesp = /^GESP-([1-8])$/i.exec(normalized);
   return gesp ? new RegExp(`^gesp-cpp${gesp[1]}-20\\d{2}-(?:03|06|09|12)-(?:choice|judgment)-\\d+(?:-|$)$`, 'i').test(value) : false;
 }
 

@@ -1,12 +1,33 @@
 const express = require('express');
 const axios = require('axios');
+const crypto = require('node:crypto');
+const bcrypt = require('bcryptjs');
+const jwt = require('jsonwebtoken');
 const db = require('../db');
-const { auth, requireTeacher } = require('../middleware/auth');
+const { auth, requireTeacher, requireAdmin, JWT_SECRET } = require('../middleware/auth');
+const { feedbackAccess } = require('../middleware/feedbackAccess');
 const { chatStream } = require('../services/deepseek');
 const { loadQuestionBank } = require('../training/questionBank');
 const { buildTrainingPracticeRecordFromSubmission } = require('../training/trainingRecord');
 
 const router = express.Router();
+const COURSE_NAMES = Object.freeze({ cpp: 'C++', robotics: '机器人', graphical: '图形化编程', python: 'Python' });
+const GENERAL_STYLE = `【输出模板】\n家长您好，以下是本次课堂内容分享：\n\n上课时间：{日期}\n✨上课主题：{主题}\n🎯课程目标：\n1、{目标1}\n2、{目标2}\n\n📌 课堂情况反馈\n【课程知识点】：{根据本节课素材概括，不补写未提供的学习事实}\n【课堂表现】：\n· {学生的具体表现}\n【后续建议】：{针对课堂表现的一条可执行建议}\n\n语气亲切、具体、客观；缺少事实时不要编造。`;
+
+function courseTypeOf(value) {
+  return Object.hasOwn(COURSE_NAMES, value) ? value : 'cpp';
+}
+
+function feedbackAiQuota(req, res, next) {
+  if (!req.user.feedback_link_id) return next();
+  const limit = Math.max(1, Number(process.env.FEEDBACK_DAILY_LIMIT) || 50);
+  const day = new Date().toISOString().slice(0, 10);
+  const current = db.prepare('SELECT count FROM feedback_ai_usage WHERE teacher_id = ? AND day = ?').get(req.user.id, day);
+  if ((current?.count || 0) >= limit) return res.status(429).json({ error: '今日生成次数已用完，请联系管理员' });
+  db.prepare(`INSERT INTO feedback_ai_usage (teacher_id, day, count) VALUES (?, ?, 1)
+    ON CONFLICT(teacher_id, day) DO UPDATE SET count = count + 1`).run(req.user.id, day);
+  next();
+}
 
 // 默认课评风格规则（从「课评自动生成」规则提炼，老师可在页面上覆盖）
 const DEFAULT_STYLE = `【输出模板】
@@ -412,14 +433,105 @@ function relaySSE(upstream, res) {
   });
 }
 
-// 读取当前老师的课评风格规则
-router.get('/style', auth, requireTeacher, (req, res) => {
-  const row = db.prepare('SELECT feedback_style FROM users WHERE id = ?').get(req.user.id);
-  res.json({ style: row?.feedback_style || '', defaultStyle: DEFAULT_STYLE });
+// 管理员为外部老师创建专属免注册链接；返回的原始密钥只展示一次。
+router.post('/access-links', auth, requireAdmin, (req, res) => {
+  if (JWT_SECRET === 'csp-teaching-secret-key-change-in-production') {
+    return res.status(503).json({ error: '请先在服务器环境中设置独立的 JWT_SECRET' });
+  }
+  const name = String(req.body.name || '').trim();
+  const existingTeacherId = Number(req.body.teacher_id);
+  const days = Math.min(365, Math.max(1, Number(req.body.days) || 90));
+  if (!existingTeacherId && (!name || name.length > 60)) {
+    return res.status(400).json({ error: '请提供教师姓名（不超过 60 字）或已有教师 ID' });
+  }
+  if (existingTeacherId) {
+    const teacher = db.prepare("SELECT id FROM users WHERE id = ? AND role = 'teacher'").get(existingTeacherId);
+    if (!teacher) return res.status(404).json({ error: '教师不存在' });
+  }
+  const token = crypto.randomBytes(32).toString('base64url');
+  const tokenHash = crypto.createHash('sha256').update(token).digest('hex');
+  const expiresAt = new Date(Date.now() + days * 86400000).toISOString().slice(0, 19).replace('T', ' ');
+  let teacherId = existingTeacherId;
+  db.exec('BEGIN');
+  try {
+    if (!teacherId) {
+      const username = `feedback_${crypto.randomBytes(12).toString('hex')}`;
+      const passwordHash = bcrypt.hashSync(crypto.randomBytes(32).toString('hex'), 10);
+      const row = db.prepare("INSERT INTO users (username, password_hash, name, role, is_admin, created_by) VALUES (?, ?, ?, 'teacher', 0, ?)")
+        .run(username, passwordHash, name, req.user.id);
+      teacherId = Number(row.lastInsertRowid);
+    }
+    const row = db.prepare('INSERT INTO feedback_access_links (teacher_id, token_hash, expires_at) VALUES (?, ?, ?)')
+      .run(teacherId, tokenHash, expiresAt);
+    db.exec('COMMIT');
+    const path = `/feedback/#access=${token}`;
+    const base = String(process.env.PUBLIC_BASE_URL || '').trim().replace(/\/+$/, '');
+    res.json({ id: Number(row.lastInsertRowid), teacher_id: teacherId, expires_at: expiresAt, url: base ? `${base}${path}` : path });
+  } catch (error) {
+    db.exec('ROLLBACK');
+    res.status(500).json({ error: '创建专属链接失败' });
+  }
+});
+
+router.delete('/access-links/:id', auth, requireAdmin, (req, res) => {
+  const result = db.prepare("UPDATE feedback_access_links SET revoked_at = datetime('now') WHERE id = ? AND revoked_at IS NULL")
+    .run(req.params.id);
+  res.status(result.changes ? 200 : 404).json({ message: result.changes ? '已撤销' : '链接不存在或已撤销' });
+});
+
+router.post('/access', (req, res) => {
+  if (JWT_SECRET === 'csp-teaching-secret-key-change-in-production') {
+    return res.status(503).json({ error: '服务器尚未配置安全密钥' });
+  }
+  const token = String(req.body.token || '');
+  if (!/^[A-Za-z0-9_-]{40,60}$/.test(token)) return res.status(401).json({ error: '教师链接无效' });
+  const tokenHash = crypto.createHash('sha256').update(token).digest('hex');
+  const link = db.prepare(`SELECT l.id, l.teacher_id, l.expires_at, u.name
+    FROM feedback_access_links l JOIN users u ON u.id = l.teacher_id AND u.role = 'teacher'
+    WHERE l.token_hash = ? AND l.revoked_at IS NULL AND l.expires_at > datetime('now')`).get(tokenHash);
+  if (!link) return res.status(401).json({ error: '教师链接已过期或已撤销' });
+  const session = jwt.sign({ id: link.teacher_id, link_id: link.id, scope: 'feedback' }, JWT_SECRET, { expiresIn: '7d' });
+  res.json({ token: session, teacher: { id: link.teacher_id, name: link.name } });
+});
+
+router.get('/me', feedbackAccess, (req, res) => {
+  res.json({ teacher: { id: req.user.id, name: req.user.name || '' } });
+});
+
+router.get('/students', feedbackAccess, requireTeacher, (req, res) => {
+  const rows = req.user.is_admin
+    ? db.prepare("SELECT id, username, name, class_name FROM users WHERE role = 'student' ORDER BY class_name, name").all()
+    : db.prepare("SELECT id, username, name, class_name FROM users WHERE role = 'student' AND created_by = ? ORDER BY class_name, name").all(req.user.id);
+  res.json(rows);
+});
+
+router.post('/students', feedbackAccess, requireTeacher, (req, res) => {
+  const name = String(req.body.name || '').trim();
+  const username = String(req.body.username || '').trim() || `feedback_student_${crypto.randomBytes(10).toString('hex')}`;
+  const password = String(req.body.password || '').trim() || crypto.randomBytes(24).toString('hex');
+  const className = String(req.body.class_name || '').trim();
+  if (!name || name.length > 80 || username.length > 80 || className.length > 80) {
+    return res.status(400).json({ error: '请填写学生姓名（各字段不超过 80 字）' });
+  }
+  try {
+    const row = db.prepare("INSERT INTO users (username, password_hash, name, class_name, role, created_by) VALUES (?, ?, ?, ?, 'student', ?)")
+      .run(username, bcrypt.hashSync(password, 10), name, className, req.user.id);
+    res.json({ id: Number(row.lastInsertRowid), username, name, class_name: className });
+  } catch (error) {
+    res.status(409).json({ error: '用户名已存在，请更换' });
+  }
+});
+
+// 读取当前老师、当前课程的课评风格规则。
+router.get('/style', feedbackAccess, requireTeacher, (req, res) => {
+  const courseType = courseTypeOf(req.query.course_type);
+  const row = db.prepare('SELECT style FROM feedback_styles WHERE teacher_id = ? AND course_type = ?').get(req.user.id, courseType);
+  const legacy = courseType === 'cpp' ? db.prepare('SELECT feedback_style FROM users WHERE id = ?').get(req.user.id)?.feedback_style : '';
+  res.json({ style: row?.style ?? legacy ?? '', defaultStyle: courseType === 'cpp' ? DEFAULT_STYLE : GENERAL_STYLE });
 });
 
 // 读取学生当天的客观题训练表现，供课后反馈预览和 AI 生成使用。
-router.get('/practice-summary', auth, requireTeacher, async (req, res) => {
+router.get('/practice-summary', feedbackAccess, requireTeacher, async (req, res) => {
   const studentId = String(req.query.student_id || '').trim();
   const dateKey = String(req.query.date || '').trim();
   if (!studentId || !isDateKey(dateKey)) {
@@ -435,16 +547,19 @@ router.get('/practice-summary', auth, requireTeacher, async (req, res) => {
 });
 
 // 保存当前老师的课评风格规则
-router.put('/style', auth, requireTeacher, (req, res) => {
+router.put('/style', feedbackAccess, requireTeacher, (req, res) => {
   const { style } = req.body;
-  if (typeof style !== 'string') return res.status(400).json({ error: '参数错误' });
-  db.prepare('UPDATE users SET feedback_style = ? WHERE id = ?').run(style, req.user.id);
+  if (typeof style !== 'string' || style.length > 10000) return res.status(400).json({ error: '风格规则不正确或过长' });
+  const courseType = courseTypeOf(req.body.course_type);
+  db.prepare(`INSERT INTO feedback_styles (teacher_id, course_type, style) VALUES (?, ?, ?)
+    ON CONFLICT(teacher_id, course_type) DO UPDATE SET style = excluded.style`).run(req.user.id, courseType, style);
   res.json({ message: '已保存' });
 });
 
 // 生成课后反馈（SSE 流式）
-router.post('/generate', auth, requireTeacher, async (req, res) => {
+router.post('/generate', feedbackAccess, requireTeacher, feedbackAiQuota, async (req, res) => {
   const {
+    course_type: requestedCourseType,
     date,
     date_key: dateKey,
     student_id: studentId,
@@ -456,13 +571,15 @@ router.post('/generate', auth, requireTeacher, async (req, res) => {
   if (!topic || !performance) {
     return res.status(400).json({ error: '请填写上课主题和课堂表现' });
   }
+  const courseType = courseTypeOf(requestedCourseType);
+  const courseName = COURSE_NAMES[courseType];
 
   let student = null;
   let practiceSummary = emptyPracticeSummary(isDateKey(dateKey) ? dateKey : '');
   if (studentId) {
     student = getOwnedStudent(req.user, studentId);
     if (!student) return res.status(403).json({ error: '学生不存在或无权限' });
-    if (isDateKey(dateKey)) {
+    if (courseType === 'cpp' && isDateKey(dateKey)) {
       try {
         practiceSummary = await buildDailyPracticeSummary(student.id, dateKey);
       } catch (error) {
@@ -470,9 +587,11 @@ router.post('/generate', auth, requireTeacher, async (req, res) => {
       }
     }
   }
-  const practiceMaterial = formatPracticeMaterial(practiceSummary);
+  const practiceMaterial = courseType === 'cpp'
+    ? formatPracticeMaterial(practiceSummary)
+    : '该课程尚未关联自动训练记录。只根据教师输入的事实撰写，不推断没有提供的学生表现。';
 
-  const ids = String(problemIds || '')
+  const ids = (courseType === 'cpp' ? String(problemIds || '') : '')
     .split(/[,，、\s]+/)
     .map((s) => s.trim())
     .filter(Boolean);
@@ -494,11 +613,30 @@ router.post('/generate', auth, requireTeacher, async (req, res) => {
         .join('\n')
     : '（本次未提供题号）';
 
-  const styleRules = (style && style.trim()) || DEFAULT_STYLE;
+  const savedStyle = db.prepare('SELECT style FROM feedback_styles WHERE teacher_id = ? AND course_type = ?')
+    .get(req.user.id, courseType);
+  const legacyStyle = courseType === 'cpp'
+    ? db.prepare('SELECT feedback_style FROM users WHERE id = ?').get(req.user.id)?.feedback_style
+    : '';
+  const styleRules = (style && style.trim()) || (savedStyle ? savedStyle.style : legacyStyle)
+    || (courseType === 'cpp' ? DEFAULT_STYLE : GENERAL_STYLE);
+  const sampleTopic = {
+    cpp: 'GESP 二级 · 最大公约数与最小公倍数',
+    robotics: '机器人 · 传感器与循线',
+    graphical: '图形化编程 · 角色运动与条件判断',
+    python: 'Python · 列表与循环',
+  }[courseType];
+  const samplePerformance = courseType === 'cpp'
+    ? '· 子希在《最大公约数》一题中思路清晰，能独立写出辗转相除循环，基础很扎实 👍\n· 在《最小公倍数》一题中能套用公式 a*b/gcd 求解，慢慢上道了。'
+    : '· 子希能根据课堂要求完成动手练习，遇到困难时愿意尝试调整，逐渐形成了检查结果的习惯。';
+  const sampleSuggestion = courseType === 'cpp'
+    ? '建议写完代码先用样例跑一遍验证边界，遇到死循环时用 cout 打印中间变量自行定位。'
+    : '建议下节课先独立复述操作步骤，再用一个小练习巩固今天的重点。';
 
-  const prompt = `你是一位经验丰富的少儿编程 / 信息学奥赛（C++）老师，现在要为家长写一段课堂反馈（课评）。
+  const prompt = `你是一位经验丰富的${courseName}课程老师，现在要为家长写一段课堂反馈（课评）。只能依据本次提供的课程和课堂素材，不要混入其他学科的术语。
 
 本次课堂信息：
+- 课程类别：${courseName}
 - 上课时间：${date || '今天'}
 - 上课主题：${topic}
 - 题号与题目名称对照：
@@ -528,17 +666,16 @@ ${styleRules}
 家长您好，以下是本次课堂内容分享：
 
 上课时间：7月21日
-✨上课主题：GESP 二级 · 最大公约数与最小公倍数
+✨上课主题：${sampleTopic}
 🎯课程目标：
-1、掌握辗转相除法求最大公约数
-2、学会用公式推导最小公倍数
+1、理解本课的核心知识
+2、完成对应的课堂练习
 
 📌 课堂情况反馈
-【课程知识点】：本节课重点训练辗转相除法的原理与实现，并延伸到最小公倍数的求解，为后续数论与递归建立操作基础。
+【课程知识点】：本节课围绕课堂主题学习相关知识与操作方法，具体内容以教师提供的素材为准。
 【课堂表现】：
-· 子希在《最大公约数》一题中思路清晰，能独立写出辗转相除循环，基础很扎实 👍
-· 在《最小公倍数》一题中能套用公式 a*b/gcd 求解，慢慢上道了。
-【后续建议】：建议写完代码先用样例跑一遍验证边界，遇到死循环时用 cout 打印中间变量自行定位。
+${samplePerformance}
+【后续建议】：${sampleSuggestion}
 
 现在请严格按上述格式输出本次课评正文：`;
 
@@ -562,8 +699,9 @@ ${styleRules}
 });
 
 // 保存课评到学生历史记录
-router.post('/save', auth, requireTeacher, (req, res) => {
+router.post('/save', feedbackAccess, requireTeacher, (req, res) => {
   const { student_id, date, topic, problem_ids, performance, content } = req.body;
+  const courseType = courseTypeOf(req.body.course_type);
   if (!student_id || !content) {
     return res.status(400).json({ error: '请先选择学生并生成课评' });
   }
@@ -571,28 +709,29 @@ router.post('/save', auth, requireTeacher, (req, res) => {
   if (!student) return res.status(403).json({ error: '学生不存在或无权限' });
   const result = db
     .prepare(
-      'INSERT INTO feedback_records (teacher_id, student_id, date, topic, problem_ids, performance, content) VALUES (?, ?, ?, ?, ?, ?, ?)'
+      'INSERT INTO feedback_records (teacher_id, student_id, date, topic, problem_ids, performance, content, course_type) VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
     )
-    .run(req.user.id, student_id, date || '', topic || '', problem_ids || '', performance || '', content);
+    .run(req.user.id, student_id, date || '', topic || '', problem_ids || '', performance || '', content, courseType);
   res.json({ id: Number(result.lastInsertRowid), message: '已保存到历史记录' });
 });
 
 // 获取某学生的历史课评
-router.get('/history', auth, requireTeacher, (req, res) => {
+router.get('/history', feedbackAccess, requireTeacher, (req, res) => {
   const { student_id } = req.query;
+  const courseType = courseTypeOf(req.query.course_type);
   if (!student_id) return res.status(400).json({ error: '缺少 student_id' });
   const student = getOwnedStudent(req.user, student_id);
   if (!student) return res.status(403).json({ error: '学生不存在或无权限' });
   const records = db
     .prepare(
-      'SELECT fr.*, u.name AS teacher_name FROM feedback_records fr JOIN users u ON fr.teacher_id = u.id WHERE fr.student_id = ? ORDER BY fr.created_at DESC, fr.id DESC'
+      'SELECT fr.*, u.name AS teacher_name FROM feedback_records fr JOIN users u ON fr.teacher_id = u.id WHERE fr.student_id = ? AND fr.course_type = ? ORDER BY fr.created_at DESC, fr.id DESC'
     )
-    .all(student_id);
+    .all(student_id, courseType);
   res.json({ student, records });
 });
 
 // 删除某条历史课评
-router.delete('/history/:id', auth, requireTeacher, (req, res) => {
+router.delete('/history/:id', feedbackAccess, requireTeacher, (req, res) => {
   const row = db.prepare('SELECT * FROM feedback_records WHERE id = ?').get(req.params.id);
   if (!row) return res.status(404).json({ error: '记录不存在' });
   if (!req.user.is_admin && row.teacher_id !== req.user.id) {
@@ -603,21 +742,22 @@ router.delete('/history/:id', auth, requireTeacher, (req, res) => {
 });
 
 // AI 阶段表现分析（SSE 流式）
-router.post('/analyze-student', auth, requireTeacher, async (req, res) => {
+router.post('/analyze-student', feedbackAccess, requireTeacher, feedbackAiQuota, async (req, res) => {
   const { student_id } = req.body;
+  const courseType = courseTypeOf(req.body.course_type);
   if (!student_id) return res.status(400).json({ error: '缺少 student_id' });
   const student = getOwnedStudent(req.user, student_id);
   if (!student) return res.status(403).json({ error: '学生不存在或无权限' });
   const records = db
-    .prepare('SELECT * FROM feedback_records WHERE student_id = ? ORDER BY created_at ASC, id ASC')
-    .all(student_id);
+    .prepare('SELECT * FROM feedback_records WHERE student_id = ? AND course_type = ? ORDER BY created_at ASC, id ASC')
+    .all(student_id, courseType);
   if (!records.length) return res.status(400).json({ error: '该学生还没有课评记录，无法分析' });
 
   const timeline = records
     .map((r, i) => `【第 ${i + 1} 次｜${r.date || (r.created_at || '').slice(5, 16)}｜主题：${r.topic || '未填写'}】\n${r.content}`)
     .join('\n\n');
 
-  const prompt = `你是一位经验丰富的少儿编程 / 信息学奥赛（C++）老师。下面是学生「${student.name}」历次课堂反馈（课评）记录，按时间先后排列。请基于这些记录，写一段面向家长的阶段性表现分析。
+  const prompt = `你是一位经验丰富的${COURSE_NAMES[courseType]}课程老师。下面是学生「${student.name}」在该课程中的历次课堂反馈（课评）记录，按时间先后排列。请基于这些记录，写一段面向家长的阶段性表现分析。
 
 学生：${student.name}${student.class_name ? `（${student.class_name}）` : ''}
 共有 ${records.length} 次课评记录：

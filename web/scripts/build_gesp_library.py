@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the GESP objective-question library from the source PDFs.
+"""Build the GESP objective library from indexed Markdown and the other levels' PDFs.
 
 Only the single-choice and true/false sections are imported. Programming
 sections are intentionally ignored. This is kept as a repeatable importer so
@@ -8,6 +8,7 @@ the remaining GESP papers can be refreshed without hand editing the data file.
 
 from __future__ import annotations
 
+import argparse
 import io
 import json
 import os
@@ -17,10 +18,10 @@ import sys
 import unicodedata
 from pathlib import Path
 
-import pypdf
 import pdfplumber
 import pypdfium2 as pdfium
 from PIL import Image, ImageEnhance
+from gesp_markdown import markdown_objectives
 
 
 ROOT = Path(r"C:\Users\sunsh\WorkBuddy\20260412143556")
@@ -1334,12 +1335,6 @@ int main() {
         },
     },
 })
-JUDGMENT_ITEM_OVERRIDES.update({
-    ("gesp-cpp2-2023-06", 8): {
-        "question": "++和==都是 C++语言的运算符，但+=不是。",
-    },
-})
-
 # PDF_OPTION_FIX_2023_12_13: restore the complete stem, code block and options from the PDF.
 CHOICE_ITEM_OVERRIDES.update({
     ("gesp-cpp7-2023-12", 13): {
@@ -1405,6 +1400,9 @@ for (int i = 1; i < 10; i++) {
 }
 
 JUDGMENT_ITEM_OVERRIDES.update({
+    ("gesp-cpp2-2023-06", 8): {
+        "question": "++和==都是 C++语言的运算符，但+=不是。",
+    },
     ("gesp-cpp4-2024-06", 8): {"tags": ["多层循环语句", "数组"], "question": "在下面这个程序里，a[i][j] 和一个普通的整型变量一样使用。（ ）\n\n```cpp\n#include <iostream>\nusing namespace std;\nint main()\n{\n    int a[10][10] = {0};\n    for (int i = 0; i < 10; i++)\n        for (int j = 0; j < 10; j++)\n        {\n            if (i == 3)\n                a[i][j] = 1;\n        }\n}\n```"},
 })
 JUDGMENT_ITEM_OVERRIDES.update({
@@ -1507,6 +1505,36 @@ def apply_question_text_overrides(paper_id: str, items: list[dict], question_typ
         exact_type = "choice" if key == ("gesp-cpp3-2023-09", 2) else "judgment"
         if exact is not None and exact_type == question_type:
             item["question"] = exact
+
+
+CHOICE_ITEM_OVERRIDES.update({
+    ("gesp-cpp4-2026-09", 1): {"tags": ["指针与引用"]},
+    ("gesp-cpp4-2026-09", 2): {"tags": ["指针与引用"]},
+    ("gesp-cpp4-2026-09", 3): {"tags": ["数组", "指针与引用"]},
+    ("gesp-cpp4-2026-09", 4): {"tags": ["数组", "函数", "指针与引用"]},
+    ("gesp-cpp4-2026-09", 5): {"tags": ["函数", "指针与引用"]},
+    ("gesp-cpp4-2026-09", 6): {"tags": ["结构体", "函数", "指针与引用"]},
+    ("gesp-cpp4-2026-09", 9): {"tags": ["递推", "函数"]},
+    ("gesp-cpp4-2026-09", 10): {"tags": ["排序算法", "结构体"]},
+    ("gesp-cpp4-2026-09", 11): {"tags": ["排序算法", "数组"]},
+    ("gesp-cpp4-2026-09", 12): {"tags": ["复杂度分析", "多层循环语句"]},
+    ("gesp-cpp4-2026-09", 13): {"tags": ["文件操作", "字符串"]},
+    ("gesp-cpp4-2026-09", 14): {"tags": ["异常处理"]},
+    ("gesp-cpp4-2026-09", 15): {"tags": ["排序算法", "分支与循环"]},
+})
+
+JUDGMENT_ITEM_OVERRIDES.update({
+    ("gesp-cpp4-2026-09", 1): {"tags": ["指针与引用"]},
+    ("gesp-cpp4-2026-09", 2): {"tags": ["函数"]},
+    ("gesp-cpp4-2026-09", 3): {"tags": ["数组", "指针与引用"]},
+    ("gesp-cpp4-2026-09", 4): {"tags": ["函数"]},
+    ("gesp-cpp4-2026-09", 5): {"tags": ["结构体"]},
+    ("gesp-cpp4-2026-09", 6): {"tags": ["排序算法", "数组"]},
+    ("gesp-cpp4-2026-09", 7): {"tags": ["递推", "函数"]},
+    ("gesp-cpp4-2026-09", 8): {"tags": ["复杂度分析", "多层循环语句"]},
+    ("gesp-cpp4-2026-09", 9): {"tags": ["文件操作"]},
+    ("gesp-cpp4-2026-09", 10): {"tags": ["异常处理"]},
+})
 
 
 def apply_judgment_item_overrides(paper_id: str, items: list[dict]) -> None:
@@ -2020,35 +2048,91 @@ def explanation(question_id: str) -> str:
         )
     return value
 
-def build():
-    papers: dict[str, dict] = {f"GESP-{level}": {} for level in range(2, 9)}
-    errors = []
-    count = 0
-    for level in range(2, 9):
-        folder = next(p for p in ROOT.iterdir() if p.is_dir() and p.name.startswith(f"GESP_C++{level}"))
-        for pdf in sorted(folder.glob("*.pdf")):
-            try:
-                reader = pypdf.PdfReader(str(pdf))
-                answer_text = "\n".join(page.extract_text() or "" for page in reader.pages)
-                text = all_text(pdf)
-                year, month, parsed_level = parse_header(pdf.name)
-                if parsed_level != level:
-                    raise ValueError("level mismatch")
-                choice_key = choice_answers(answer_text)
-                choices = parse_choice_items(text)
-                judgments = parse_judgment_items(text)
-                judgment_key = parse_judgment_answers(answer_text)
-                if judgment_key is None:
-                    judgment_key = vector_judgment_answers(pdf)
-                if judgment_key is None:
-                    # Old PDFs encode √/× as vector glyphs. The importer will
-                    # fail loudly until a vector decoder is added for that file.
-                    raise ValueError("judgment answer row is vector-only")
-                paper_id = f"gesp-cpp{level}-{year}-{month:02d}"
-                apply_choice_item_overrides(paper_id, choices)
-                apply_judgment_item_overrides(paper_id, judgments)
-                if paper_id == "gesp-cpp2-2026-06":
-                    choices[11]["question"] = """如下数字图形在执行后续的 C++ 代码时，输入 `10` 输出：
+def apply_verified_corrections(papers: dict, only_level: int | None = None) -> None:
+    """Keep hand-checked PDF repairs when rebuilding the generated library."""
+    questions = {
+        q["id"]: q
+        for sessions in papers.values()
+        for paper in sessions.values()
+        for section in paper["sections"].values()
+        for q in section["questions"]
+    }
+    scripts = Path(__file__).resolve().parent
+    confirmed = json.loads((scripts / "gesp_verified_corrections.json").read_text(encoding="utf-8"))
+    disputed = json.loads((scripts / "gesp_source_disputes.json").read_text(encoding="utf-8"))
+    indexed_papers = {
+        paper["id"] for level in ("GESP-2", "GESP-3") for paper in papers[level].values()
+        if "sourceMarkdown" in paper
+    }
+    for question_id, fix in {**confirmed, **disputed}.items():
+        if only_level is not None and not question_id.startswith(f"gesp-cpp{only_level}-"):
+            continue
+        q = questions[question_id]
+        if question_id.rsplit("-", 2)[0] in indexed_papers:
+            if "answer" in fix and q["answer"] != fix["answer"]:
+                raise ValueError(f"{question_id}: verified explanation disagrees with Markdown answer")
+            q["explanation"] = re.sub(r"(?:因此)?应选 ([A-D])。$", r"因此应选 \1。", fix["explanation"])
+            if question_id in disputed:
+                q["sourceReview"] = {"status": "needs-confirmation", "issue": fix["issue"]}
+            continue
+        if "question" in fix:
+            q["question"] = fix["question"]
+        for old, new in fix.get("replace", []):
+            if new and new in q["question"]:
+                continue
+            if old in q["question"]:
+                q["question"] = q["question"].replace(old, new, 1)
+            else:
+                raise ValueError(f"{question_id}: source replacement no longer matches")
+        if "copyCodeFrom" in fix:
+            related = questions[fix["copyCodeFrom"]]
+            code = "\n\n".join(re.findall(r"```cpp\n[\s\S]*?```", related["question"]))
+            if not code:
+                raise ValueError(f"{question_id}: related code missing")
+            if code not in q["question"]:
+                q["question"] += f"\n\n关联代码（原卷上一题）：\n\n{code}"
+        extra = fix.get("append", "")
+        if extra and extra not in q["question"]:
+            q["question"] += extra
+        q["options"].update(fix.get("options", {}))
+        if "answer" in fix:
+            q["answer"] = fix["answer"]
+        q["explanation"] = re.sub(r"(?:因此)?应选 ([A-D])。$", r"因此应选 \1。", fix["explanation"])
+        if question_id in disputed:
+            q["sourceReview"] = {"status": "needs-confirmation", "issue": fix["issue"]}
+
+
+def build_paper(pdf: Path, level: int, markdown_sources: dict) -> dict:
+    year, month, parsed_level = parse_header(pdf.name)
+    if parsed_level != level:
+        raise ValueError("level mismatch")
+    paper_id = f"gesp-cpp{level}-{year}-{month:02d}"
+    if paper_id in markdown_sources:
+        source_path = Path(__file__).resolve().parents[2] / markdown_sources[paper_id]
+        choices, choice_key, judgments, judgment_key = markdown_objectives(source_path, paper_id)
+        for items, overrides in ((choices, CHOICE_ITEM_OVERRIDES), (judgments, JUDGMENT_ITEM_OVERRIDES)):
+            for item in items:
+                tags = overrides.get((paper_id, item["number"]), {}).get("tags")
+                if tags:
+                    item["tags"] = tags
+    else:
+        import pypdf
+
+        reader = pypdf.PdfReader(str(pdf))
+        answer_text = "\n".join(page.extract_text() or "" for page in reader.pages)
+        text = all_text(pdf)
+        choice_key = choice_answers(answer_text)
+        choices = parse_choice_items(text)
+        judgments = parse_judgment_items(text)
+        judgment_key = parse_judgment_answers(answer_text)
+        if judgment_key is None:
+            judgment_key = vector_judgment_answers(pdf)
+        if judgment_key is None:
+            raise ValueError("judgment answer row is vector-only")
+        apply_choice_item_overrides(paper_id, choices)
+        apply_judgment_item_overrides(paper_id, judgments)
+    if paper_id == "gesp-cpp2-2026-06" and paper_id not in markdown_sources:
+        choices[11]["question"] = """如下数字图形在执行后续的 C++ 代码时，输入 `10` 输出：
 
 ```text
 1 1 1 1 1 1 1 1 1 1
@@ -2077,47 +2161,83 @@ for (int i = 1; i < N + 1; i++) {
     cout << endl;
 }
 ```"""
-                choice_questions = []
-                for item, answer in zip(choices, choice_key):
-                    option_text = item["options"].get(answer, "")
-                    # Wrong options often deliberately name unrelated algorithms.
-                    # Only the stem and official answer should influence tags.
-                    tags = item.get("tags") or tags_for(item["question"] + " " + option_text, level, "choice")
-                    choice_questions.append({
-                        "id": f"{paper_id}-choice-{item['number']}", "number": item["number"],
-                        "question": item["question"], "options": item["options"], "answer": answer,
-                        "tags": tags, "explanation": explanation(f"{paper_id}-choice-{item['number']}"),
-                    })
-                judgment_questions = []
-                for item, answer in zip(judgments, judgment_key):
-                    option_text = "正确" if answer == "A" else "错误"
-                    tags = item.get("tags") or tags_for(item["question"], level, "judgment")
-                    judgment_questions.append({
-                        "id": f"{paper_id}-judgment-{item['number']}", "number": item["number"],
-                        "question": item["question"], "options": {"A": "正确", "B": "错误"}, "answer": answer,
-                        "tags": tags, "explanation": explanation(f"{paper_id}-judgment-{item['number']}"),
-                    })
-                papers[f"GESP-{level}"][f"{year}-{month:02d}"] = {
-                    "id": paper_id, "language": "C++", "level": level, "year": year, "month": month,
-                    "session": f"{year}-{month:02d}", "title": f"{year}年{month}月 GESP C++ {level}级",
-                    "sourceFile": pdf.name,
-                    "sections": {
-                        "choice": {"label": "单选题", "scorePerQuestion": 2, "questions": choice_questions},
-                        "judgment": {"label": "判断题", "scorePerQuestion": 2, "questions": judgment_questions},
-                    },
-                }
+    choice_questions = []
+    for item, answer in zip(choices, choice_key):
+        option_text = item["options"].get(answer, "")
+        # Wrong options often deliberately name unrelated algorithms.
+        # Only the stem and official answer should influence tags.
+        tags = item.get("tags") or tags_for(item["question"] + " " + option_text, level, "choice")
+        choice_questions.append({
+            "id": f"{paper_id}-choice-{item['number']}", "number": item["number"],
+            "question": item["question"], "options": item["options"], "answer": answer,
+            "tags": tags, "explanation": explanation(f"{paper_id}-choice-{item['number']}"),
+        })
+    judgment_questions = []
+    for item, answer in zip(judgments, judgment_key):
+        option_text = "正确" if answer == "A" else "错误"
+        tags = item.get("tags") or tags_for(item["question"], level, "judgment")
+        judgment_questions.append({
+            "id": f"{paper_id}-judgment-{item['number']}", "number": item["number"],
+            "question": item["question"], "options": {"A": "正确", "B": "错误"}, "answer": answer,
+            "tags": tags, "explanation": explanation(f"{paper_id}-judgment-{item['number']}"),
+        })
+    sources = {"sourceFile": pdf.name}
+    if paper_id in markdown_sources:
+        sources["sourceMarkdown"] = markdown_sources[paper_id]
+    return {
+        "id": paper_id, "language": "C++", "level": level, "year": year, "month": month,
+        "session": f"{year}-{month:02d}", "title": f"{year}年{month}月 GESP C++ {level}级",
+        **sources,
+        "sections": {
+            "choice": {"label": "单选题", "scorePerQuestion": 2, "questions": choice_questions},
+            "judgment": {"label": "判断题", "scorePerQuestion": 2, "questions": judgment_questions},
+        },
+    }
+
+
+def build(only_level: int | None = None):
+    index = Path(__file__).resolve().parents[2] / "sources" / "gesp" / "index.json"
+    markdown_sources = json.loads(index.read_text(encoding="utf-8"))
+    levels = [only_level] if only_level is not None else range(1, 9)
+    if only_level is not None:
+        before = OUT.read_text(encoding="utf-8")
+        prefix, marker, current = before.partition("export const gespPapers = ")
+        if not marker:
+            raise ValueError(f"missing GESP export in {OUT}")
+        papers, end = json.JSONDecoder().raw_decode(current)
+    else:
+        papers = {f"GESP-{level}": {} for level in levels}
+    errors = []
+    count = 0
+    for level in levels:
+        if level in (1, 2, 3, 4):
+            files = [Path(source).with_suffix(".pdf") for key, source in markdown_sources.items()
+                     if key.startswith(f"gesp-cpp{level}-")]
+        else:
+            folder = next(p for p in ROOT.iterdir() if p.is_dir() and p.name.startswith(f"GESP_C++{level}"))
+            files = sorted(folder.glob("*.pdf"))
+        if not files:
+            raise ValueError(f"no source papers for level {level}")
+        papers[f"GESP-{level}"] = {}
+        for pdf in files:
+            try:
+                paper = build_paper(pdf, level, markdown_sources)
+                papers[f"GESP-{level}"][paper["session"]] = paper
                 count += 25
-                OCR_CACHE_PATH.write_text(
-                    json.dumps(OCR_CACHE, ensure_ascii=False, indent=2), encoding="utf-8"
-                )
+                if "sourceMarkdown" not in paper:
+                    OCR_CACHE_PATH.write_text(
+                        json.dumps(OCR_CACHE, ensure_ascii=False, indent=2), encoding="utf-8"
+                    )
             except Exception as exc:
                 errors.append(f"{pdf}: {exc}")
     if errors:
         raise SystemExit("\n".join(errors))
-    OCR_CACHE_PATH.write_text(
-        json.dumps(OCR_CACHE, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
+    apply_verified_corrections(papers, only_level)
     payload = json.dumps(papers, ensure_ascii=False, indent=2)
+    if only_level is not None:
+        OUT.write_text(prefix + marker + payload + current[end:], encoding="utf-8")
+        print(f"generated {count} objective questions across {len(papers[f'GESP-{only_level}'])} level-{only_level} papers")
+        return
     output = """const explain = (answer, answerText, detail, tip, pitfall) => detail;\n\nexport const gespPapers = """ + payload + ";\n\n""" + """
 export function listGespQuestions() {
   return Object.entries(gespPapers).flatMap(([level, sessions]) =>
@@ -2150,4 +2270,6 @@ export function findGespQuestion(id) {
 
 
 if __name__ == "__main__":
-    build()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--level", type=int, choices=range(1, 9), help="rebuild only this level in the current library")
+    build(parser.parse_args().level)

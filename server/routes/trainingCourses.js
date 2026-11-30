@@ -38,7 +38,7 @@ function cleanSession(value) {
   };
 }
 
-const choiceQuestionPattern = /^(?:\d{4}-choice-\d+|gesp-cpp[2-8]-\d{4}-\d{2}-(?:choice|judgment)-\d+|csp-s-\d{4}-choice-\d+)$/i;
+const choiceQuestionPattern = /^(?:\d{4}-choice-\d+|gesp-cpp[1-8]-\d{4}-\d{2}-(?:choice|judgment)-\d+|csp-s-\d{4}-choice-\d+)$/i;
 const readingQuestionPattern = /^(?:\d{4}-reading-\d+|csp-s-\d{4}-reading-\d+)$/i;
 const completionQuestionPattern = /^(?:\d{4}-completion-\d+|csp-s-\d{4}-completion-\d+)$/i;
 

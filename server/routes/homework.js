@@ -33,7 +33,7 @@ function parseQuestionIds(value) {
   return uniqueStrings(parseJson(value, []));
 }
 function questionMeta(id) {
-  let match = /^gesp-cpp([2-8])-(\d{4})-(\d{2})-(choice|judgment)-(\d+)$/i.exec(id);
+  let match = /^gesp-cpp([1-8])-(\d{4})-(\d{2})-(choice|judgment)-(\d+)$/i.exec(id);
   if (match) {
     return {
       source: 'GESP', level: `GESP-${match[1]}`, year: Number(match[2]), session: `${match[2]}-${match[3]}`,

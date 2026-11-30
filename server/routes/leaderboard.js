@@ -26,7 +26,7 @@ function levelCode(value) {
 
 function trainingLevelCode(questionId) {
   if (/^csp-s-\d{4}-/i.test(String(questionId || ''))) return 'S';
-  const match = /^gesp-cpp([2-8])-/i.exec(String(questionId || ''));
+  const match = /^gesp-cpp([1-8])-/i.exec(String(questionId || ''));
   return match ? `GESP-${match[1]}` : 'J';
 }
 

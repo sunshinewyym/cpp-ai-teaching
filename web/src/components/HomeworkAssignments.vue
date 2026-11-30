@@ -61,7 +61,7 @@ const catalog = ref([]); const tags = ref([]); const students = ref([]); const a
 const selectedQuestionIds = ref([]); const selectedStudentIds = ref([]);
 const form = ref({ title: '', deadline: '', lockPractice: true });
 const filters = ref({ level: 'all', year: 'all', type: 'all', tag: 'all', keyword: '' });
-const gespLevels = ['GESP-2', 'GESP-3', 'GESP-4', 'GESP-5', 'GESP-6', 'GESP-7', 'GESP-8'];
+const gespLevels = ['GESP-1', 'GESP-2', 'GESP-3', 'GESP-4', 'GESP-5', 'GESP-6', 'GESP-7', 'GESP-8'];
 const years = ref([]);
 const yearsByLevel = ref({});
 let catalogRequest = 0;

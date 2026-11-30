@@ -1,5 +1,49 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import { gespPapers, listGespQuestions } from '../src/data/gespPapers.js';
+import { renderCspMarkdown } from '../src/utils/cspMarkdown.js';
+
+const sourceDisputes = JSON.parse(fs.readFileSync(new URL('./gesp_source_disputes.json', import.meta.url), 'utf8'));
+
+const projectRoot = new URL('../../', import.meta.url);
+const markdownSources = JSON.parse(fs.readFileSync(new URL('sources/gesp/index.json', projectRoot), 'utf8'));
+for (const [id, file] of Object.entries(markdownSources)) {
+  assert.ok(fs.statSync(new URL(file, projectRoot)).isFile(), `${id} 的 Markdown 题源缺失`);
+  const [, level] = /^gesp-cpp([1-8])-20\d{2}-\d{2}$/u.exec(id);
+  const paper = gespPapers[`GESP-${level}`]?.[id.slice(-7)];
+  assert.ok(paper, `${id} 未导入`);
+  assert.deepEqual(Object.keys(paper.sections).sort(), ['choice', 'judgment']);
+  const markdown = fs.readFileSync(new URL(file, projectRoot), 'utf8');
+  const objective = markdown.split(/^#{2,3} [^\r\n]*?编程题 *(?=[（(]|\r?$)/mu)[0];
+  const answerRows = objective.split(/\r?\n/u).filter(line => /^\| *(?:\*\*)?答案(?:\*\*)? *\|/u.test(line));
+  assert.equal(answerRows.length, 2, `${id} 必须包含两张客观题答案表`);
+  for (const [index, type] of ['choice', 'judgment'].entries()) {
+    const entries = answerRows[index].split('|').slice(2, -1)
+      .map(cell => cell.replace(/<[^>]+>|[\s*$]/gu, ''));
+    const key = type === 'choice' ? entries : entries.map(symbol => {
+      if (['√', '✓', '\\checkmark', '\\surd'].includes(symbol)) return 'A';
+      if (['×', '✗', '\\times'].includes(symbol)) return 'B';
+      assert.fail(`${id} 判断答案符号异常 ${symbol}`);
+    });
+    const { questions, scorePerQuestion } = paper.sections[type];
+    assert.equal(scorePerQuestion, 2, `${id} ${type} 每题应为 2 分`);
+    assert.equal(key.length, type === 'choice' ? 15 : 10);
+    assert.deepEqual(questions.map(q => q.answer), key, `${id} ${type} 判分答案与 Markdown 不一致`);
+    questions.forEach((q, i) => {
+      assert.equal(q.id, `${id}-${type}-${i + 1}`);
+      assert.equal(q.number, i + 1);
+      assert.ok(q.question.trim(), `${q.id} 缺少题干`);
+      assert.deepEqual(Object.keys(q.options), type === 'choice' ? ['A', 'B', 'C', 'D'] : ['A', 'B']);
+      assert.ok(Object.values(q.options).every(value => value.trim()), `${q.id} 存在空选项`);
+      assert.doesNotMatch(q.question, /(?:\*+答案|[-*] \[[xX]\]|[（(]\s*\**[✓√×✗]\**\s*[)）])/u);
+    });
+  }
+}
+for (const sessions of Object.values(gespPapers)) {
+  for (const paper of Object.values(sessions)) {
+    assert.equal(paper.sourceMarkdown, markdownSources[paper.id], `${paper.id} 的 Markdown 题源索引不一致`);
+  }
+}
 
 const paper = gespPapers['GESP-2']?.['2026-06'];
 assert.ok(paper, '缺少 GESP C++ 二级 2026-06 试卷');
@@ -13,8 +57,38 @@ assert.equal(choice.map(q => q.answer).join(''), 'CBDCBBAAADABDBA', '单选题�
 assert.equal(judgment.map(q => q.answer).join(''), 'AAAABBBAAA', '判断题官方答案不一致');
 
 const questions = [...choice, ...judgment];
+const septemberLevel2 = gespPapers['GESP-2']?.['2026-09'];
+assert.ok(septemberLevel2, '缺少 GESP C++ 二级 2026-09 试卷');
+assert.equal(septemberLevel2.sections.choice.questions.map(q => q.answer).join(''), 'CBADACBDBDDCAAA');
+assert.equal(septemberLevel2.sections.judgment.questions.map(q => q.answer).join(''), 'AABBBABABB');
+const september = gespPapers['GESP-4']['2026-09'];
+assert.deepEqual(Object.keys(september.sections).sort(), ['choice', 'judgment']);
+for (const [type, answerKey] of [['choice', 'CBBCADCCCCBDBCA'], ['judgment', 'ABABABABAB']]) {
+  const section = september.sections[type];
+  assert.equal(section.scorePerQuestion, 2);
+  assert.equal(section.questions.map(q => q.answer).join(''), answerKey, `2026-09 四级 ${type} 原卷答案`);
+  section.questions.forEach((q, i) => {
+    assert.equal(q.number, i + 1);
+    assert.equal(q.id, `gesp-cpp4-2026-09-${type}-${i + 1}`);
+    assert.deepEqual(Object.keys(q.options), type === 'choice' ? ['A', 'B', 'C', 'D'] : ['A', 'B']);
+  });
+}
+assert.match(september.sections.choice.questions[12].question, /```text\nBlue Sky\n```/u);
+assert.match(september.sections.choice.questions[14].question, /\n {16}changed = _+;\n {12}\}/u);
 assert.equal(new Set(questions.map(q => q.id)).size, questions.length, '题目 ID 必须唯一');
 const indexedQuestions = listGespQuestions();
+assert.equal(Object.keys(gespPapers['GESP-1']).length, 15, '一级必须包含 15 份试卷');
+assert.equal(indexedQuestions.filter(q => q.source.level === 'GESP-1').length, 375, '一级必须包含 375 道客观题');
+const septemberLevel1 = gespPapers['GESP-1']['2026-09'];
+assert.equal(septemberLevel1.sections.choice.questions.map(q => q.answer).join(''), 'CDAABCDACDDBAAD');
+assert.equal(septemberLevel1.sections.judgment.questions.map(q => q.answer).join(''), 'ABBAAAABBB');
+assert.equal(Object.keys(gespPapers['GESP-3']).length, 14, '三级必须包含 14 份试卷');
+assert.equal(Object.keys(markdownSources).filter(id => id.startsWith('gesp-cpp3-')).length, 14);
+assert.equal(indexedQuestions.filter(q => q.source.level === 'GESP-3').length, 350, '三级必须包含 350 道客观题');
+const septemberLevel3 = gespPapers['GESP-3']['2026-09'];
+assert.ok(septemberLevel3, '缺少 GESP C++ 三级 2026-09 试卷');
+assert.equal(septemberLevel3.sections.choice.questions.map(q => q.answer).join(''), 'DDACBCDCAADCDBB');
+assert.equal(septemberLevel3.sections.judgment.questions.map(q => q.answer).join(''), 'BBBBBBBAAB');
 const sourceQuestionCount = Object.values(gespPapers).reduce((levelTotal, sessions) =>
   levelTotal + Object.values(sessions).reduce((sessionTotal, item) =>
     sessionTotal + Object.values(item.sections).reduce((total, section) =>
@@ -42,15 +116,27 @@ for (const question of indexedQuestions) {
   const explanation = question.explanation?.trim() ?? '';
   assert.doesNotMatch(explanation, explanationBoilerplate, `${question.id} 的解析含无效套话`);
 
+  if (sourceDisputes[question.id]) {
+    // A source conflict must be explained, not dressed up as a proved answer.
+    assert.equal(question.answer, sourceDisputes[question.id].answer, `${question.id} 应保留原卷答案`);
+    assert.equal(question.sourceReview?.status, 'needs-confirmation');
+    assert.match(explanation, /原卷疑点/u);
+    assert.ok(explanation.includes(`原卷标答 ${question.answer}`));
+    assert.equal(question.sourceReview.issue, sourceDisputes[question.id].issue);
+  } else {
   // Only treat a standalone option letter as a conclusion; phrases such as
   // “选择 C++” must not be mistaken for option C.
   const conclusions = [...explanation.matchAll(/(?:应选|选择)\s*([A-D])(?=[。.!！？，,；;\s]|$)/gu)].map(match => match[1]);
   assert.ok(conclusions.includes(question.answer), `${question.id} 的解析缺少“应选 ${question.answer}”或“选择 ${question.answer}”`);
   assert.ok(conclusions.every(answer => answer === question.answer), `${question.id} 的解析出现与答案不一致的最终选项`);
   assert.match(explanation, new RegExp(`(?:应选|选择)\\s*${question.answer}(?=[。.!！？，,；;\\s]|$)[。.!！]?$`, 'u'), `${question.id} 的解析末尾缺少正确结论`);
+  }
 
   const material = [question.question, ...Object.values(question.options)].join('\n');
-  const minimumLength = codeQuestionPattern.test(material)
+  // Short concept judgments mentioning C++ or ++ are not program-tracing tasks.
+  const tracesProgram = codeQuestionPattern.test(material.replace(/C\+\+/gu, ''))
+    && (question.source.questionType !== 'judgment' || /```cpp/u.test(question.question));
+  const minimumLength = tracesProgram
     ? (material.length > 300 ? 110 : 75)
     : 55;
   const substantiveLength = explanation
@@ -164,19 +250,20 @@ assert.doesNotMatch(matrixQuestion, /3\s*\/\s*10/u, '2026-06 二级第 12 题混
 
 for (const question of indexedQuestions) {
   for (const [key, value] of Object.entries(question.options)) {
-    assert.doesNotMatch(
-      value,
-      /```/u,
-      `${question.id} 的选项 ${key} 不应使用代码块`,
-    );
+    if (value.includes('```')) {
+      assert.match(value, /^```(?:cpp|text)\n[\s\S]+?\n```$/mu,
+        `${question.id} 的选项 ${key} 必须使用完整代码或等宽图形块`);
+      assert.equal((value.match(/```/gu) || []).length, 2,
+        `${question.id} 的选项 ${key} 不得混入多余代码框`);
+    }
   }
 }
 
 const multilineOption = questionById.get('gesp-cpp2-2026-06-choice-15')?.options.D ?? '';
 assert.match(
   multilineOption,
-  /可修改如下:\n\nint total = [^\n]+;\ntotal_score = total;/u,
-  '选项移除代码块后必须保留代码换行',
+  /可修改如下[：:]\s*```cpp\nint total = total_score - max_score - min_score;\ntotal_score = total;\n```/u,
+  '选项中的代码必须保留换行和代码符号',
 );
 
 
@@ -301,12 +388,17 @@ const gesp4ComplexityOptions = new Map([
   ['gesp-cpp4-2026-03-choice-12', { A: 'O(n)', B: 'O(n log n)', C: 'O(n²)', D: 'O(2ⁿ)' }],
 ]);
 for (const [id, expected] of gesp4ComplexityOptions) {
-  assert.deepEqual(questionById.get(id)?.options, expected, `${id} 的复杂度选项必须与官方 PDF 一致`);
+  for (const [key, value] of Object.entries(expected)) {
+    const html = renderCspMarkdown(questionById.get(id).options[key]);
+    const renderedText = html.replace(/<sup>([23n])<\/sup>/gu, (_, power) => ({ 2: '²', 3: '³', n: 'ⁿ' })[power])
+      .replace(/<\/?p>/gu, '').trim();
+    assert.equal(renderedText, value, `${id} 选项 ${key} 的复杂度公式`);
+  }
 }
 
 const matrixOptions = questionById.get('gesp-cpp4-2023-12-choice-4')?.options ?? {};
 assert.deepEqual(
-  matrixOptions,
+  Object.fromEntries(Object.entries(matrixOptions).map(([key, value]) => [key, value.replace(/ +\n/gu, '\n')])),
   {
     A: '1 2 3\n4 5 6\n7 8 9',
     B: '1 2 3 4 5 6 7 8 9',
@@ -320,12 +412,12 @@ assert.deepEqual(
 
 for (const [id, required] of [
   ['gesp-cpp2-2023-12-choice-3', /cin >> N;[\s\S]*cout << i << " ";/u],
-  ['gesp-cpp2-2023-12-choice-6', /N = 4;[\s\S]*if \(i \* j % 2 == 0\)/u],
-  ['gesp-cpp2-2023-12-choice-8', /N = 100;[\s\S]*if \(N % 2\)[\s\S]*cout << N;/u],
-  ['gesp-cpp4-2023-12-choice-3', /int fun1\(int \*n\)[\s\S]*cout << arr\[1\] << endl;/u],
-  ['gesp-cpp4-2023-12-choice-5', /p = arr;[\s\S]*p\+\+;[\s\S]*cout << \*p << endl;/u],
-  ['gesp-cpp4-2024-06-choice-8', /int n, a\[10001\];[\s\S]*if \(a\[j\] > a\[j \+ 1\]\)/u],
-  ['gesp-cpp2-2025-12-judgment-10', /```text\n  1  2  3[\s\S]*  9 18 27 36 45 54 63 72 81[\s\S]*```cpp/u],
+  ['gesp-cpp2-2023-12-choice-6', /N\s*=\s*4;[\s\S]*if\s*\(i\s*\*\s*j\s*%\s*2\s*==\s*0\)/u],
+  ['gesp-cpp2-2023-12-choice-8', /N\s*=\s*100;[\s\S]*if \(N % 2\)[\s\S]*cout << N;/u],
+  ['gesp-cpp4-2023-12-choice-3', /int fun1\(int \*n\)[\s\S]*cout\s*<<\s*arr\[1\]\s*<<\s*endl;/u],
+  ['gesp-cpp4-2023-12-choice-5', /p\s*=\s*arr;[\s\S]*p\+\+;[\s\S]*cout\s*<<\s*\*p\s*<<\s*endl;/u],
+  ['gesp-cpp4-2024-06-choice-8', /int n,\s*a\[10001\];[\s\S]*if\s*\(a\[j\]\s*>\s*a\[j\s*\+\s*1\]\)/u],
+  ['gesp-cpp2-2025-12-judgment-10', /```text\n +1  2  3[\s\S]*\n +9 18 27 36 45 54 63 72 81[\s\S]*```cpp/u],
 ]) {
   assert.match(questionById.get(id)?.question ?? '', required, `${id} 仍未修正明显 OCR/混排问题`);
 }
@@ -347,7 +439,7 @@ for (const [id, corrupted] of [
 }
 
 for (const [id, required] of [
-  ['gesp-cpp2-2023-12-choice-12', /```text\n0\n01\n012[\s\S]*```cpp\nint N, i, j, nowNum;[\s\S]*cout << nowNum/u],
+  ['gesp-cpp2-2023-12-choice-12', /```text\n(?:12\n)?0\n01\n012[\s\S]*```cpp\ncin >> N;[\s\S]*cout << nowNum/u],
   ['gesp-cpp2-2024-06-choice-13', /```text\n1\n2 4\n3 6 9[\s\S]*```cpp\nfor \(int i = 1; i < 6; i\+\+\)/u],
   ['gesp-cpp2-2024-09-choice-11', /```text\n7\n1\n2 3[\s\S]*7 8 9 10 11 12 13[\s\S]*```cpp\n\/{10,}/u],
 ]) {
@@ -397,4 +489,56 @@ assert.equal(
   '客观题总分必须为 50 分'
 );
 
-console.log('GESP practice verified: 15 choices, 10 judgments, official answers, tags and explanations passed');
+// Level 2 original-paper audit regressions: retain actual rows, operators and figures.
+const level2 = indexedQuestions.filter(q => q.source.level === 'GESP-2');
+assert.equal(level2.length, 375);
+assert.equal(new Set(level2.map(q => q.source.session)).size, 15);
+assert.equal(Object.keys(markdownSources).filter(id => id.startsWith('gesp-cpp2-')).length, 15);
+for (const q of level2) {
+  const paperQuestions = gespPapers[q.source.level][q.source.session].sections[q.source.questionType].questions;
+  assert.equal(paperQuestions.length, q.source.questionType === 'choice' ? 15 : 10);
+  for (const field of [q.question, ...Object.values(q.options)]) {
+    const prose = field.replace(/```[\s\S]*?```|`[^`\n]*`/gu, '');
+    assert.doesNotMatch(prose, /(?:^|\s)[1-7]\s*\/\s*10(?=\s*(?:$|\n))/u, `${q.id}: page footer`);
+    for (const [, asset] of field.matchAll(/\]\((\/gesp-assets\/[^)]+)\)/gu)) {
+      assert.ok(fs.existsSync(new URL(`../public${asset}`, import.meta.url)), `${q.id}: missing asset`);
+    }
+  }
+}
+const q2 = id => questionById.get(`gesp-cpp2-${id}`);
+const diagramRows = value => value.match(/```text\n([\s\S]*?)\n```/u)?.[1].split('\n');
+assert.deepEqual(diagramRows(q2('2026-06-choice-14').options.B), ['1 2 3 4', '0 1 2 3', '0 0 1 2', '0 0 0 1']);
+assert.notEqual(q2('2025-12-choice-14').options.C, q2('2025-12-choice-14').options.D);
+assert.deepEqual(diagramRows(q2('2025-12-choice-14').options.D), ['    *', '   **', '  ***', ' ****', '*****']);
+const matrixRows = diagramRows(q2('2023-09-choice-7').question);
+const matrixPrompt = matrixRows[0].match(/^(?:请输入行列数量[:：]|N\s*=\s*)9$/u) ? 1 : 0;
+assert.deepEqual(matrixRows.slice(matrixPrompt).map(row => row.trim().split(/\s+/u)),
+  Array.from({ length: 9 }, (_, i) => Array.from({ length: 9 }, (_, j) => i === j ? '1' : '0')));
+const triangleRows = diagramRows(q2('2023-12-choice-12').question);
+assert.deepEqual(triangleRows.slice(triangleRows[0].trim() === '12' ? 1 : 0),
+  Array.from({ length: 12 }, (_, i) => '012345678901'.slice(0, i + 1)));
+assert.equal(q2('2023-12-choice-12').question.match(/```cpp\n([\s\S]*?)\n```/u)[1].split('\n').length, 10);
+assert.match(renderCspMarkdown(q2('2023-03-choice-6').options.A), /<code>\\=<\/code>/u);
+assert.match(renderCspMarkdown(q2('2023-06-judgment-3').question), /&lt;cmath&gt;/u);
+for (const option of Object.values(q2('2023-12-choice-15').options)) {
+  assert.match(renderCspMarkdown(option), /<code>for[\s\S]*printf\([^<]+,%d/u);
+}
+assert.match(renderCspMarkdown(q2('2024-03-choice-5').options.B), /min\(max\(8, 9\), 10\)/u);
+assert.match(renderCspMarkdown(q2('2025-03-choice-14').options.D), /rand\(\)/u);
+assert.match(renderCspMarkdown(q2('2025-12-choice-3').options.C), /<code>_tnt_<\/code>/u);
+assert.match(q2('2026-06-choice-15').question, /8 位评委[\s\S]*0\s*[~～]\s*10[\s\S]*必须打分/u);
+assert.match(q2('2025-09-choice-15').question, /\ni int N, G, R;/u);
+assert.match(q2('2025-09-choice-15').explanation, /9 个环、重量 36 克/u);
+assert.match(q2('2026-06-choice-8').explanation, /优先级高于/u);
+
+// B and C both select the same squares: preserve the official key, expose ambiguity.
+const squaresB = [], squaresC = [];
+for (let i = 1; i <= 100; i++) {
+  const root = Math.sqrt(i);
+  if (Math.trunc(root) === root) squaresB.push(i);
+  if (Math.trunc(root) ** 2 === i) squaresC.push(i);
+}
+assert.deepEqual(squaresB, squaresC);
+assert.equal(q2('2023-12-choice-11').sourceReview?.status, 'needs-confirmation');
+
+console.log(`GESP practice verified: ${indexedQuestions.length} questions; official answers, tags and explanations passed (${Object.keys(sourceDisputes).length} explicit source disputes).`);
