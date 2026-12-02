@@ -183,7 +183,8 @@ function renderQuestion(value) {
   return renderMd(value).replace(
     /<pre>(<code\b[^>]*\blanguage-cpp\b[^>]*>)([\s\S]*?)<\/code><\/pre>/g,
     (_, open, code) => {
-      const lines = code.trimEnd().split('\n').map((line, index) => index + 1).join('\n');
+      const first = Number(/ data-start-line="(\d+)"/.exec(open)?.[1] || 1);
+      const lines = code.trimEnd().split('\n').map((line, index) => first + index).join('\n');
       return `<pre class="numbered-code"><span class="code-gutter" aria-hidden="true">${lines}</span>${open}${code}</code></pre>`;
     },
   );
@@ -339,6 +340,18 @@ function resetSet() {
 
 /* Compact paper controls keep the question list above the fold. */
 .question :deep(img){max-width:100%;height:auto;display:block}
+.card :deep(.math-fraction) {
+  display: inline-flex;
+  flex-direction: column;
+  vertical-align: middle;
+  line-height: 1.05;
+  text-align: center;
+  margin: 0 .12em;
+}
+.card :deep(.math-fraction > span) { padding: 0 .18em; }
+.card :deep(.math-fraction > span:first-child) { border-bottom: 1px solid currentColor; }
+.card :deep(.math-radical) { display: inline-flex; align-items: flex-start; vertical-align: middle; }
+.card :deep(.math-radical > span) { border-top: 1px solid currentColor; padding: 0 .12em; }
 .head-actions{align-items:center}
 .head-actions .knowledge-filter{min-width:0;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;padding:10px 12px}
 .clear-filter{border:1px solid #a5b4fc;border-radius:6px;padding:8px 12px;background:#fff;color:#4f46e5;font-weight:700;cursor:pointer;white-space:nowrap}

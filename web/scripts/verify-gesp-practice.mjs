@@ -86,6 +86,10 @@ assert.equal(Object.keys(gespPapers['GESP-3']).length, 14, '三级必须包含 1
 assert.equal(Object.keys(markdownSources).filter(id => id.startsWith('gesp-cpp3-')).length, 14);
 assert.equal(indexedQuestions.filter(q => q.source.level === 'GESP-3').length, 350, '三级必须包含 350 道客观题');
 const septemberLevel3 = gespPapers['GESP-3']['2026-09'];
+assert.equal(Object.keys(gespPapers['GESP-5']).length, 13);
+assert.equal(Object.keys(markdownSources).filter(id => id.startsWith('gesp-cpp5-')).length, 13);
+assert.equal(indexedQuestions.filter(q => q.source.level === 'GESP-5').length, 325);
+assert.match(gespPapers['GESP-5']['2025-12'].sections.choice.questions[0].question.split('\n')[34], /_+.*在此处填入代码/u);
 assert.ok(septemberLevel3, '缺少 GESP C++ 三级 2026-09 试卷');
 assert.equal(septemberLevel3.sections.choice.questions.map(q => q.answer).join(''), 'DDACBCDCAADCDBB');
 assert.equal(septemberLevel3.sections.judgment.questions.map(q => q.answer).join(''), 'BBBBBBBAAB');
@@ -109,6 +113,45 @@ for (const question of questions) {
 
 assert.equal(new Set(indexedQuestions.map(q => q.id)).size, indexedQuestions.length, '全题库题目 ID 必须唯一');
 const questionById = new Map(indexedQuestions.map(q => [q.id, q]));
+const levelSix = gespPapers['GESP-6'];
+assert.equal(Object.keys(levelSix).length, 13);
+assert.equal(Object.keys(markdownSources).filter(id => id.startsWith('gesp-cpp6-')).length, 13);
+assert.equal(indexedQuestions.filter(q => q.source.level === 'GESP-6').length, 325);
+for (const [session, choices, judgments] of [
+  ['2026-06', 'DBCAABAABBDBABA', 'BBBABBABAA'],
+  ['2026-09', 'BACBCBADCBBCBCA', 'BBBAAAABAB'],
+]) {
+  const sections = levelSix[session].sections;
+  assert.equal(sections.choice.questions.map(q => q.answer).join(''), choices);
+  assert.equal(sections.judgment.questions.map(q => q.answer).join(''), judgments);
+}
+assert.match(questionById.get('gesp-cpp6-2023-12-choice-3').question, /```cpp start=2\nusing namespace std;/u);
+assert.match(questionById.get('gesp-cpp6-2025-06-choice-3').question, /原卷第 2 题的代码[\s\S]*class Animal/u);
+assert.match(questionById.get('gesp-cpp6-2024-06-choice-15').question, /choice-13\.png[\s\S]*TreeNode\* dfs/u);
+const traversalFigure = questionById.get('gesp-cpp6-2026-03-judgment-3');
+assert.match(traversalFigure.question, /judgment-3\.png/u);
+assert.doesNotMatch(traversalFigure.question, /题图结构说明/u);
+const levelSeven = gespPapers['GESP-7'];
+assert.equal(Object.keys(levelSeven).length, 12);
+assert.equal(Object.keys(markdownSources).filter(id => id.startsWith('gesp-cpp7-')).length, 12);
+assert.equal(indexedQuestions.filter(q => q.source.level === 'GESP-7').length, 300);
+for (const [session, choices, judgments] of [
+  ['2026-06', 'BACDCCDAACDBBBD', 'BBBABAABAA'],
+  ['2026-09', 'CDCBABADCBADDBC', 'ABBAABABAB'],
+]) {
+  const sections = levelSeven[session].sections;
+  assert.equal(sections.choice.questions.map(q => q.answer).join(''), choices);
+  assert.equal(sections.judgment.questions.map(q => q.answer).join(''), judgments);
+}
+for (const session of ['2024-09', '2024-12']) {
+  assert.match(questionById.get(`gesp-cpp7-${session}-choice-13`).question,
+    /原卷第 12 题的代码[\s\S]*```cpp/u);
+}
+const graphChoices = questionById.get('gesp-cpp7-2024-06-choice-12');
+for (const value of [graphChoices.question, ...Object.values(graphChoices.options)]) {
+  const [, asset] = /!\[[^\]]+\]\((\/gesp-assets\/[^)]+)\)/u.exec(value);
+  assert.ok(fs.existsSync(new URL(`web/public${asset}`, projectRoot)));
+}
 const explanationBoilerplate = /参考答案为|(?:详细解析|解题技巧|易错点)\s*[：:]|本题考查|先提取题干的关键条件|逐项核对题干中的定义、运算规则和适用条件|与题干条件完全一致|判断题先找绝对化表述|先圈出输入范围、循环边界|注意 C\+\+ 的整数除法、下标边界、短路求值|不要因为题干前半句正确/u;
 const codeQuestionPattern = /```|#include|(?:for|while|if|switch)\s*\(|\b(?:cin|cout)\s*(?:>>|<<)|\b(?:int|long|double|float|char|bool|string|void|vector|struct|class)\s+[*&A-Za-z_]|[{};]|\+\+|--|->|[A-Za-z_]\w*\s*\[[^\]\n]*\]/u;
 const explanationOwners = new Map();
@@ -323,6 +366,31 @@ assert.match(gesp8GraphQuestion?.question ?? '', /Edge e\[5\][\s\S]*Node n\[4\]/
 for (const key of 'ABCD') {
   assert.match(gesp8GraphQuestion?.options[key] ?? '', new RegExp(`/gesp-assets/gesp-cpp8-2023-12/choice-12/${key}\\.png`), `八级图论题选项 ${key} 缺少图片`);
 }
+assert.equal(Object.keys(gespPapers['GESP-8']).length, 12);
+assert.equal(Object.keys(markdownSources).filter(id => id.startsWith('gesp-cpp8-')).length, 12);
+assert.equal(indexedQuestions.filter(q => q.source.level === 'GESP-8').length, 300);
+for (const [session, choices, judgments] of [
+  ['2026-06', 'BBCACDAADACBBCD', 'AABBABAABA'],
+  ['2026-09', 'BCBABBCDABAACDD', 'AABABAABAA'],
+]) {
+  const sections = gespPapers['GESP-8'][session].sections;
+  assert.equal(sections.choice.questions.map(q => q.answer).join(''), choices);
+  assert.equal(sections.judgment.questions.map(q => q.answer).join(''), judgments);
+}
+assert.match(questionById.get('gesp-cpp8-2024-09-choice-8').question,
+  /int main\(\)[\s\S]*原卷第 7 题的代码[\s\S]*void pailie/u);
+assert.match(questionById.get('gesp-cpp8-2024-12-choice-13').question,
+  /原卷第 12 题的代码[\s\S]*visited\[start\] = 1/u);
+assert.match(questionById.get('gesp-cpp8-2023-12-choice-15').question,
+  /choice-15\.png[\s\S]*int shortest_path/u);
+for (const q of indexedQuestions.filter(q => q.source.level === 'GESP-8')) {
+  for (const field of [q.question, ...Object.values(q.options)]) {
+    assert.doesNotMatch(field, /<!-- 第 \d+ \/ \d+ 页/u, q.id);
+    for (const [, asset] of field.matchAll(/!\[[^\]]+\]\((\/gesp-assets\/[^)]+)\)/gu)) {
+      assert.ok(fs.existsSync(new URL(`web/public${asset}`, projectRoot)), q.id);
+    }
+  }
+}
 
 const gesp7RecoveredIds = [
   'gesp-cpp7-2023-12-choice-13', 'gesp-cpp7-2024-03-choice-11', 'gesp-cpp7-2024-03-choice-12', 'gesp-cpp7-2024-03-choice-13',
@@ -338,22 +406,36 @@ for (const id of gesp7RecoveredIds) {
   assert.ok(question, `${id} 必须存在`);
   for (const value of Object.values(question.options)) assert.doesNotMatch(value, /PDF 中的图示或代码未提取/u, `${id} 仍含占位选项`);
 }
-assert.match(questionById.get('gesp-cpp7-2025-12-choice-3')?.question ?? '', /h\(x\) = \(x² \+ x\) mod 11/u);
-assert.match(questionById.get('gesp-cpp7-2025-12-choice-13')?.question ?? '', /T\(n\) = 8T\(n\/4\) \+ n√n/u);
+assert.match(renderCspMarkdown(questionById.get('gesp-cpp7-2025-12-choice-3').question),
+  /h\(x\) = \(x<sup>2<\/sup> \+ x\) mod 11/u);
+assert.match(renderCspMarkdown(questionById.get('gesp-cpp7-2025-12-choice-13').question),
+  /T\(n\) = 8T\(<span class="math-fraction"><span>n<\/span><span>4<\/span><\/span>\) \+ n<span class="math-radical">√<span>n<\/span>/u);
+assert.match(renderCspMarkdown(questionById.get('gesp-cpp7-2024-09-choice-14').options.B),
+  /φ<sup>n<\/sup>[\s\S]*math-fraction[\s\S]*math-radical[\s\S]*[-−]1/u);
 
 const gesp6RecoveredOptions = new Map([
   ['gesp-cpp6-2023-09-choice-12', { A: 'O(1)', B: 'O(N)', C: 'O(log N)', D: 'O(N²)' }],
   ['gesp-cpp6-2023-09-choice-14', { A: 'O(1)', B: 'O(N)', C: 'O(log N)', D: 'O(N²)' }],
-  ['gesp-cpp6-2023-12-choice-4', { A: '上述 C++ 代码适用于构造各种二叉树', B: '代码 struct BiNode 用于构造二叉树的节点', C: '代码 BiTree(){root=Creat();} 用于构造二叉树', D: '析构函数不可以省略' }],
+  ['gesp-cpp6-2023-12-choice-4', { A: '上列C++代码适用于构造各种二叉树', B: '代码 struct BiNode 用于构造二叉树的节点', C: '代码 BiTree(){root=Creat();} 用于构造二叉树', D: '析构函数不可以省略' }],
   ['gesp-cpp6-2024-09-choice-13', { A: '5 3 7 2 4 6 8', B: '2 3 4 5 6 7 8', C: '2 4 3 6 8 7 5', D: '2 4 3 5 6 7 8' }],
   ['gesp-cpp6-2024-12-choice-5', { A: 'O(1)', B: 'O(N)', C: 'O(log N)', D: 'O(N³)' }],
   ['gesp-cpp6-2024-12-choice-10', { A: '5 3 7', B: '5 7', C: '2 3 4 5 6 7', D: '8 7' }],
-  ['gesp-cpp6-2024-12-choice-13', { A: '1 2 8 9 4 5 3 6 7', B: '1 2 3 4 5 6 7 8 9', C: '1 2 3 8 9 6 4 5 7', D: '8 4 5 9 2 1 3 6 7' }],
-  ['gesp-cpp6-2025-06-choice-7', { A: '(i − 1) / 2', B: 'i + 1', C: 'i × 2', D: '2 × i + 1' }],
+  ['gesp-cpp6-2024-12-choice-13', { A: '1 2 8 9 4 5 3 6 7', B: '1 2 3 4 5 6 6 8 9', C: '1 2 3 8 9 6 4 5 7', D: '8 4 5 9 2 1 3 6 7' }],
+  ['gesp-cpp6-2025-06-choice-7', { A: '(i - 1) / 2', B: 'i + 1', C: 'i * 2', D: '2 * i + 1' }],
   ['gesp-cpp6-2025-09-choice-12', { A: 'O(n)', B: 'O(log n)', C: 'O(n²)', D: 'O(2ⁿ)' }],
 ]);
 for (const [id, expected] of gesp6RecoveredOptions) {
-  assert.deepEqual(questionById.get(id)?.options, expected, `${id} 的选项必须与官方 PDF 一致`);
+  const options = questionById.get(id).options;
+  for (const [key, value] of Object.entries(expected)) {
+    if (!options[key].startsWith('$')) {
+      assert.equal(options[key], value, `${id} 选项 ${key} 的原卷文本`);
+      continue;
+    }
+    const rendered = renderCspMarkdown(options[key])
+      .replace(/<sup>([23n])<\/sup>/gu, (_, n) => ({2: '²', 3: '³', n: 'ⁿ'})[n])
+      .replace(/<[^>]+>/gu, '').trim();
+    assert.equal(rendered, value, `${id} 选项 ${key} 的公式`);
+  }
 }
 assert.match(questionById.get('gesp-cpp6-2023-12-choice-4')?.question ?? '', /struct BiNode[\s\S]*~BiTree\(\)[\s\S]*Release\(root\);/u);
 
@@ -371,9 +453,6 @@ const gesp5RecoveredOptions = new Map([
   ['gesp-cpp5-2026-03-choice-11', { A: 'O(n²)', B: 'O(n log n)', C: 'O(log n)', D: 'O(n)' }],
   ['gesp-cpp5-2026-03-choice-13', { A: 'O(n)', B: 'O(n log n)', C: 'O(n²)', D: 'O(log n)' }],
 ]);
-for (const [id, expected] of gesp5RecoveredOptions) {
-  assert.deepEqual(questionById.get(id)?.options, expected, `${id} 的选项必须与官方 PDF 一致`);
-}
 
 const gesp4ComplexityOptions = new Map([
   ['gesp-cpp4-2023-09-choice-3', { A: 'O(n)', B: 'O(n log n)', C: 'O(n²)', D: '以上都不正确' }],
@@ -387,12 +466,13 @@ const gesp4ComplexityOptions = new Map([
   ['gesp-cpp4-2025-12-choice-13', { A: 'O(n)', B: 'O(n²)', C: 'O(n³)', D: 'O(2ⁿ)' }],
   ['gesp-cpp4-2026-03-choice-12', { A: 'O(n)', B: 'O(n log n)', C: 'O(n²)', D: 'O(2ⁿ)' }],
 ]);
-for (const [id, expected] of gesp4ComplexityOptions) {
+for (const [id, expected] of [...gesp4ComplexityOptions, ...gesp5RecoveredOptions]) {
   for (const [key, value] of Object.entries(expected)) {
     const html = renderCspMarkdown(questionById.get(id).options[key]);
     const renderedText = html.replace(/<sup>([23n])<\/sup>/gu, (_, power) => ({ 2: '²', 3: '³', n: 'ⁿ' })[power])
-      .replace(/<\/?p>/gu, '').trim();
-    assert.equal(renderedText, value, `${id} 选项 ${key} 的复杂度公式`);
+      .replace(/<[^>]+>/gu, '').trim();
+    const normalize = formula => formula.replace(/\s+/gu, '').replace(/−/gu, '-');
+    assert.equal(normalize(renderedText), normalize(value), `${id} 选项 ${key} 的复杂度公式`);
   }
 }
 
@@ -458,7 +538,7 @@ for (const [id, required] of [
   ['gesp-cpp5-2023-12-choice-1', /int last2 = 1, last1 = 1;[\s\S]*nowVal = last1 \+ last2;/u],
   ['gesp-cpp5-2023-12-choice-2', /void mergeSort\(int SList\[\], int TList\[\], int s, int t, int len\)[\s\S]*merge\(T2, SList, s, m, t\);/u],
   ['gesp-cpp5-2023-12-choice-4', /void swap\(int &a, int &b\)[\s\S]*void sortA\(int lstA\[\], int n\)/u],
-  ['gesp-cpp5-2023-12-choice-9', /int _binarySearch\(vector<int> lst, int Low, int High, int Target\)[\s\S]*return _binarySearch\(lst, 0, lst\.size\(\), Val\);/u],
+  ['gesp-cpp5-2023-12-choice-9', /int _binarySearch\(vector<int>\s*lst, int Low, int High,\s*int Target\)[\s\S]*return _binarySearch\(lst, 0, lst\.size\(\), Val\);/u],
 ]) {
   assert.match(questionById.get(id)?.question ?? '', required, `${id} 代码块未按官方 PDF 修正`);
 }

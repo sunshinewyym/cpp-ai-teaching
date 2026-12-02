@@ -33,7 +33,8 @@ function normalizeExtractedText(value) {
   text = text.replace(/(?:\d+\s*,\s*){4,}\d+/g, token => normalizeDelimitedRun(token));
   text = text.replace(/\b([A-Za-z]\([^()\n]{1,16}\))\1{2,}\b/g, '$1');
   text = text.replace(/\bf\(f\(x\)\)=10f\(f\(x\)\)=10f\(f\(x\)\)=10/g, 'f(f(x))=10');
-  text = text.replace(/\\d?frac\s*\{([^{}]+)\}\s*\{([^{}]+)\}/g, '<span class="math-fraction"><span>$1</span><span>$2</span></span>');
+  text = text.replace(/\\d?frac\s*\{((?:[^{}]|\{[^{}]*\})+)\}\s*\{((?:[^{}]|\{[^{}]*\})+)\}/g,
+    '<span class="math-fraction"><span>$1</span><span>$2</span></span>');
   const complexityRepeat = /(?:O|Θ|\\Theta)\([^()\n]*\)(?:\s*)(?:O|Θ|\\Theta)\([^()\n]*\)(?:\s*)(?:O|Θ|\\Theta)\([^()\n]*\)/g;
   text = text.replace(complexityRepeat, token => {
     const parts = token.match(/(?:O|Θ|\\Theta)\([^()\n]*\)/g) || [];
@@ -60,15 +61,16 @@ export function cleanCspMathText(value) {
     return token;
   });
   text = normalizeExtractedText(text).replace(/\$/g, '').replace(/（\s*[)）]/g, '（ ）').replace(/\(\s*[)）]/g, '（ ）')
-    .replace(/\\frac\s*\{([^{}]+)\}\s*\{([^{}]+)\}/g, '<span class="math-fraction"><span>$1</span><span>$2</span></span>')
+    .replace(/\\(min|max|exp)\b/g, '$1').replace(/\\limits\b/g, '').replace(/\\phi\b/g, 'φ')
     .replace(/\\sqrt\s*\{([^{}]+)\}/g, '<span class="math-radical">√<span>$1</span></span>')
     .replace(/\\sqrt\s+([A-Za-z0-9]+)/g, '<span class="math-radical">√<span>$1</span></span>')
     .replace(/\\log/g, 'log').replace(/\\Theta/g, 'Θ').replace(/\\alpha/g, 'α').replace(/\\left\\lfloor/g, '⌊').replace(/\\lfloor/g, '⌊').replace(/\\left\\rfloor/g, '⌋').replace(/\\rfloor/g, '⌋').replace(/\\cdot/g, '·').replace(/\\times/g, '×').replace(/\\neq/g, '≠')
-    .replace(/([A-Za-z0-9)\]])_\{([^{}]+)\}/g, '$1<sub>$2</sub>')
-    .replace(/([0-9A-Z])_([0-9]+)/g, '$1<sub>$2</sub>')
+    .replace(/([A-Za-z0-9∑)\]])_\{([^{}]+)\}/g, '$1<sub>$2</sub>')
+    .replace(/([A-Za-z0-9])_([0-9]+)/g, '$1<sub>$2</sub>')
     .replace(/([A-Za-z0-9)\]])\^\{([^{}]+)\}/g, '$1<sup>$2</sup>')
     .replace(/([A-Za-z0-9)\]])\^\(([^()]+)\)/g, '$1<sup>$2</sup>')
-    .replace(/([A-Za-z0-9)\]])\^([A-Za-z0-9]+)/g, '$1<sup>$2</sup>');
+    .replace(/([A-Za-z0-9φ)\]])\^([A-Za-z0-9]+)/g, '$1<sup>$2</sup>')
+    .replace(/(<\/sub>)\^(\{([^{}]+)\}|([A-Za-z0-9]+))/g, (_, close, _power, grouped, plain) => `${close}<sup>${grouped || plain}</sup>`);
   text = normalizeQuestionPunctuation(text);
   return text.replace(/@@CSPCODE(\d+)@@/g, (_, index) => `\`${code[Number(index)]}\``);
 }

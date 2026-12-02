@@ -1,21 +1,21 @@
 {
-  "generatedAt": "2026-08-09T01:13:13.081Z",
-  "total": 2500,
+  "generatedAt": "2026-12-01T16:36:41.660Z",
+  "total": 2700,
   "byLevel": {
-    "GESP-1": 375,
     "GESP-2": 375,
     "GESP-3": 350,
     "GESP-4": 350,
-    "GESP-5": 275,
-    "GESP-6": 275,
-    "GESP-7": 250,
-    "GESP-8": 250
+    "GESP-5": 325,
+    "GESP-6": 325,
+    "GESP-7": 300,
+    "GESP-8": 300,
+    "GESP-1": 375
   },
   "byType": {
-    "choice": 1500,
-    "judgment": 1000
+    "choice": 1620,
+    "judgment": 1080
   },
-  "reviewed": 2475,
+  "reviewed": 2675,
   "reviewFixes": 581,
   "warnings": {
     "gesp-cpp5-2023-12-judgment-2": "原卷标错，但标准等边正方形切分的可行性具有单调性，可用二分答案；原题也未完整说明切分条件。",
@@ -33,15 +33,34 @@
     "gesp-cpp1-2025-06-judgment-4": "删除 continue 后循环结束仍会额外输出 END，题干列出的完整输出不成立。",
     "gesp-cpp1-2026-03-choice-7": "当差值不溢出时，A 与 B 同时成立，原题缺少使 B 成为唯一正确选项的条件。",
     "gesp-cpp3-2026-09-choice-9": "原卷未限定输入仅含 0–9 与大写 A–F。只比较最大字符会放过某些非法字符，也会拒绝小写十六进制字符。",
-    "gesp-cpp3-2026-09-choice-11": "“符合除法数学规律”未说明是实数除法还是整数除法。对正整数合法右移，后者恰好向下取整。"
+    "gesp-cpp3-2026-09-choice-11": "“符合除法数学规律”未说明是实数除法还是整数除法。对正整数合法右移，后者恰好向下取整。",
+    "gesp-cpp5-2024-12-choice-15": "B 符合低位在前的表示方式，C 给出的两数组长度之和也是合法的时间上界，单选答案不唯一。",
+    "gesp-cpp5-2025-03-choice-8": "factorialB 在 n 大于 1 的路径缺少返回值，A 和 D 都有问题。",
+    "gesp-cpp5-2025-06-choice-14": "D 对稳定性的判断错误，A 的边界方向也写反，随机枢轴也不能保证排除最坏情况。",
+    "gesp-cpp6-2023-09-choice-6": "D 混淆了编译错误和运行错误。若 B 的“全局”专指全局命名空间，嵌套命名空间也构成反例。",
+    "gesp-cpp6-2023-09-choice-15": "D 对静态对象初始化时机的表述过于绝对，B 关于静态常量只能在类外初始化的说法也有反例。",
+    "gesp-cpp6-2023-12-choice-1": "D 所说的嵌套具名函数定义不合法，C 把函数当作类或对象也不成立，A 的“一切皆对象”过于宽泛。",
+    "gesp-cpp6-2024-03-judgment-10": "两个码字可以共享开头。前缀编码禁止的是某个完整码字成为另一个码字的前缀。",
+    "gesp-cpp6-2025-12-judgment-4": "按常规写法 BFS 用队列；若允许用两个栈模拟队列，“可用栈来实现”也成立。",
+    "gesp-cpp6-2023-12-judgment-3": "标答按类自行重载下标运算符理解；隐式转换为指针后也可使用内建下标，不要求该类自行重载。",
+    "gesp-cpp6-2023-09-judgment-9": "按本卷的树遍历语境为 O(N)；题干未限定为树，一般图的邻接表 BFS 为 O(V+E)。",
+    "gesp-cpp6-2024-06-judgment-8": "题干省略“直接”二字。静态成员函数没有 this，但可以通过显式对象访问非静态数据成员。",
+    "gesp-cpp6-2024-12-judgment-2": "标答按“直接访问”判分；若通过显式对象，静态成员函数也可以访问非静态数据成员。",
+    "gesp-cpp7-2024-09-choice-14": "递归结果没有写回缓存。原卷 B 的 φ=(√5−1)/2 小于 1，不能作为递归的指数时间上界。",
+    "gesp-cpp8-2024-03-choice-6": "D 若只陈述“已有生成树的边数”则正确，若同时断言生成树存在则缺少连通条件。",
+    "gesp-cpp8-2024-06-choice-10": "B 在默认取两个不同的质数时成立。若允许相同，B 也有反例。",
+    "gesp-cpp8-2024-12-choice-12": "B 的松弛公式正确，但原代码在松弛起点前就将起点置为已访问，单填横线不能修复程序。",
+    "gesp-cpp8-2024-12-choice-13": "原代码首轮退出，紧确时间阶为 Θ(v)。B 对应修复后的线性扫描 Dijkstra 的通常最坏上界。",
+    "gesp-cpp8-2025-03-choice-5": "题干可理解为“含 5 的整数有几个”，原卷选项采用“数字 5 出现多少次”。",
+    "gesp-cpp8-2025-09-choice-11": "原代码把起点过早标为已访问，首轮扫描即退出。A 对应通常的朴素 Dijkstra。"
   },
   "duplicateCount": 0,
   "errors": [],
   "sourceReview": {
-    "reviewedAt": "2026-11-29T17:53:49.440Z",
-    "count": 291,
-    "confirmed": 275,
-    "remaining": 16,
+    "reviewedAt": "2026-12-01T16:36:19.311Z",
+    "count": 304,
+    "confirmed": 269,
+    "remaining": 35,
     "records": [
       {
         "id": "gesp-cpp2-2023-03-choice-7",
@@ -135,7 +154,7 @@
         "id": "gesp-cpp3-2024-09-choice-12",
         "sourceFile": "GESP_2024年9月_C++3级试题.pdf",
         "status": "verified",
-        "note": "原卷选项 C 把 sum 印为 um；教学题库显式校正为 sum，使唯一正确选项与原卷答案一致。",
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
         "answer": "C",
         "sourceMarkdown": "sources/gesp/cpp/level-3/GESP_2024年9月_C++3级试题.md"
       },
@@ -335,813 +354,881 @@
         "id": "gesp-cpp5-2023-12-judgment-1",
         "sourceFile": "GESP_2023年12月_C++5级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "A"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "A",
+        "sourceMarkdown": "sources/gesp/cpp/level-5/GESP_2023年12月_C++5级试题.md"
       },
       {
         "id": "gesp-cpp5-2024-03-choice-15",
         "sourceFile": "GESP_2024年3月_C++5级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "A"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "A",
+        "sourceMarkdown": "sources/gesp/cpp/level-5/GESP_2024年3月_C++5级试题.md"
       },
       {
         "id": "gesp-cpp5-2024-03-judgment-2",
         "sourceFile": "GESP_2024年3月_C++5级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "B"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "B",
+        "sourceMarkdown": "sources/gesp/cpp/level-5/GESP_2024年3月_C++5级试题.md"
       },
       {
         "id": "gesp-cpp5-2024-03-judgment-6",
         "sourceFile": "GESP_2024年3月_C++5级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "A"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "A",
+        "sourceMarkdown": "sources/gesp/cpp/level-5/GESP_2024年3月_C++5级试题.md"
       },
       {
         "id": "gesp-cpp5-2024-03-judgment-7",
         "sourceFile": "GESP_2024年3月_C++5级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "B"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "B",
+        "sourceMarkdown": "sources/gesp/cpp/level-5/GESP_2024年3月_C++5级试题.md"
       },
       {
         "id": "gesp-cpp5-2024-06-choice-8",
         "sourceFile": "GESP_2024年6月_C++5级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "D"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "D",
+        "sourceMarkdown": "sources/gesp/cpp/level-5/GESP_2024年6月_C++5级试题.md"
       },
       {
         "id": "gesp-cpp5-2024-09-choice-9",
         "sourceFile": "GESP_2024年9月_C++5级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "C"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "C",
+        "sourceMarkdown": "sources/gesp/cpp/level-5/GESP_2024年9月_C++5级试题.md"
       },
       {
         "id": "gesp-cpp5-2024-12-choice-1",
         "sourceFile": "GESP_2024年12月_C++5级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "C"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "C",
+        "sourceMarkdown": "sources/gesp/cpp/level-5/GESP_2024年12月_C++5级试题.md"
       },
       {
         "id": "gesp-cpp5-2024-12-choice-4",
         "sourceFile": "GESP_2024年12月_C++5级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "D"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "D",
+        "sourceMarkdown": "sources/gesp/cpp/level-5/GESP_2024年12月_C++5级试题.md"
       },
       {
         "id": "gesp-cpp5-2025-03-choice-5",
         "sourceFile": "GESP_2025年3月_C++5级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "D"
-      },
-      {
-        "id": "gesp-cpp5-2025-03-choice-8",
-        "sourceFile": "GESP_2025年3月_C++5级试题.pdf",
-        "status": "verified",
-        "note": "原卷 factorialB 漏印 return res；题库显式补全，使两个函数均实现阶乘，与原卷答案 D 的出题意图一致。",
-        "answer": "D"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "D",
+        "sourceMarkdown": "sources/gesp/cpp/level-5/GESP_2025年3月_C++5级试题.md"
       },
       {
         "id": "gesp-cpp5-2025-06-choice-6",
         "sourceFile": "GESP_2025年6月_C++5级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "D"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "D",
+        "sourceMarkdown": "sources/gesp/cpp/level-5/GESP_2025年6月_C++5级试题.md"
       },
       {
         "id": "gesp-cpp5-2025-06-choice-10",
         "sourceFile": "GESP_2025年6月_C++5级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "D"
-      },
-      {
-        "id": "gesp-cpp5-2025-06-choice-14",
-        "sourceFile": "GESP_2025年6月_C++5级试题.pdf",
-        "status": "verified",
-        "note": "原卷 A 的“大于”与代码 <= 不符，B 的“避免”过于绝对；教学题库明确勘误这两个表述，保留原卷唯一预期答案 D。",
-        "answer": "D"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "D",
+        "sourceMarkdown": "sources/gesp/cpp/level-5/GESP_2025年6月_C++5级试题.md"
       },
       {
         "id": "gesp-cpp5-2025-12-choice-9",
         "sourceFile": "GESP_2025年12月_C++5级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "C"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "C",
+        "sourceMarkdown": "sources/gesp/cpp/level-5/GESP_2025年12月_C++5级试题.md"
       },
       {
         "id": "gesp-cpp5-2025-12-choice-13",
         "sourceFile": "GESP_2025年12月_C++5级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "A"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "A",
+        "sourceMarkdown": "sources/gesp/cpp/level-5/GESP_2025年12月_C++5级试题.md"
       },
       {
         "id": "gesp-cpp5-2025-12-judgment-4",
         "sourceFile": "GESP_2025年12月_C++5级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "B"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "B",
+        "sourceMarkdown": "sources/gesp/cpp/level-5/GESP_2025年12月_C++5级试题.md"
       },
       {
         "id": "gesp-cpp5-2025-12-judgment-8",
         "sourceFile": "GESP_2025年12月_C++5级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "B"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "B",
+        "sourceMarkdown": "sources/gesp/cpp/level-5/GESP_2025年12月_C++5级试题.md"
       },
       {
         "id": "gesp-cpp5-2026-03-judgment-4",
         "sourceFile": "GESP_2026年3月_C++5级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "A"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "A",
+        "sourceMarkdown": "sources/gesp/cpp/level-5/GESP_2026年3月_C++5级试题.md"
       },
       {
         "id": "gesp-cpp6-2023-09-choice-11",
         "sourceFile": "GESP_2023年9月_C++6级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "B"
-      },
-      {
-        "id": "gesp-cpp6-2023-09-judgment-9",
-        "sourceFile": "GESP_2023年9月_C++6级试题.pdf",
-        "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "A"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "B",
+        "sourceMarkdown": "sources/gesp/cpp/level-6/GESP_2023年9月_C++6级试题.md"
       },
       {
         "id": "gesp-cpp6-2023-12-choice-7",
         "sourceFile": "GESP_2023年12月_C++6级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "B"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "B",
+        "sourceMarkdown": "sources/gesp/cpp/level-6/GESP_2023年12月_C++6级试题.md"
       },
       {
         "id": "gesp-cpp6-2024-06-choice-8",
         "sourceFile": "GESP_2024年6月_C++6级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "C"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "C",
+        "sourceMarkdown": "sources/gesp/cpp/level-6/GESP_2024年6月_C++6级试题.md"
       },
       {
         "id": "gesp-cpp6-2024-06-choice-13",
         "sourceFile": "GESP_2024年6月_C++6级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "C"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "C",
+        "sourceMarkdown": "sources/gesp/cpp/level-6/GESP_2024年6月_C++6级试题.md"
       },
       {
         "id": "gesp-cpp6-2024-06-choice-14",
         "sourceFile": "GESP_2024年6月_C++6级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "A"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "A",
+        "sourceMarkdown": "sources/gesp/cpp/level-6/GESP_2024年6月_C++6级试题.md"
       },
       {
         "id": "gesp-cpp6-2024-06-choice-15",
         "sourceFile": "GESP_2024年6月_C++6级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "C"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "C",
+        "sourceMarkdown": "sources/gesp/cpp/level-6/GESP_2024年6月_C++6级试题.md"
       },
       {
         "id": "gesp-cpp6-2024-06-judgment-6",
         "sourceFile": "GESP_2024年6月_C++6级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "B"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "B",
+        "sourceMarkdown": "sources/gesp/cpp/level-6/GESP_2024年6月_C++6级试题.md"
       },
       {
         "id": "gesp-cpp6-2024-09-choice-6",
         "sourceFile": "GESP_2024年9月_C++6级试题.pdf",
         "status": "verified",
-        "note": "原卷写 abcdef 但字母表只有 a～e 且每个选项只有五个长度，删除多印的 f。",
-        "answer": "B"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "B",
+        "sourceMarkdown": "sources/gesp/cpp/level-6/GESP_2024年9月_C++6级试题.md"
       },
       {
         "id": "gesp-cpp6-2024-09-choice-9",
         "sourceFile": "GESP_2024年9月_C++6级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "C"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "C",
+        "sourceMarkdown": "sources/gesp/cpp/level-6/GESP_2024年9月_C++6级试题.md"
       },
       {
         "id": "gesp-cpp6-2024-09-choice-13",
         "sourceFile": "GESP_2024年9月_C++6级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "B"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "B",
+        "sourceMarkdown": "sources/gesp/cpp/level-6/GESP_2024年9月_C++6级试题.md"
       },
       {
         "id": "gesp-cpp6-2024-09-choice-15",
         "sourceFile": "GESP_2024年9月_C++6级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "C"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "C",
+        "sourceMarkdown": "sources/gesp/cpp/level-6/GESP_2024年9月_C++6级试题.md"
       },
       {
         "id": "gesp-cpp6-2024-09-judgment-7",
         "sourceFile": "GESP_2024年9月_C++6级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "A"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "A",
+        "sourceMarkdown": "sources/gesp/cpp/level-6/GESP_2024年9月_C++6级试题.md"
       },
       {
         "id": "gesp-cpp6-2024-09-judgment-9",
         "sourceFile": "GESP_2024年9月_C++6级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "A"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "A",
+        "sourceMarkdown": "sources/gesp/cpp/level-6/GESP_2024年9月_C++6级试题.md"
       },
       {
         "id": "gesp-cpp6-2024-12-choice-13",
         "sourceFile": "GESP_2024年12月_C++6级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "C"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "C",
+        "sourceMarkdown": "sources/gesp/cpp/level-6/GESP_2024年12月_C++6级试题.md"
       },
       {
         "id": "gesp-cpp6-2024-12-choice-15",
         "sourceFile": "GESP_2024年12月_C++6级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "C"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "C",
+        "sourceMarkdown": "sources/gesp/cpp/level-6/GESP_2024年12月_C++6级试题.md"
       },
       {
         "id": "gesp-cpp6-2025-06-choice-3",
         "sourceFile": "GESP_2025年6月_C++6级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "B"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "B",
+        "sourceMarkdown": "sources/gesp/cpp/level-6/GESP_2025年6月_C++6级试题.md"
       },
       {
         "id": "gesp-cpp6-2025-06-judgment-5",
         "sourceFile": "GESP_2025年6月_C++6级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "B"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "B",
+        "sourceMarkdown": "sources/gesp/cpp/level-6/GESP_2025年6月_C++6级试题.md"
       },
       {
         "id": "gesp-cpp6-2025-12-choice-13",
         "sourceFile": "GESP_2025年12月_C++6级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "B"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "B",
+        "sourceMarkdown": "sources/gesp/cpp/level-6/GESP_2025年12月_C++6级试题.md"
       },
       {
         "id": "gesp-cpp6-2026-03-choice-6",
         "sourceFile": "GESP_2026年3月_C++6级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "B"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "B",
+        "sourceMarkdown": "sources/gesp/cpp/level-6/GESP_2026年3月_C++6级试题.md"
       },
       {
         "id": "gesp-cpp6-2026-03-choice-10",
         "sourceFile": "GESP_2026年3月_C++6级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "B"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "B",
+        "sourceMarkdown": "sources/gesp/cpp/level-6/GESP_2026年3月_C++6级试题.md"
       },
       {
         "id": "gesp-cpp6-2026-03-judgment-8",
         "sourceFile": "GESP_2026年3月_C++6级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "A"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "A",
+        "sourceMarkdown": "sources/gesp/cpp/level-6/GESP_2026年3月_C++6级试题.md"
       },
       {
         "id": "gesp-cpp7-2023-12-choice-15",
         "sourceFile": "GESP_2023年12月_C++7级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "B"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "B",
+        "sourceMarkdown": "sources/gesp/cpp/level-7/GESP_2023年12月_C++7级试题.md"
       },
       {
         "id": "gesp-cpp7-2023-12-judgment-1",
         "sourceFile": "GESP_2023年12月_C++7级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "A"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "A",
+        "sourceMarkdown": "sources/gesp/cpp/level-7/GESP_2023年12月_C++7级试题.md"
       },
       {
         "id": "gesp-cpp7-2023-12-judgment-2",
         "sourceFile": "GESP_2023年12月_C++7级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "A"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "A",
+        "sourceMarkdown": "sources/gesp/cpp/level-7/GESP_2023年12月_C++7级试题.md"
       },
       {
         "id": "gesp-cpp7-2023-12-judgment-3",
         "sourceFile": "GESP_2023年12月_C++7级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "B"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "B",
+        "sourceMarkdown": "sources/gesp/cpp/level-7/GESP_2023年12月_C++7级试题.md"
       },
       {
         "id": "gesp-cpp7-2024-03-choice-10",
         "sourceFile": "GESP_2024年3月_C++7级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "C"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "C",
+        "sourceMarkdown": "sources/gesp/cpp/level-7/GESP_2024年3月_C++7级试题.md"
       },
       {
         "id": "gesp-cpp7-2024-03-choice-14",
         "sourceFile": "GESP_2024年3月_C++7级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "A"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "A",
+        "sourceMarkdown": "sources/gesp/cpp/level-7/GESP_2024年3月_C++7级试题.md"
       },
       {
         "id": "gesp-cpp7-2024-06-choice-11",
         "sourceFile": "GESP_2024年6月_C++7级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "C"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "C",
+        "sourceMarkdown": "sources/gesp/cpp/level-7/GESP_2024年6月_C++7级试题.md"
       },
       {
         "id": "gesp-cpp7-2024-06-choice-12",
         "sourceFile": "GESP_2024年6月_C++7级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "A"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "A",
+        "sourceMarkdown": "sources/gesp/cpp/level-7/GESP_2024年6月_C++7级试题.md"
       },
       {
         "id": "gesp-cpp7-2024-06-choice-15",
         "sourceFile": "GESP_2024年6月_C++7级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "C"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "C",
+        "sourceMarkdown": "sources/gesp/cpp/level-7/GESP_2024年6月_C++7级试题.md"
       },
       {
         "id": "gesp-cpp7-2024-06-choice-2",
         "sourceFile": "GESP_2024年6月_C++7级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "D"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "D",
+        "sourceMarkdown": "sources/gesp/cpp/level-7/GESP_2024年6月_C++7级试题.md"
       },
       {
         "id": "gesp-cpp7-2024-06-choice-6",
         "sourceFile": "GESP_2024年6月_C++7级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "A"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "A",
+        "sourceMarkdown": "sources/gesp/cpp/level-7/GESP_2024年6月_C++7级试题.md"
       },
       {
         "id": "gesp-cpp7-2024-06-judgment-3",
         "sourceFile": "GESP_2024年6月_C++7级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "B"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "B",
+        "sourceMarkdown": "sources/gesp/cpp/level-7/GESP_2024年6月_C++7级试题.md"
       },
       {
         "id": "gesp-cpp7-2024-06-judgment-8",
         "sourceFile": "GESP_2024年6月_C++7级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "A"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "A",
+        "sourceMarkdown": "sources/gesp/cpp/level-7/GESP_2024年6月_C++7级试题.md"
       },
       {
         "id": "gesp-cpp7-2024-09-choice-12",
         "sourceFile": "GESP_2024年9月_C++7级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "C"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "C",
+        "sourceMarkdown": "sources/gesp/cpp/level-7/GESP_2024年9月_C++7级试题.md"
       },
       {
         "id": "gesp-cpp7-2024-09-choice-15",
         "sourceFile": "GESP_2024年9月_C++7级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "A"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "A",
+        "sourceMarkdown": "sources/gesp/cpp/level-7/GESP_2024年9月_C++7级试题.md"
       },
       {
         "id": "gesp-cpp7-2024-09-choice-5",
         "sourceFile": "GESP_2024年9月_C++7级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "A"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "A",
+        "sourceMarkdown": "sources/gesp/cpp/level-7/GESP_2024年9月_C++7级试题.md"
       },
       {
         "id": "gesp-cpp7-2024-12-choice-13",
         "sourceFile": "GESP_2024年12月_C++7级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "D"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "D",
+        "sourceMarkdown": "sources/gesp/cpp/level-7/GESP_2024年12月_C++7级试题.md"
       },
       {
         "id": "gesp-cpp7-2024-12-choice-15",
         "sourceFile": "GESP_2024年12月_C++7级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "A"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "A",
+        "sourceMarkdown": "sources/gesp/cpp/level-7/GESP_2024年12月_C++7级试题.md"
       },
       {
         "id": "gesp-cpp7-2024-12-choice-7",
         "sourceFile": "GESP_2024年12月_C++7级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "B"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "B",
+        "sourceMarkdown": "sources/gesp/cpp/level-7/GESP_2024年12月_C++7级试题.md"
       },
       {
         "id": "gesp-cpp7-2024-12-choice-9",
         "sourceFile": "GESP_2024年12月_C++7级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "D"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "D",
+        "sourceMarkdown": "sources/gesp/cpp/level-7/GESP_2024年12月_C++7级试题.md"
       },
       {
         "id": "gesp-cpp7-2024-12-judgment-3",
         "sourceFile": "GESP_2024年12月_C++7级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "A"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "A",
+        "sourceMarkdown": "sources/gesp/cpp/level-7/GESP_2024年12月_C++7级试题.md"
       },
       {
         "id": "gesp-cpp7-2024-12-judgment-4",
         "sourceFile": "GESP_2024年12月_C++7级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "B"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "B",
+        "sourceMarkdown": "sources/gesp/cpp/level-7/GESP_2024年12月_C++7级试题.md"
       },
       {
         "id": "gesp-cpp7-2024-12-judgment-7",
         "sourceFile": "GESP_2024年12月_C++7级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "A"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "A",
+        "sourceMarkdown": "sources/gesp/cpp/level-7/GESP_2024年12月_C++7级试题.md"
       },
       {
         "id": "gesp-cpp7-2024-12-judgment-9",
         "sourceFile": "GESP_2024年12月_C++7级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "A"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "A",
+        "sourceMarkdown": "sources/gesp/cpp/level-7/GESP_2024年12月_C++7级试题.md"
       },
       {
         "id": "gesp-cpp7-2025-03-choice-5",
         "sourceFile": "GESP_2025年3月_C++7级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "B"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "B",
+        "sourceMarkdown": "sources/gesp/cpp/level-7/GESP_2025年3月_C++7级试题.md"
       },
       {
         "id": "gesp-cpp7-2025-03-choice-7",
         "sourceFile": "GESP_2025年3月_C++7级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "B"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "B",
+        "sourceMarkdown": "sources/gesp/cpp/level-7/GESP_2025年3月_C++7级试题.md"
       },
       {
         "id": "gesp-cpp7-2025-06-choice-15",
         "sourceFile": "GESP_2025年6月_C++7级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "B"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "B",
+        "sourceMarkdown": "sources/gesp/cpp/level-7/GESP_2025年6月_C++7级试题.md"
       },
       {
         "id": "gesp-cpp7-2025-06-choice-6",
         "sourceFile": "GESP_2025年6月_C++7级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "D"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "D",
+        "sourceMarkdown": "sources/gesp/cpp/level-7/GESP_2025年6月_C++7级试题.md"
       },
       {
         "id": "gesp-cpp7-2025-09-choice-15",
         "sourceFile": "GESP_2025年9月_C++7级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "B"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "B",
+        "sourceMarkdown": "sources/gesp/cpp/level-7/GESP_2025年9月_C++7级试题.md"
       },
       {
         "id": "gesp-cpp7-2025-09-choice-6",
         "sourceFile": "GESP_2025年9月_C++7级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "C"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "C",
+        "sourceMarkdown": "sources/gesp/cpp/level-7/GESP_2025年9月_C++7级试题.md"
       },
       {
         "id": "gesp-cpp7-2025-09-judgment-6",
         "sourceFile": "GESP_2025年9月_C++7级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "A"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "A",
+        "sourceMarkdown": "sources/gesp/cpp/level-7/GESP_2025年9月_C++7级试题.md"
       },
       {
         "id": "gesp-cpp7-2025-12-choice-12",
         "sourceFile": "GESP_2025年12月_C++7级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "C"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "C",
+        "sourceMarkdown": "sources/gesp/cpp/level-7/GESP_2025年12月_C++7级试题.md"
       },
       {
         "id": "gesp-cpp7-2025-12-choice-14",
         "sourceFile": "GESP_2025年12月_C++7级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "B"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "B",
+        "sourceMarkdown": "sources/gesp/cpp/level-7/GESP_2025年12月_C++7级试题.md"
       },
       {
         "id": "gesp-cpp7-2025-12-choice-15",
         "sourceFile": "GESP_2025年12月_C++7级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "C"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "C",
+        "sourceMarkdown": "sources/gesp/cpp/level-7/GESP_2025年12月_C++7级试题.md"
       },
       {
         "id": "gesp-cpp7-2025-12-judgment-5",
         "sourceFile": "GESP_2025年12月_C++7级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "A"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "A",
+        "sourceMarkdown": "sources/gesp/cpp/level-7/GESP_2025年12月_C++7级试题.md"
       },
       {
         "id": "gesp-cpp7-2025-12-judgment-7",
         "sourceFile": "GESP_2025年12月_C++7级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "B"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "B",
+        "sourceMarkdown": "sources/gesp/cpp/level-7/GESP_2025年12月_C++7级试题.md"
       },
       {
         "id": "gesp-cpp7-2025-12-judgment-9",
         "sourceFile": "GESP_2025年12月_C++7级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "A"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "A",
+        "sourceMarkdown": "sources/gesp/cpp/level-7/GESP_2025年12月_C++7级试题.md"
       },
       {
         "id": "gesp-cpp7-2026-03-choice-10",
         "sourceFile": "GESP_2026年3月_C++7级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "B"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "B",
+        "sourceMarkdown": "sources/gesp/cpp/level-7/GESP_2026年3月_C++7级试题.md"
       },
       {
         "id": "gesp-cpp7-2026-03-choice-11",
         "sourceFile": "GESP_2026年3月_C++7级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "B"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "B",
+        "sourceMarkdown": "sources/gesp/cpp/level-7/GESP_2026年3月_C++7级试题.md"
       },
       {
         "id": "gesp-cpp8-2023-12-choice-10",
         "sourceFile": "GESP_2023年12月_C++8级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "C"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "C",
+        "sourceMarkdown": "sources/gesp/cpp/level-8/GESP_2023年12月_C++8级试题.md"
       },
       {
         "id": "gesp-cpp8-2023-12-choice-12",
         "sourceFile": "GESP_2023年12月_C++8级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "B"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "B",
+        "sourceMarkdown": "sources/gesp/cpp/level-8/GESP_2023年12月_C++8级试题.md"
       },
       {
         "id": "gesp-cpp8-2023-12-judgment-9",
         "sourceFile": "GESP_2023年12月_C++8级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "B"
-      },
-      {
-        "id": "gesp-cpp8-2024-03-choice-6",
-        "sourceFile": "GESP_2024年3月_C++8级试题.pdf",
-        "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "D"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "B",
+        "sourceMarkdown": "sources/gesp/cpp/level-8/GESP_2023年12月_C++8级试题.md"
       },
       {
         "id": "gesp-cpp8-2024-03-choice-8",
         "sourceFile": "GESP_2024年3月_C++8级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "A"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "A",
+        "sourceMarkdown": "sources/gesp/cpp/level-8/GESP_2024年3月_C++8级试题.md"
       },
       {
         "id": "gesp-cpp8-2024-03-judgment-5",
         "sourceFile": "GESP_2024年3月_C++8级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "B"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "B",
+        "sourceMarkdown": "sources/gesp/cpp/level-8/GESP_2024年3月_C++8级试题.md"
       },
       {
         "id": "gesp-cpp8-2024-03-judgment-6",
         "sourceFile": "GESP_2024年3月_C++8级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "B"
-      },
-      {
-        "id": "gesp-cpp8-2024-06-choice-10",
-        "sourceFile": "GESP_2024年6月_C++8级试题.pdf",
-        "status": "verified",
-        "note": "原卷 B 写成“两个质数”，补明不同，避免把同一个质数取两次导致多解；原卷选项 D 为错误选项。",
-        "answer": "D"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "B",
+        "sourceMarkdown": "sources/gesp/cpp/level-8/GESP_2024年3月_C++8级试题.md"
       },
       {
         "id": "gesp-cpp8-2024-06-choice-12",
         "sourceFile": "GESP_2024年6月_C++8级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "C"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "C",
+        "sourceMarkdown": "sources/gesp/cpp/level-8/GESP_2024年6月_C++8级试题.md"
       },
       {
         "id": "gesp-cpp8-2024-06-judgment-1",
         "sourceFile": "GESP_2024年6月_C++8级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "A"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "A",
+        "sourceMarkdown": "sources/gesp/cpp/level-8/GESP_2024年6月_C++8级试题.md"
       },
       {
         "id": "gesp-cpp8-2024-06-judgment-5",
         "sourceFile": "GESP_2024年6月_C++8级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "A"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "A",
+        "sourceMarkdown": "sources/gesp/cpp/level-8/GESP_2024年6月_C++8级试题.md"
       },
       {
         "id": "gesp-cpp8-2024-06-judgment-6",
         "sourceFile": "GESP_2024年6月_C++8级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "B"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "B",
+        "sourceMarkdown": "sources/gesp/cpp/level-8/GESP_2024年6月_C++8级试题.md"
       },
       {
         "id": "gesp-cpp8-2024-09-judgment-7",
         "sourceFile": "GESP_2024年9月_C++8级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "B"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "B",
+        "sourceMarkdown": "sources/gesp/cpp/level-8/GESP_2024年9月_C++8级试题.md"
       },
       {
         "id": "gesp-cpp8-2024-09-judgment-9",
         "sourceFile": "GESP_2024年9月_C++8级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "A"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "A",
+        "sourceMarkdown": "sources/gesp/cpp/level-8/GESP_2024年9月_C++8级试题.md"
       },
       {
         "id": "gesp-cpp8-2024-12-choice-7",
         "sourceFile": "GESP_2024年12月_C++8级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "C"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "C",
+        "sourceMarkdown": "sources/gesp/cpp/level-8/GESP_2024年12月_C++8级试题.md"
       },
       {
         "id": "gesp-cpp8-2024-12-judgment-10",
         "sourceFile": "GESP_2024年12月_C++8级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "B"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "B",
+        "sourceMarkdown": "sources/gesp/cpp/level-8/GESP_2024年12月_C++8级试题.md"
       },
       {
         "id": "gesp-cpp8-2024-12-judgment-3",
         "sourceFile": "GESP_2024年12月_C++8级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "A"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "A",
+        "sourceMarkdown": "sources/gesp/cpp/level-8/GESP_2024年12月_C++8级试题.md"
       },
       {
         "id": "gesp-cpp8-2024-12-judgment-4",
         "sourceFile": "GESP_2024年12月_C++8级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "B"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "B",
+        "sourceMarkdown": "sources/gesp/cpp/level-8/GESP_2024年12月_C++8级试题.md"
       },
       {
         "id": "gesp-cpp8-2024-12-judgment-8",
         "sourceFile": "GESP_2024年12月_C++8级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "B"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "B",
+        "sourceMarkdown": "sources/gesp/cpp/level-8/GESP_2024年12月_C++8级试题.md"
       },
       {
         "id": "gesp-cpp8-2025-03-choice-2",
         "sourceFile": "GESP_2025年3月_C++8级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "C"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "C",
+        "sourceMarkdown": "sources/gesp/cpp/level-8/GESP_2025年3月_C++8级试题.md"
       },
       {
         "id": "gesp-cpp8-2025-03-choice-4",
         "sourceFile": "GESP_2025年3月_C++8级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "A"
-      },
-      {
-        "id": "gesp-cpp8-2025-03-choice-5",
-        "sourceFile": "GESP_2025年3月_C++8级试题.pdf",
-        "status": "verified",
-        "note": "原卷“包含数字5的个数”有歧义，参考答案 603 对应数字 5 的出现次数，而不是含 5 的整数个数（545）；题干已明确计数对象。",
-        "answer": "D"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "A",
+        "sourceMarkdown": "sources/gesp/cpp/level-8/GESP_2025年3月_C++8级试题.md"
       },
       {
         "id": "gesp-cpp8-2025-06-choice-4",
         "sourceFile": "GESP_2025年6月_C++8级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "D"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "D",
+        "sourceMarkdown": "sources/gesp/cpp/level-8/GESP_2025年6月_C++8级试题.md"
       },
       {
         "id": "gesp-cpp8-2025-06-choice-6",
         "sourceFile": "GESP_2025年6月_C++8级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "B"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "B",
+        "sourceMarkdown": "sources/gesp/cpp/level-8/GESP_2025年6月_C++8级试题.md"
       },
       {
         "id": "gesp-cpp8-2025-06-judgment-10",
         "sourceFile": "GESP_2025年6月_C++8级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "A"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "A",
+        "sourceMarkdown": "sources/gesp/cpp/level-8/GESP_2025年6月_C++8级试题.md"
       },
       {
         "id": "gesp-cpp8-2025-06-judgment-3",
         "sourceFile": "GESP_2025年6月_C++8级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "A"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "A",
+        "sourceMarkdown": "sources/gesp/cpp/level-8/GESP_2025年6月_C++8级试题.md"
       },
       {
         "id": "gesp-cpp8-2025-06-judgment-8",
         "sourceFile": "GESP_2025年6月_C++8级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "B"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "B",
+        "sourceMarkdown": "sources/gesp/cpp/level-8/GESP_2025年6月_C++8级试题.md"
       },
       {
         "id": "gesp-cpp8-2025-06-judgment-9",
         "sourceFile": "GESP_2025年6月_C++8级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "A"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "A",
+        "sourceMarkdown": "sources/gesp/cpp/level-8/GESP_2025年6月_C++8级试题.md"
       },
       {
         "id": "gesp-cpp8-2025-09-choice-6",
         "sourceFile": "GESP_2025年9月_C++8级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "D"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "D",
+        "sourceMarkdown": "sources/gesp/cpp/level-8/GESP_2025年9月_C++8级试题.md"
       },
       {
         "id": "gesp-cpp8-2025-09-choice-7",
         "sourceFile": "GESP_2025年9月_C++8级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "B"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "B",
+        "sourceMarkdown": "sources/gesp/cpp/level-8/GESP_2025年9月_C++8级试题.md"
       },
       {
         "id": "gesp-cpp8-2025-09-judgment-10",
         "sourceFile": "GESP_2025年9月_C++8级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "B"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "B",
+        "sourceMarkdown": "sources/gesp/cpp/level-8/GESP_2025年9月_C++8级试题.md"
       },
       {
         "id": "gesp-cpp8-2025-09-judgment-8",
         "sourceFile": "GESP_2025年9月_C++8级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "A"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "A",
+        "sourceMarkdown": "sources/gesp/cpp/level-8/GESP_2025年9月_C++8级试题.md"
       },
       {
         "id": "gesp-cpp8-2025-12-choice-4",
         "sourceFile": "GESP_2025年12月_C++8级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "C"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "C",
+        "sourceMarkdown": "sources/gesp/cpp/level-8/GESP_2025年12月_C++8级试题.md"
       },
       {
         "id": "gesp-cpp8-2025-12-judgment-1",
         "sourceFile": "GESP_2025年12月_C++8级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "A"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "A",
+        "sourceMarkdown": "sources/gesp/cpp/level-8/GESP_2025年12月_C++8级试题.md"
       },
       {
         "id": "gesp-cpp8-2025-12-judgment-5",
         "sourceFile": "GESP_2025年12月_C++8级试题.pdf",
         "status": "verified",
-        "note": "原卷图文核对并独立推导",
-        "answer": "A"
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
+        "answer": "A",
+        "sourceMarkdown": "sources/gesp/cpp/level-8/GESP_2025年12月_C++8级试题.md"
       },
       {
         "id": "gesp-cpp5-2023-12-judgment-5",
         "sourceFile": "GESP_2023年12月_C++5级试题.pdf",
         "status": "verified",
-        "note": "原卷题干漏掉 N>1；CCF 官方解析明确补充“大于1的整数”。据此补全范围，而不是改变原卷考点或答案。",
+        "note": "保留已核对的题目解析，题干和选项来自 Markdown",
         "answer": "A",
+        "sourceMarkdown": "sources/gesp/cpp/level-5/GESP_2023年12月_C++5级试题.md",
         "sourceUrl": "https://gesp.ccf.org.cn/101/attach/1594750635343904.pdf"
       },
       {
@@ -2134,6 +2221,7 @@
         "status": "needs-confirmation",
         "note": "原卷标错，但标准等边正方形切分的可行性具有单调性，可用二分答案；原题也未完整说明切分条件。",
         "answer": "B",
+        "sourceMarkdown": "sources/gesp/cpp/level-5/GESP_2023年12月_C++5级试题.md",
         "sourceUrl": "https://gesp.ccf.org.cn/101/attach/1594750635343904.pdf"
       },
       {
@@ -2142,6 +2230,7 @@
         "status": "needs-confirmation",
         "note": "原卷标错，但普通 BST 查找最坏为 O(N)，题干未限定平均情况或平衡条件。",
         "answer": "B",
+        "sourceMarkdown": "sources/gesp/cpp/level-6/GESP_2024年3月_C++6级试题.md",
         "sourceUrl": "https://gesp.ccf.org.cn/101/attach/1602047203868704.pdf"
       },
       {
@@ -2150,6 +2239,7 @@
         "status": "needs-confirmation",
         "note": "已恢复原卷公式。按 n≥2、无自环无重边的通常约定，四项均成立，原卷标答 C 与其公式冲突。",
         "answer": "C",
+        "sourceMarkdown": "sources/gesp/cpp/level-7/GESP_2024年12月_C++7级试题.md",
         "sourceUrl": "https://gesp.ccf.org.cn/101/attach/1650239779897376.pdf"
       },
       {
@@ -2157,14 +2247,16 @@
         "sourceFile": "GESP_2024年6月_C++8级试题.pdf",
         "status": "needs-confirmation",
         "note": "原卷标对，但 int 平方与加法可能先溢出；题干未限定边长范围。",
-        "answer": "A"
+        "answer": "A",
+        "sourceMarkdown": "sources/gesp/cpp/level-8/GESP_2024年6月_C++8级试题.md"
       },
       {
         "id": "gesp-cpp8-2025-03-judgment-7",
         "sourceFile": "GESP_2025年3月_C++8级试题.pdf",
         "status": "needs-confirmation",
         "note": "原卷标错。若指平衡二叉搜索树则为 O(log N)，但仅“平衡”不保证键值有序，普通平衡二叉树查找仍可能 O(N)。",
-        "answer": "B"
+        "answer": "B",
+        "sourceMarkdown": "sources/gesp/cpp/level-8/GESP_2025年3月_C++8级试题.md"
       },
       {
         "id": "gesp-cpp2-2023-12-choice-11",
@@ -2253,6 +2345,158 @@
         "note": "“符合除法数学规律”未说明是实数除法还是整数除法。对正整数合法右移，后者恰好向下取整。",
         "answer": "D",
         "sourceMarkdown": "sources/gesp/cpp/level-3/GESP_2026年9月_C++3级试题.md"
+      },
+      {
+        "id": "gesp-cpp5-2024-12-choice-15",
+        "sourceFile": "GESP_2024年12月_C++5级试题.pdf",
+        "status": "needs-confirmation",
+        "note": "B 符合低位在前的表示方式，C 给出的两数组长度之和也是合法的时间上界，单选答案不唯一。",
+        "answer": "B",
+        "sourceMarkdown": "sources/gesp/cpp/level-5/GESP_2024年12月_C++5级试题.md"
+      },
+      {
+        "id": "gesp-cpp5-2025-03-choice-8",
+        "sourceFile": "GESP_2025年3月_C++5级试题.pdf",
+        "status": "needs-confirmation",
+        "note": "factorialB 在 n 大于 1 的路径缺少返回值，A 和 D 都有问题。",
+        "answer": "D",
+        "sourceMarkdown": "sources/gesp/cpp/level-5/GESP_2025年3月_C++5级试题.md"
+      },
+      {
+        "id": "gesp-cpp5-2025-06-choice-14",
+        "sourceFile": "GESP_2025年6月_C++5级试题.pdf",
+        "status": "needs-confirmation",
+        "note": "D 对稳定性的判断错误，A 的边界方向也写反，随机枢轴也不能保证排除最坏情况。",
+        "answer": "D",
+        "sourceMarkdown": "sources/gesp/cpp/level-5/GESP_2025年6月_C++5级试题.md"
+      },
+      {
+        "id": "gesp-cpp6-2023-09-choice-6",
+        "sourceFile": "GESP_2023年9月_C++6级试题.pdf",
+        "status": "needs-confirmation",
+        "note": "D 混淆了编译错误和运行错误。若 B 的“全局”专指全局命名空间，嵌套命名空间也构成反例。",
+        "answer": "D",
+        "sourceMarkdown": "sources/gesp/cpp/level-6/GESP_2023年9月_C++6级试题.md"
+      },
+      {
+        "id": "gesp-cpp6-2023-09-choice-15",
+        "sourceFile": "GESP_2023年9月_C++6级试题.pdf",
+        "status": "needs-confirmation",
+        "note": "D 对静态对象初始化时机的表述过于绝对，B 关于静态常量只能在类外初始化的说法也有反例。",
+        "answer": "D",
+        "sourceMarkdown": "sources/gesp/cpp/level-6/GESP_2023年9月_C++6级试题.md"
+      },
+      {
+        "id": "gesp-cpp6-2023-12-choice-1",
+        "sourceFile": "GESP_2023年12月_C++6级试题.pdf",
+        "status": "needs-confirmation",
+        "note": "D 所说的嵌套具名函数定义不合法，C 把函数当作类或对象也不成立，A 的“一切皆对象”过于宽泛。",
+        "answer": "D",
+        "sourceMarkdown": "sources/gesp/cpp/level-6/GESP_2023年12月_C++6级试题.md"
+      },
+      {
+        "id": "gesp-cpp6-2024-03-judgment-10",
+        "sourceFile": "GESP_2024年3月_C++6级试题.pdf",
+        "status": "needs-confirmation",
+        "note": "两个码字可以共享开头。前缀编码禁止的是某个完整码字成为另一个码字的前缀。",
+        "answer": "B",
+        "sourceMarkdown": "sources/gesp/cpp/level-6/GESP_2024年3月_C++6级试题.md"
+      },
+      {
+        "id": "gesp-cpp6-2025-12-judgment-4",
+        "sourceFile": "GESP_2025年12月_C++6级试题.pdf",
+        "status": "needs-confirmation",
+        "note": "按常规写法 BFS 用队列；若允许用两个栈模拟队列，“可用栈来实现”也成立。",
+        "answer": "B",
+        "sourceMarkdown": "sources/gesp/cpp/level-6/GESP_2025年12月_C++6级试题.md"
+      },
+      {
+        "id": "gesp-cpp6-2023-12-judgment-3",
+        "sourceFile": "GESP_2023年12月_C++6级试题.pdf",
+        "status": "needs-confirmation",
+        "note": "标答按类自行重载下标运算符理解；隐式转换为指针后也可使用内建下标，不要求该类自行重载。",
+        "answer": "A",
+        "sourceMarkdown": "sources/gesp/cpp/level-6/GESP_2023年12月_C++6级试题.md"
+      },
+      {
+        "id": "gesp-cpp6-2023-09-judgment-9",
+        "sourceFile": "GESP_2023年9月_C++6级试题.pdf",
+        "status": "needs-confirmation",
+        "note": "按本卷的树遍历语境为 O(N)；题干未限定为树，一般图的邻接表 BFS 为 O(V+E)。",
+        "answer": "A",
+        "sourceMarkdown": "sources/gesp/cpp/level-6/GESP_2023年9月_C++6级试题.md"
+      },
+      {
+        "id": "gesp-cpp6-2024-06-judgment-8",
+        "sourceFile": "GESP_2024年6月_C++6级试题.pdf",
+        "status": "needs-confirmation",
+        "note": "题干省略“直接”二字。静态成员函数没有 this，但可以通过显式对象访问非静态数据成员。",
+        "answer": "A",
+        "sourceMarkdown": "sources/gesp/cpp/level-6/GESP_2024年6月_C++6级试题.md"
+      },
+      {
+        "id": "gesp-cpp6-2024-12-judgment-2",
+        "sourceFile": "GESP_2024年12月_C++6级试题.pdf",
+        "status": "needs-confirmation",
+        "note": "标答按“直接访问”判分；若通过显式对象，静态成员函数也可以访问非静态数据成员。",
+        "answer": "B",
+        "sourceMarkdown": "sources/gesp/cpp/level-6/GESP_2024年12月_C++6级试题.md"
+      },
+      {
+        "id": "gesp-cpp7-2024-09-choice-14",
+        "sourceFile": "GESP_2024年9月_C++7级试题.pdf",
+        "status": "needs-confirmation",
+        "note": "递归结果没有写回缓存。原卷 B 的 φ=(√5−1)/2 小于 1，不能作为递归的指数时间上界。",
+        "answer": "B",
+        "sourceMarkdown": "sources/gesp/cpp/level-7/GESP_2024年9月_C++7级试题.md"
+      },
+      {
+        "id": "gesp-cpp8-2024-03-choice-6",
+        "sourceFile": "GESP_2024年3月_C++8级试题.pdf",
+        "status": "needs-confirmation",
+        "note": "D 若只陈述“已有生成树的边数”则正确，若同时断言生成树存在则缺少连通条件。",
+        "answer": "D",
+        "sourceMarkdown": "sources/gesp/cpp/level-8/GESP_2024年3月_C++8级试题.md"
+      },
+      {
+        "id": "gesp-cpp8-2024-06-choice-10",
+        "sourceFile": "GESP_2024年6月_C++8级试题.pdf",
+        "status": "needs-confirmation",
+        "note": "B 在默认取两个不同的质数时成立。若允许相同，B 也有反例。",
+        "answer": "D",
+        "sourceMarkdown": "sources/gesp/cpp/level-8/GESP_2024年6月_C++8级试题.md"
+      },
+      {
+        "id": "gesp-cpp8-2024-12-choice-12",
+        "sourceFile": "GESP_2024年12月_C++8级试题.pdf",
+        "status": "needs-confirmation",
+        "note": "B 的松弛公式正确，但原代码在松弛起点前就将起点置为已访问，单填横线不能修复程序。",
+        "answer": "B",
+        "sourceMarkdown": "sources/gesp/cpp/level-8/GESP_2024年12月_C++8级试题.md"
+      },
+      {
+        "id": "gesp-cpp8-2024-12-choice-13",
+        "sourceFile": "GESP_2024年12月_C++8级试题.pdf",
+        "status": "needs-confirmation",
+        "note": "原代码首轮退出，紧确时间阶为 Θ(v)。B 对应修复后的线性扫描 Dijkstra 的通常最坏上界。",
+        "answer": "B",
+        "sourceMarkdown": "sources/gesp/cpp/level-8/GESP_2024年12月_C++8级试题.md"
+      },
+      {
+        "id": "gesp-cpp8-2025-03-choice-5",
+        "sourceFile": "GESP_2025年3月_C++8级试题.pdf",
+        "status": "needs-confirmation",
+        "note": "题干可理解为“含 5 的整数有几个”，原卷选项采用“数字 5 出现多少次”。",
+        "answer": "D",
+        "sourceMarkdown": "sources/gesp/cpp/level-8/GESP_2025年3月_C++8级试题.md"
+      },
+      {
+        "id": "gesp-cpp8-2025-09-choice-11",
+        "sourceFile": "GESP_2025年9月_C++8级试题.pdf",
+        "status": "needs-confirmation",
+        "note": "原代码把起点过早标为已访问，首轮扫描即退出。A 对应通常的朴素 Dijkstra。",
+        "answer": "A",
+        "sourceMarkdown": "sources/gesp/cpp/level-8/GESP_2025年9月_C++8级试题.md"
       }
     ]
   }

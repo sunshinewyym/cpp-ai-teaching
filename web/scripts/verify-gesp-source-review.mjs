@@ -16,10 +16,25 @@ assert.ok(Object.keys(disputes).length >= 5, 'Previously recorded source dispute
 assert.deepEqual(Object.keys(audit.warnings).sort(), Object.keys(disputes).sort());
 assert.equal(audit.sourceReview.count, Object.keys(fixes).length + Object.keys(disputes).length);
 assert.equal(audit.sourceReview.confirmed, Object.keys(fixes).length);
+const recentlyImported = ['GESP-6', 'GESP-7', 'GESP-8'];
+for (const level of recentlyImported) {
+  assert.equal(audit.byLevel[level], [...qs.values()].filter(q => q.source.level === level).length);
+}
+for (const q of qs.values()) {
+  if (!recentlyImported.includes(q.source.level)) continue;
+  const record = progress.reviewed[q.id];
+  assert.equal(record.sourceReview, 'markdown', q.id);
+  assert.equal(record.status, disputes[q.id] ? 'source-dispute' : 'ok', q.id);
+  assert.equal(record.questionHash,
+    sha(JSON.stringify([q.id, q.source.questionType, q.question, q.options, q.answer])), q.id);
+  assert.equal(record.explanationHash, sha(q.explanation.trim()), q.id);
+  assert.equal(progress.fingerprints[q.id], record.questionHash, q.id);
+  assert.equal(cache[q.id], q.explanation, q.id);
+}
 for (const [id, fix] of Object.entries({ ...fixes, ...disputes })) {
   const q = qs.get(id);
   assert.ok(q, id);
-  const fromIndexedMarkdown = ['GESP-2', 'GESP-3'].includes(q.source.level)
+  const fromIndexedMarkdown = ['GESP-2', 'GESP-3', 'GESP-5', 'GESP-6', 'GESP-7', 'GESP-8'].includes(q.source.level)
     && gespPapers[q.source.level][q.source.session].sourceMarkdown;
   if (fromIndexedMarkdown) {
     assert.equal(progress.reviewed[id].sourceReview, 'markdown', `${id}: Markdown provenance`);

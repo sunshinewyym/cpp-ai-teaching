@@ -2061,7 +2061,8 @@ def apply_verified_corrections(papers: dict, only_level: int | None = None) -> N
     confirmed = json.loads((scripts / "gesp_verified_corrections.json").read_text(encoding="utf-8"))
     disputed = json.loads((scripts / "gesp_source_disputes.json").read_text(encoding="utf-8"))
     indexed_papers = {
-        paper["id"] for level in ("GESP-2", "GESP-3") for paper in papers[level].values()
+        paper["id"] for level in ("GESP-2", "GESP-3", "GESP-5", "GESP-6", "GESP-7", "GESP-8")
+        for paper in papers[level].values()
         if "sourceMarkdown" in paper
     }
     for question_id, fix in {**confirmed, **disputed}.items():
@@ -2210,10 +2211,9 @@ def build(only_level: int | None = None):
     errors = []
     count = 0
     for level in levels:
-        if level in (1, 2, 3, 4):
-            files = [Path(source).with_suffix(".pdf") for key, source in markdown_sources.items()
-                     if key.startswith(f"gesp-cpp{level}-")]
-        else:
+        files = [Path(source).with_suffix(".pdf") for key, source in markdown_sources.items()
+                 if key.startswith(f"gesp-cpp{level}-")]
+        if not files and level == 8:
             folder = next(p for p in ROOT.iterdir() if p.is_dir() and p.name.startswith(f"GESP_C++{level}"))
             files = sorted(folder.glob("*.pdf"))
         if not files:

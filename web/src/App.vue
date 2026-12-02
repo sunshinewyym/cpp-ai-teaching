@@ -381,10 +381,12 @@ import { parseCoursewareEntry } from './utils/courseware';
 const markdownRenderer = new marked.Renderer();
 markdownRenderer.code = (code, infoString) => {
   const language = (infoString || '').trim().split(/\s+/)[0];
+  const startLine = /^cpp\s+start=([1-9]\d{0,5})$/.exec((infoString || '').trim())?.[1];
   const highlighted = language && hljs.getLanguage(language)
     ? hljs.highlight(code, { language }).value
     : hljs.highlightAuto(code).value;
-  return `<pre><code class="hljs language-${language || 'plaintext'}">${highlighted}</code></pre>`;
+  const startAttribute = startLine ? ` data-start-line="${startLine}"` : '';
+  return `<pre><code class="hljs language-${language || 'plaintext'}"${startAttribute}>${highlighted}</code></pre>`;
 };
 
 // Code fences keep their indentation and use the existing highlight.js theme.

@@ -83,7 +83,7 @@ scripts/                CSP 题库导入脚本
 
 考级练习使用仓库内的预生成题库，启动项目时可直接使用。[GESP 题库](web/src/data/gespPapers.js)
 
-一级至四级题源包含 Gemini 根据原卷 PDF 转录的整卷 Markdown，文件名保留年份、月份和级别。每张完整试卷收录 15 道单选题和 10 道判断题。`sourceMarkdown` 记录题源的项目相对路径，`sourceFile` 记录原始 PDF 文件名。[题源索引](sources/gesp/index.json)
+一级至八级共 108 套试卷，题源包含 Gemini 根据原卷 PDF 转录的整卷 Markdown，文件名保留年份、月份和级别。每张完整试卷收录 15 道单选题和 10 道判断题。`sourceMarkdown` 记录题源的项目相对路径，`sourceFile` 记录原始 PDF 文件名。[题源索引](sources/gesp/index.json)
 
 安装 `pdfplumber`、`pypdfium2` 和 `Pillow` 后，可在项目根目录运行 `py -3 web/scripts/build_gesp_library.py --level 3` 重建三级题库。转录后的题面与答案应对照原卷确认。
 

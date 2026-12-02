@@ -24,7 +24,7 @@ for (const [id, correction] of Object.entries({ ...corrections, ...disputes })) 
   const q = questions.get(id);
   assert.ok(q, `Unknown question: ${id}`);
   const paper = gespPapers[q.source.level][q.source.session];
-  const indexedMarkdown = [2, 3].includes(paper.level) && Boolean(paper.sourceMarkdown);
+  const indexedMarkdown = [2, 3, 5, 6, 7, 8].includes(paper.level) && Boolean(paper.sourceMarkdown);
   if (indexedMarkdown) {
     if (correction.answer) assert.equal(q.answer, correction.answer, `${id}: Markdown answer differs from source review`);
   } else {
