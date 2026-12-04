@@ -8,13 +8,22 @@
         <h3>新建整卷任务</h3>
         <div class="form">
           <label>试卷类型
-            <select v-model="form.paperType" @change="selectDefaultPaper">
+            <select v-model="form.paperType" @change="gespLevel = ''; selectDefaultPaper()">
               <option value="CSP">CSP</option>
               <option value="GESP">GESP</option>
             </select>
           </label>
+          <label v-if="form.paperType === 'GESP'">GESP 级别
+            <select v-model="gespLevel" @change="form.paperKey = ''">
+              <option disabled value="">请选择级别</option>
+              <option v-for="level in 8" :key="level" :value="'GESP-' + level">{{ level }} 级</option>
+            </select>
+          </label>
           <label>试卷
             <select v-model="form.paperKey" :disabled="!filteredAvailablePapers.length">
+              <option v-if="form.paperType === 'GESP'" disabled value="">
+                {{ !gespLevel ? '请先选择级别' : filteredAvailablePapers.length ? '请选择试卷' : '该级别暂无试卷' }}
+              </option>
               <option v-for="paper in filteredAvailablePapers" :key="paper.paperKey" :value="paper.paperKey">
                 {{ paper.paperLabel }}（{{ paper.questionCount }}题，{{ paper.maxScore }}分）
               </option>
@@ -41,7 +50,7 @@
             <small>{{ student.class_name || '未分班' }}</small>
           </label>
         </div>
-        <button class="create-button" :disabled="busy || !selectedIds.length" @click="createAssignment">
+        <button class="create-button" :disabled="!canCreate" @click="createAssignment">
           {{ busy ? '保存中…' : '布置整卷' }}
         </button>
       </section>
@@ -245,13 +254,19 @@ const expandedQuestionDetails = ref(new Set());
 const availableExtraStudents = computed(() => students.value.filter(student =>
   !detail.value?.students?.some(item => Number(item.studentId) === Number(student.id))
 ));
-const filteredAvailablePapers = computed(() => availablePapers.value.filter(paper => paper.paperType === form.value.paperType));
 const form = ref({ paperType: 'CSP', paperKey: 'CSP-J-2025', title: '', deadline: '' });
+const gespLevel = ref('');
+const filteredAvailablePapers = computed(() => availablePapers.value.filter(paper =>
+  paper.paperType === form.value.paperType && (paper.paperType !== 'GESP' || paper.level === gespLevel.value)
+));
+const canCreate = computed(() => !busy.value && selectedIds.value.length > 0 &&
+  filteredAvailablePapers.value.some(paper => paper.paperKey === form.value.paperKey)
+);
 
 function selectDefaultPaper() {
   const papers = filteredAvailablePapers.value;
   if (!papers.some(paper => paper.paperKey === form.value.paperKey)) {
-    form.value.paperKey = papers[0]?.paperKey || '';
+    form.value.paperKey = form.value.paperType === 'CSP' ? (papers[0]?.paperKey || '') : '';
   }
 }
 
@@ -380,7 +395,6 @@ async function load() {
     assignments.value = Array.isArray(loadedAssignments) ? loadedAssignments : [];
     availablePapers.value = Array.isArray(loadedPapers) ? loadedPapers : [];
     selectDefaultPaper();
-    selectedIds.value = students.value.map(item => item.id);
     historyStudentId.value = Number(students.value[0]?.id || 0);
     // 历史记录默认折叠；后台预取不阻塞布置整卷区域的首屏显示。
     if (historyStudentId.value) void loadStudentHistory();
@@ -390,6 +404,7 @@ async function load() {
 }
 
 async function createAssignment() {
+  if (!canCreate.value) return;
   busy.value = true;
   error.value = '';
   try {
@@ -398,6 +413,7 @@ async function createAssignment() {
       body: JSON.stringify({ ...form.value, studentIds: selectedIds.value }),
     }));
     detail.value = data;
+    selectedIds.value = [];
     assignments.value = await readJson(await authFetch('/api/csp-papers/assignments'));
     form.value.title = '';
     resetHistory();
