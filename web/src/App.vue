@@ -13,7 +13,7 @@
       @logout="handleLogout"
     />
     <div class="main-content">
-      <header v-if="!coursewareCompact" class="app-header">
+      <header v-if="!coursewareCompact && activeTool !== 'gesp-knowledge-map'" class="app-header">
         <h1>🎓 C++ AI 教学助手</h1>
         <span class="course-label" v-if="courseTopic">📚 {{ courseTopic }}</span>
       </header>
@@ -112,7 +112,15 @@
 
       <CspPractice v-else-if="activeTool === 'csp-practice'" />
 
-      <GespPractice v-else-if="activeTool === 'gesp-practice'" :initial-paper="linkedGespPaper" />
+      <GespPractice
+        v-else-if="activeTool === 'gesp-practice'"
+        :initial-paper="linkedGespPaper"
+      />
+      <GespKnowledgeMap
+        v-else-if="activeTool === 'gesp-knowledge-map'"
+        v-model:level="gespMapLevel"
+        v-model:topic="gespMapTopic"
+      />
 
       <Leaderboard v-else-if="activeTool === 'leaderboard'" />
 
@@ -354,6 +362,7 @@ import AlgorithmVisualizer from './components/AlgorithmVisualizer.vue';
 import SyntaxVisualizer from './components/SyntaxVisualizer.vue';
 import CspPractice from './components/CspPractice.vue';
 import GespPractice from './components/GespPractice.vue';
+import GespKnowledgeMap from './components/GespKnowledgeMap.vue';
 import { gespPapers } from './data/gespPapers';
 import Leaderboard from './components/Leaderboard.vue';
 import ProblemList from './components/ProblemList.vue';
@@ -399,6 +408,8 @@ const paperLink = /^#gesp-cpp([1-8])-(\d{4}-\d{2})$/.exec(window.location.hash);
 const linkedGespPaper = paperLink ? gespPapers[`GESP-${paperLink[1]}`]?.[paperLink[2]] : null;
 const defaultTool = 'gesp-practice';
 const activeTool = ref(defaultTool);
+const gespMapLevel = ref(2);
+const gespMapTopic = ref('');
 const feedbackReady = ref(false);
 const feedbackAccessError = ref('');
 const courseTopic = ref('');
@@ -504,6 +515,8 @@ function onLoginSuccess() {
 }
 
 function handleLogout() {
+  gespMapLevel.value = 2;
+  gespMapTopic.value = '';
   clearAuth();
   coursewareInitialized.value = false;
   coursewareView.value = '';

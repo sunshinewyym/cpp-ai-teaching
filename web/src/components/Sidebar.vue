@@ -79,6 +79,7 @@ const sections = computed(() => {
   const competitionItems = [
     makeTool('csp-practice', '🏆', 'CSP-J/S 练习'),
     makeTool('gesp-practice', '🎯', 'GESP 考级练习'),
+    makeTool('gesp-knowledge-map', '🗺️', 'GESP 知识图谱'),
     makeTool('leaderboard', '🏅', '学习排行榜'),
     ...(isTeacher.value ? [makeTool('csp-paper-assignments', '📝', '整卷测评'), makeTool('homework-assignments', '📝', '作业管理')] : []),
     ...(!isTeacher.value ? [makeTool('student-csp-papers', '📝', '整卷任务', paperTaskCount.value), makeTool('student-homework', '📝', '我的作业', homeworkTaskCount.value)] : []),

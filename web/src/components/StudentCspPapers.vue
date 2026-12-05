@@ -1,5 +1,5 @@
 <template>
-  <div class="paper-page">
+  <div class="paper-page light-code-blocks">
     <header class="page-head">
       <div><p class="eyebrow">我的整卷任务</p><h2>📝 整卷任务</h2><p>整张试卷独立保存答案；解析开放前可以修改。</p></div>
       <button @click="loadAssignments" :disabled="loading">{{ loading ? '刷新中…' : '刷新任务' }}</button>

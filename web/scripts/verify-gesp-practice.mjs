@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { gespPapers, listGespQuestions } from '../src/data/gespPapers.js';
+import { knowledgeGroups, knowledgeTopics, questionTopics } from '../src/data/gespLevel2Knowledge.js';
 import { renderCspMarkdown } from '../src/utils/cspMarkdown.js';
 
 const sourceDisputes = JSON.parse(fs.readFileSync(new URL('./gesp_source_disputes.json', import.meta.url), 'utf8'));
@@ -620,5 +621,30 @@ for (let i = 1; i <= 100; i++) {
 }
 assert.deepEqual(squaresB, squaresC);
 assert.equal(q2('2023-12-choice-11').sourceReview?.status, 'needs-confirmation');
+
+// Ensure knowledge map links resolve to the original numbered questions.
+const mapTopics = new Set(knowledgeTopics.map(topic => topic.id));
+const mapGroups = new Set(knowledgeGroups.map(group => group.id));
+const classifiedQuestions = new Map();
+assert.equal(mapTopics.size, knowledgeTopics.length);
+for (const [session, mapSections] of Object.entries(questionTopics)) {
+  const sourcePaper = gespPapers['GESP-2'][session];
+  assert.ok(sourcePaper, session);
+  for (const type of ['choice', 'judgment']) {
+    const entries = sourcePaper.sections[type].questions;
+    assert.equal(mapSections[type].length, entries.length, sourcePaper.id + ': ' + type);
+    for (const item of entries) {
+      const topic = mapSections[type][item.number - 1];
+      assert.ok(mapTopics.has(topic), item.id);
+      classifiedQuestions.set(item.id, topic);
+    }
+  }
+}
+assert.equal(new Set(classifiedQuestions.values()).size, mapTopics.size);
+for (const topic of knowledgeTopics) {
+  assert.ok(mapGroups.has(topic.group), topic.id);
+  for (const prerequisite of topic.prerequisites || []) assert.ok(mapTopics.has(prerequisite), prerequisite);
+  for (const [id] of topic.examples) assert.equal(classifiedQuestions.get(id), topic.id, id);
+}
 
 console.log(`GESP practice verified: ${indexedQuestions.length} questions; official answers, tags and explanations passed (${Object.keys(sourceDisputes).length} explicit source disputes).`);

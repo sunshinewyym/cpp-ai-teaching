@@ -1,5 +1,5 @@
 <template>
-  <div class="paper-page">
+  <div class="paper-page light-code-blocks">
     <h2>📝 整卷测评</h2>
     <p class="hint">选择 CSP 或 GESP 完整试卷，布置给学生并查看每题答题情况。</p>
 

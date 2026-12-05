@@ -1,0 +1,23 @@
+.light-code-blocks pre {
+  margin: 10px 0 0;
+  padding: 14px 16px;
+  border: 1px solid #dce3ec;
+  border-radius: 6px;
+  background: #f6f8fb;
+  color: #243247;
+  overflow: auto;
+}
+.light-code-blocks pre > code.hljs {
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  overflow: visible;
+}
+
+.light-code-blocks pre .hljs-keyword, .light-code-blocks pre .hljs-type, .light-code-blocks pre .hljs-selector-tag { color: #8d2860; }
+.light-code-blocks pre .hljs-number, .light-code-blocks pre .hljs-literal, .light-code-blocks pre .hljs-meta,
+.light-code-blocks pre .hljs-operator, .light-code-blocks pre .hljs-attr, .light-code-blocks pre .hljs-variable { color: #075798; }
+.light-code-blocks pre .hljs-string, .light-code-blocks pre .hljs-char, .light-code-blocks pre .hljs-regexp { color: #176547; }
+.light-code-blocks pre .hljs-title, .light-code-blocks pre .hljs-built_in, .light-code-blocks pre .hljs-symbol { color: #64419b; }
+.light-code-blocks pre .hljs-comment, .light-code-blocks pre .hljs-doctag { color: #53657b; }
+.light-code-blocks pre .hljs-subst, .light-code-blocks pre .hljs-params { color: #243247; }

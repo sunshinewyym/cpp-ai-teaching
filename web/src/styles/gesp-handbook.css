@@ -1,0 +1,1946 @@
+/* Layout and palette from the supplied GESP C++ level 4 handbook. */
+.gesp-handbook {
+  --ink: #292638;
+  --muted: #676571;
+  --purple: #5543ba;
+  --deep: #45349b;
+  --paper: #fbfaf8;
+  --line: #dfddd9;
+  --mono: Consolas,"Cascadia Mono","Courier New",monospace;
+  --sans: Inter,"Segoe UI","Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;
+  font-family: var(--sans);
+  color: var(--ink);
+  background: var(--paper);
+  font-size: 16px;
+}
+
+.gesp-handbook *, .gesp-handbook *::before, .gesp-handbook *::after {
+  box-sizing: border-box;
+}
+
+.gesp-handbook button, .gesp-handbook input {
+  font: inherit;
+  color: inherit;
+}
+
+.gesp-handbook button, .gesp-handbook a {
+  touch-action: manipulation;
+}
+
+.gesp-handbook button {
+  cursor: pointer;
+}
+
+.gesp-handbook button:focus-visible, .gesp-handbook a:focus-visible, .gesp-handbook summary:focus-visible, .gesp-handbook input:focus-visible {
+  outline: 3px solid #7264d8;
+  outline-offset: 4px;
+}
+
+.gesp-handbook a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.gesp-handbook button {
+  background: none;
+  border: 0;
+}
+
+.gesp-handbook h1, .gesp-handbook h2, .gesp-handbook h3, .gesp-handbook p {
+  margin: 0;
+}
+
+.gesp-handbook button:disabled {
+  cursor: default;
+}
+
+.gesp-handbook .wrap {
+  width: min(1240px,calc(100% - clamp(40px,10vw,160px)));
+  margin-inline: auto;
+}
+
+.gesp-handbook .top {
+  background: #fffefa;
+  border-bottom: 1px solid var(--line);
+}
+
+.gesp-handbook .top-inner {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  height: 72px;
+}
+
+.gesp-handbook .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  white-space: nowrap;
+}
+
+.gesp-handbook .brand b {
+  font: 800 23px/1 var(--sans);
+  letter-spacing: -1.3px;
+}
+
+.gesp-handbook .brand-cn {
+  font-weight: 650;
+  font-size: 17px;
+  margin-left: 1px;
+}
+
+.gesp-handbook .logo {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: #5746bd;
+  color: white;
+  font: 800 17px/1 var(--mono);
+  letter-spacing: -2px;
+  padding-right: 2px;
+  box-shadow: inset 0 -3px 0 #3c2e8f;
+}
+
+.gesp-handbook .main-nav {
+  display: flex;
+  align-self: stretch;
+  gap: 25px;
+  margin-left: 20px;
+}
+
+.gesp-handbook .main-nav button {
+  display: flex;
+  align-items: center;
+  position: relative;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.gesp-handbook .main-nav button[aria-current] {
+  color: var(--purple);
+}
+
+.gesp-handbook .main-nav button[aria-current]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--purple);
+  border-radius: 2px 2px 0 0;
+}
+
+.gesp-handbook .search-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+  background: #fff;
+  border: 1px solid #dcdad8;
+  border-radius: 9px;
+  padding: 8px 10px 8px 14px;
+  color: #595666;
+  font-size: 14px;
+}
+
+.gesp-handbook .lens {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  flex: none;
+  border: 1.8px solid currentColor;
+  border-radius: 50%;
+  position: relative;
+  margin-right: 2px;
+}
+
+.gesp-handbook .lens:after {
+  content: "";
+  position: absolute;
+  right: -4px;
+  bottom: -2px;
+  width: 6px;
+  height: 2px;
+  background: currentColor;
+  transform: rotate(45deg);
+  border-radius: 2px;
+}
+
+.gesp-handbook kbd {
+  font: 12px var(--mono);
+  border-radius: 4px;
+  padding: 3px 5px;
+  background: #f5f4f2;
+  border: 1px solid #e3e1df;
+  color: #77727f;
+  margin-left: 15px;
+}
+
+.gesp-handbook .handbook-content {
+  min-height: 72vh;
+  outline: none;
+}
+
+.gesp-handbook .hero {
+  margin-top: 26px;
+  display: grid;
+  grid-template-columns: 1.04fr 1fr;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid #d7d3e6;
+  border-radius: 20px;
+  background: #eeeaf8;
+  min-height: 310px;
+}
+
+.gesp-handbook .hero:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg,#f1eef9 0%,#f0ecf9 37%,transparent 68%),linear-gradient(#d8d2ed80 1px,transparent 1px),linear-gradient(90deg,#d8d2ed80 1px,transparent 1px);
+  background-size: auto,23px 23px,23px 23px;
+}
+
+.gesp-handbook .hero-copy {
+  padding: 30px 0 32px clamp(24px,3.5vw,54px);
+  align-self: center;
+  z-index: 1;
+}
+
+.gesp-handbook .hero-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #5c4a9b;
+  font-weight: 650;
+  font-size: 14px;
+}
+
+.gesp-handbook .hero-meta:before {
+  content: "";
+  display: inline-block;
+  width: 21px;
+  height: 3px;
+  background: #7868b7;
+  border-radius: 2px;
+}
+
+.gesp-handbook .hero h1 {
+  margin: 11px 0 11px;
+  font-size: clamp(36px,3.6vw,55px);
+  line-height: 1.19;
+  letter-spacing: -.062em;
+  color: #292437;
+  font-weight: 800;
+}
+
+.gesp-handbook .hero h1 span {
+  display: block;
+  color: #5945b6;
+  letter-spacing: -.05em;
+}
+
+.gesp-handbook .hero-copy p {
+  font-size: 16px;
+  line-height: 1.65;
+  color: #575263;
+  max-width: 460px;
+}
+
+.gesp-handbook .hero-actions {
+  margin-top: 20px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.gesp-handbook .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 9px 17px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.4;
+  border: 1px solid transparent;
+  min-height: 40px;
+}
+
+.gesp-handbook .btn.primary {
+  background: var(--purple);
+  border-color: #4c3aaa;
+  color: white;
+  box-shadow: 0 2px 0 #402f8a;
+}
+
+.gesp-handbook .btn.primary:hover {
+  background: var(--deep);
+}
+
+.gesp-handbook .btn.secondary {
+  background: #ffffffb8;
+  border-color: #cfc9de;
+  color: #4e455e;
+}
+
+.gesp-handbook .btn.secondary:hover {
+  background: white;
+}
+
+.gesp-handbook .book {
+  width: 16px;
+  height: 13px;
+  position: relative;
+  display: inline-flex;
+  gap: 1px;
+}
+
+.gesp-handbook .book:before, .gesp-handbook .book:after {
+  content: "";
+  border: 1.3px solid currentColor;
+  flex: 1;
+  border-radius: 2px 2px 1px 1px;
+  transform: skewY(7deg);
+}
+
+.gesp-handbook .book:after {
+  transform: skewY(-7deg);
+}
+
+.gesp-handbook .hero-figure {
+  margin: 0;
+  position: relative;
+  align-self: stretch;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  padding: 7px 22px 12px 0;
+  min-width: 0;
+}
+
+.gesp-handbook .hero-figure canvas {
+  display: block;
+  width: min(100%,465px);
+  aspect-ratio: 460/225;
+}
+
+.gesp-handbook .hero-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #625c78;
+  font-size: 13px;
+  flex-wrap: wrap;
+  margin-top: 1px;
+}
+
+.gesp-handbook .hero-controls>span {
+  margin-right: 2px;
+}
+
+.gesp-handbook .hero-controls button {
+  padding: 4px 9px;
+  border: 1px solid #cdc6dd;
+  border-radius: 6px;
+  background: #f7f4fb;
+  color: #5c546e;
+  font: 13px/1.4 var(--mono);
+}
+
+.gesp-handbook .hero-controls button[aria-pressed="true"] {
+  background: #51418b;
+  border-color: #51418b;
+  color: white;
+}
+
+.gesp-handbook .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.gesp-handbook .catalog {
+  margin-top: 37px;
+}
+
+.gesp-handbook .catalog-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.gesp-handbook .catalog-title {
+  display: flex;
+  align-items: baseline;
+  gap: 13px;
+}
+
+.gesp-handbook .catalog h2, .gesp-handbook .section-title {
+  font-size: clamp(25px,2.1vw,32px);
+  letter-spacing: -.045em;
+}
+
+.gesp-handbook .catalog-count {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.gesp-handbook .filters {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  background: #efeeeb;
+  border: 1px solid #e2e0db;
+  border-radius: 9px;
+}
+
+.gesp-handbook .filters button {
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 6px 14px;
+  line-height: 1.45;
+  font-size: 14px;
+  white-space: nowrap;
+  color: #65626c;
+}
+
+.gesp-handbook .filters button[aria-pressed="true"] {
+  color: #49399c;
+  background: #fff;
+  border-color: #dfdce6;
+  box-shadow: 0 1px 3px #201b3515;
+  font-weight: 700;
+}
+
+.gesp-handbook .cards {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 20px;
+  margin: 19px 0 45px;
+}
+
+.gesp-handbook .card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  border: 1px solid #dcdad6;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 2px 4px #2f284706;
+  transition: transform .17s,box-shadow .17s,border-color .17s;
+}
+
+.gesp-handbook .card:hover {
+  transform: translateY(-3px);
+  border-color: #bdb5d3;
+  box-shadow: 0 6px 16px #3324510e;
+}
+
+.gesp-handbook .card-visual {
+  position: relative;
+  border-bottom: 1px solid #28213311;
+  height: 117px;
+  background: var(--art-bg,#eeebfa);
+  overflow: hidden;
+}
+
+.gesp-handbook .card-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.gesp-handbook .chapter-code {
+  position: absolute;
+  left: 13px;
+  top: 11px;
+  border: 1px solid #38334627;
+  border-radius: 5px;
+  background: #ffffffa8;
+  padding: 3px 7px;
+  font: 600 12px/1.1 var(--mono);
+  letter-spacing: .04em;
+  color: #54505c;
+}
+
+.gesp-handbook .card-body {
+  padding: 16px 18px 14px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.gesp-handbook .card .card-title {
+  font-size: 21px;
+  line-height: 1.45;
+  letter-spacing: -.03em;
+}
+
+.gesp-handbook .card .card-description {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #635f68;
+  margin-top: 5px;
+  flex: 1;
+}
+
+.gesp-handbook .card-foot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 15px;
+  font-size: 13px;
+  color: #77727e;
+}
+
+.gesp-handbook .category {
+  color: var(--c,#5f4aaa);
+  background: var(--tag,#f1edff);
+  padding: 2px 8px;
+  border-radius: 5px;
+  font-weight: 600;
+}
+
+.gesp-handbook .card-foot .sep {
+  height: 10px;
+  width: 1px;
+  background: #d8d5db;
+}
+
+.gesp-handbook .footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  margin-top: 36px;
+  padding: 22px 0 30px;
+  gap: 12px;
+  color: #746f7b;
+  font-size: 13px;
+}
+
+.gesp-handbook .footer b {
+  color: var(--ink);
+}
+
+.gesp-handbook .crumb {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin: 27px 0;
+  color: #696370;
+  font-size: 14px;
+}
+
+.gesp-handbook .crumb button {
+  color: var(--purple);
+}
+
+.gesp-handbook .crumb i {
+  font-style: normal;
+  color: #b1aaba;
+}
+
+.gesp-handbook .reader {
+  display: grid;
+  grid-template-columns: 235px minmax(0,1fr);
+  gap: clamp(25px,4vw,64px);
+  align-items: start;
+}
+
+.gesp-handbook .side {
+  position: sticky;
+  top: 18px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 16px 10px;
+  background: white;
+}
+
+.gesp-handbook .side-title {
+  font-weight: 700;
+  font-size: 17px;
+  padding: 0 9px 10px;
+}
+
+.gesp-handbook .side button {
+  display: flex;
+  gap: 11px;
+  align-items: center;
+  padding: 7px 9px;
+  border-radius: 5px;
+  color: #645f6d;
+  font-size: 15px;
+}
+
+.gesp-handbook .side button[aria-current] {
+  color: var(--purple);
+  background: #eeebfa;
+  font-weight: 650;
+}
+
+.gesp-handbook .side button:hover {
+  background: #f5f3f7;
+}
+
+.gesp-handbook .side small {
+  font: 12px var(--mono);
+  color: #82798f;
+}
+
+.gesp-handbook .mobile-list {
+  display: none;
+}
+
+.gesp-handbook .article {
+  min-width: 0;
+  max-width: 890px;
+}
+
+.gesp-handbook .article-head {
+  background: #f0edf8;
+  border: 1px solid #dcd6ec;
+  border-radius: 14px;
+  padding: 25px 28px;
+  margin-bottom: 14px;
+}
+
+.gesp-handbook .article-head .meta, .gesp-handbook .section-meta {
+  color: #635194;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.gesp-handbook .article h1 {
+  font-size: clamp(32px,3vw,46px);
+  line-height: 1.25;
+  letter-spacing: -.055em;
+  margin: 7px 0 10px;
+}
+
+.gesp-handbook .article-head p, .gesp-handbook .lesson p {
+  font-size: 16px;
+  line-height: 1.85;
+}
+
+.gesp-handbook .article-head p {
+  color: #5b5566;
+}
+
+.gesp-handbook .lesson {
+  padding: 22px 2px 24px;
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 20px;
+}
+
+.gesp-handbook .lesson h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  flex-wrap: wrap;
+  font-size: 23px;
+  margin-bottom: 9px;
+  letter-spacing: -.025em;
+}
+
+.gesp-handbook .lesson h2 small {
+  font: 600 12px/1.3 var(--sans);
+  background: #f4e9d6;
+  color: #745022;
+  padding: 3px 7px;
+  border-radius: 4px;
+}
+
+.gesp-handbook .lesson p {
+  color: #494454;
+}
+
+.gesp-handbook .inline-code, .gesp-handbook code.inline {
+  font-family: var(--mono);
+  font-size: .93em;
+  background: #efeef2;
+  border: 1px solid #e2dfe6;
+  padding: .03em .24em;
+  border-radius: 4px;
+  overflow-wrap: anywhere;
+}
+
+.gesp-handbook .codebox {
+  border-radius: 11px;
+  background: #282635;
+  margin: 15px 0 0;
+  color: #f0ecf8;
+  overflow: hidden;
+}
+
+.gesp-handbook .code-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #312e40;
+  border-bottom: 1px solid #484356;
+  color: #cfc5e2;
+  font: 13px var(--mono);
+  padding: 7px 15px;
+}
+
+.gesp-handbook .copy {
+  color: #ddd6e9;
+  font: 13px var(--sans);
+  padding: 2px 4px;
+}
+
+.gesp-handbook .codebox pre {
+  margin: 0;
+  padding: 15px 17px;
+  overflow: auto;
+  line-height: 1.65;
+  font-size: 15px;
+  tab-size: 4;
+}
+
+.gesp-handbook .codebox code {
+  font: inherit;
+  font-family: var(--mono),"Microsoft YaHei UI",sans-serif;
+}
+
+.gesp-handbook .lesson p.tip {
+  background: #f2f0e8;
+  border-left: 3px solid #c2a567;
+  padding: 10px 13px;
+  margin-top: 14px;
+  font-size: 15px;
+  color: #554e44;
+}
+
+.gesp-handbook .lesson p.tip b {
+  margin-right: 7px;
+}
+
+.gesp-handbook .table-wrap {
+  overflow-x: auto;
+  margin: 16px 0 0;
+}
+
+.gesp-handbook .lesson table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  font-size: 15px;
+}
+
+.gesp-handbook .lesson th, .gesp-handbook .lesson td {
+  border: 1px solid var(--line);
+  padding: 9px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.gesp-handbook .lesson th {
+  background: #eeebf4;
+}
+
+.gesp-handbook .drill {
+  margin-top: 14px;
+  padding: 11px 13px;
+  border-radius: 8px;
+  background: #f1edf9;
+}
+
+.gesp-handbook .drill summary {
+  cursor: pointer;
+  line-height: 1.6;
+  color: #504282;
+}
+
+.gesp-handbook .drill p {
+  margin-top: 7px;
+}
+
+.gesp-handbook .next-topic {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 21px;
+}
+
+.gesp-handbook .next-topic button {
+  font-size: 15px;
+  color: var(--deep);
+  font-weight: 600;
+}
+
+.gesp-handbook .search-field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 15px;
+  border-radius: 8px;
+  border: 1px solid #b4a6d2;
+  color: var(--purple);
+}
+
+.gesp-handbook .search-field input {
+  border: 0;
+  outline: 0 !important;
+  min-width: 0;
+  flex: 1;
+  background: transparent;
+  font-size: 16px;
+}
+
+.gesp-handbook .dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 13px;
+}
+
+.gesp-handbook .dialog-head h2 {
+  font-size: 23px;
+}
+
+.gesp-handbook .close {
+  font-size: 25px;
+  padding: 2px 8px;
+  color: #645b70;
+}
+
+.gesp-handbook .dialog-head .close:hover {
+  background: #efedf2;
+  border-radius: 5px;
+}
+
+.gesp-handbook dialog {
+  width: min(580px,calc(100% - 28px));
+  border: 1px solid #d2ccd9;
+  border-radius: 16px;
+  padding: 20px;
+  background: #fffefa;
+  color: var(--ink);
+  box-shadow: 0 15px 70px #231e362e;
+}
+
+.gesp-handbook dialog::backdrop {
+  background: #25223168;
+}
+
+.gesp-handbook .search-results {
+  margin-top: 12px;
+  max-height: min(52vh,380px);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.gesp-handbook .search-result {
+  display: block;
+  padding: 10px 9px;
+  border-radius: 6px;
+}
+
+.gesp-handbook .search-result:hover, .gesp-handbook .search-result:focus-visible {
+  background: #f0edf7;
+}
+
+.gesp-handbook .search-result b {
+  display: block;
+  font-size: 16px;
+}
+
+.gesp-handbook .search-result small {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  color: #746d7b;
+}
+
+.gesp-handbook .search-empty {
+  font-size: 15px;
+  color: #635c6c;
+  padding: 16px 5px;
+}
+
+@container (min-width:1500px) {
+  .gesp-handbook .hero {
+    min-height: 330px;
+  }
+  .gesp-handbook .card-visual {
+    height: 134px;
+  }
+}
+
+@container (max-width:1000px) {
+  .gesp-handbook .wrap {
+    width: calc(100% - 48px);
+  }
+  .gesp-handbook .hero-copy {
+    padding-left: 30px;
+  }
+  .gesp-handbook .cards {
+    gap: 14px;
+  }
+  .gesp-handbook .reader {
+    grid-template-columns: 195px minmax(0,1fr);
+    gap: 24px;
+  }
+  .gesp-handbook .card-body {
+    padding: 14px;
+  }
+  .gesp-handbook .top-inner {
+    gap: 20px;
+  }
+  .gesp-handbook .main-nav {
+    margin-left: 4px;
+  }
+  .gesp-handbook .hero-copy p {
+    font-size: 15px;
+  }
+  .gesp-handbook .card .card-description {
+    font-size: 14px;
+  }
+}
+
+@container (max-width:780px) {
+  .gesp-handbook .cards {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+  .gesp-handbook .hero {
+    grid-template-columns: 1fr .95fr;
+  }
+  .gesp-handbook .hero-figure {
+    padding-right: 5px;
+  }
+  .gesp-handbook .hero-copy {
+    padding-left: 24px;
+  }
+  .gesp-handbook .hero-controls {
+    gap: 4px;
+  }
+  .gesp-handbook .filters button {
+    padding: 5px 10px;
+  }
+  .gesp-handbook .reader {
+    display: block;
+  }
+  .gesp-handbook .side {
+    display: none;
+  }
+  .gesp-handbook .mobile-list {
+    display: block;
+    margin: 0 0 14px;
+  }
+  .gesp-handbook .mobile-list summary {
+    font-weight: 600;
+    color: var(--purple);
+    cursor: pointer;
+  }
+  .gesp-handbook .mobile-list div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .gesp-handbook .mobile-list button {
+    padding: 4px 8px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    font-size: 14px;
+  }
+  .gesp-handbook .search-btn kbd {
+    display: none;
+  }
+  .gesp-handbook .hero {
+    min-height: 278px;
+  }
+  .gesp-handbook .main-nav {
+    gap: 16px;
+  }
+}
+
+@container (max-width:600px) {
+  .gesp-handbook .wrap {
+    width: calc(100% - 32px);
+  }
+  .gesp-handbook .top-inner {
+    height: 60px;
+    gap: 12px;
+  }
+  .gesp-handbook .brand {
+    gap: 6px;
+  }
+  .gesp-handbook .brand b {
+    font-size: 19px;
+  }
+  .gesp-handbook .brand-cn {
+    font-size: 14px;
+  }
+  .gesp-handbook .logo {
+    width: 30px;
+    height: 30px;
+    border-radius: 7px;
+    font-size: 15px;
+  }
+  .gesp-handbook .main-nav {
+    gap: 12px;
+    margin-left: auto;
+  }
+  .gesp-handbook .main-nav button {
+    font-size: 13px;
+  }
+  .gesp-handbook .search-btn {
+    padding: 8px;
+    margin: 0;
+    border: 0;
+    background: transparent;
+  }
+  .gesp-handbook .search-label {
+    display: none;
+  }
+  .gesp-handbook .hero {
+    margin-top: 15px;
+    grid-template-columns: 1fr;
+    border-radius: 15px;
+  }
+  .gesp-handbook .hero-copy {
+    padding: 23px 22px 2px;
+  }
+  .gesp-handbook .hero h1 {
+    font-size: 34px;
+    margin-top: 8px;
+    letter-spacing: -.055em;
+  }
+  .gesp-handbook .hero h1 span {
+    display: inline;
+    margin-left: 5px;
+  }
+  .gesp-handbook .hero-meta {
+    font-size: 13px;
+  }
+  .gesp-handbook .hero-copy p {
+    line-height: 1.6;
+    max-width: 360px;
+  }
+  .gesp-handbook .hero-actions {
+    margin-top: 13px;
+  }
+  .gesp-handbook .hero-figure {
+    padding: 0 16px 13px;
+  }
+  .gesp-handbook .hero-figure canvas {
+    width: min(100%,310px);
+  }
+  .gesp-handbook .hero-controls {
+    margin-top: -2px;
+  }
+  .gesp-handbook .hero:before {
+    background: linear-gradient(177deg,#f1eef9 0%,#f0ecf9 30%,transparent 72%),linear-gradient(#d8d2ed80 1px,transparent 1px),linear-gradient(90deg,#d8d2ed80 1px,transparent 1px);
+    background-size: auto,21px 21px,21px 21px;
+  }
+  .gesp-handbook .catalog {
+    margin-top: 23px;
+  }
+  .gesp-handbook .catalog-head {
+    gap: 11px;
+  }
+  .gesp-handbook .catalog-title {
+    gap: 9px;
+  }
+  .gesp-handbook .catalog-count {
+    font-size: 13px;
+  }
+  .gesp-handbook .cards {
+    gap: 12px;
+    margin-top: 13px;
+  }
+  .gesp-handbook .card-visual {
+    height: 87px;
+  }
+  .gesp-handbook .card-body {
+    padding: 11px;
+  }
+  .gesp-handbook .card .card-title {
+    font-size: 17px;
+  }
+  .gesp-handbook .card .card-description {
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  .gesp-handbook .card-foot {
+    margin-top: 10px;
+    gap: 5px;
+    font-size: 12px;
+    flex-wrap: wrap;
+  }
+  .gesp-handbook .category {
+    padding: 2px 5px;
+  }
+  .gesp-handbook .chapter-code {
+    top: 6px;
+    left: 6px;
+    font-size: 10px;
+    padding: 2px 4px;
+  }
+  .gesp-handbook .filters {
+    max-width: 100%;
+  }
+  .gesp-handbook .filters button {
+    padding: 5px 9px;
+    font-size: 13px;
+  }
+  .gesp-handbook .footer {
+    display: block;
+    line-height: 1.8;
+  }
+  .gesp-handbook .footer span {
+    display: block;
+  }
+  .gesp-handbook .article-head {
+    padding: 19px;
+  }
+  .gesp-handbook .lesson {
+    padding-block: 19px;
+  }
+  .gesp-handbook .lesson h2 {
+    font-size: 20px;
+  }
+  .gesp-handbook .crumb {
+    margin: 18px 0;
+  }
+  .gesp-handbook .codebox pre {
+    font-size: 14px;
+  }
+  .gesp-handbook .btn {
+    min-height: 36px;
+    padding: 7px 13px;
+  }
+  .gesp-handbook .search-field input {
+    font-size: 14px;
+  }
+}
+
+@container (max-width:430px) {
+  .gesp-handbook .cards {
+    grid-template-columns: 1fr;
+  }
+  .gesp-handbook .card {
+    display: grid;
+    grid-template-columns: 31% minmax(0,1fr);
+    min-height: 119px;
+  }
+  .gesp-handbook .card-visual {
+    height: 100%;
+    border-bottom: 0;
+    border-right: 1px solid #201b3513;
+  }
+  .gesp-handbook .card-art {
+    position: absolute;
+    inset: 0;
+  }
+  .gesp-handbook .card .card-description {
+    font-size: 14px;
+  }
+  .gesp-handbook .card .card-title {
+    font-size: 18px;
+  }
+  .gesp-handbook .card-foot {
+    margin-top: 8px;
+  }
+  .gesp-handbook .brand-cn {
+    display: none;
+  }
+  .gesp-handbook .hero h1 {
+    font-size: 31px;
+  }
+  .gesp-handbook .search-btn {
+    padding-right: 3px;
+  }
+  .gesp-handbook .top-inner {
+    gap: 16px;
+  }
+  .gesp-handbook .main-nav {
+    gap: 16px;
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .gesp-handbook *, .gesp-handbook *::after, .gesp-handbook *::before {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
+
+@container (max-width:600px) {
+  .gesp-handbook .hero h1 span {
+    display: inline-block;
+    white-space: nowrap;
+  }
+  .gesp-handbook .hero h1 {
+    line-height: 1.22;
+  }
+  .gesp-handbook .hero-art {
+    max-width: 100%;
+  }
+}
+
+@container (max-width:430px) {
+  .gesp-handbook .hero h1 span {
+    display: block;
+    margin-left: 0;
+  }
+  .gesp-handbook .hero-copy p {
+    max-width: 29em;
+  }
+}
+
+.gesp-handbook .qa-card .qa-code {
+  margin: 0 0 16px;
+}
+
+.gesp-handbook .lesson-nav {
+  padding: 12px 16px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+}
+
+.gesp-handbook .lesson-nav b {
+  display: block;
+  margin: 0 0 8px;
+  font-size: 15px;
+}
+
+.gesp-handbook .lesson-nav div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.gesp-handbook .lesson-nav button {
+  padding: 4px 8px;
+  border-radius: 5px;
+  background: #f4f1f8;
+  color: var(--deep);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.gesp-handbook .lesson-nav button:hover, .gesp-handbook .lesson-nav button.practice-jump {
+  background: #e9e3fa;
+}
+
+.gesp-handbook .lesson-link {
+  display: inline-block;
+  margin-top: 12px;
+  color: var(--deep);
+  font-size: 15px;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.gesp-handbook .lesson .table-wrap-text th, .gesp-handbook .lesson .table-wrap-text td {
+  white-space: normal;
+  vertical-align: top;
+  line-height: 1.6;
+}
+
+.gesp-handbook .row-demo {
+  margin-top: 16px;
+  padding: 16px;
+  background: #f4f0fa;
+  border: 1px solid #e3dbee;
+  border-radius: 12px;
+}
+
+.gesp-handbook .row-demo h3 {
+  font-size: 17px;
+  margin: 0 0 12px;
+}
+
+.gesp-handbook .row-demo-layout {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1.12fr);
+  gap: 13px;
+  align-items: stretch;
+}
+
+.gesp-handbook .lesson .row-demo table {
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 4px;
+  border: 1px solid #ddd6ea;
+  border-radius: 9px;
+  padding: 3px;
+  font: 14px var(--mono);
+}
+
+.gesp-handbook .lesson .row-demo th, .gesp-handbook .lesson .row-demo td {
+  text-align: center;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+}
+
+.gesp-handbook .lesson .row-demo th {
+  background: #f4f1f7;
+  color: #544a62;
+  font-weight: 600;
+}
+
+.gesp-handbook .lesson .row-demo th:first-child {
+  padding: 5px 1px;
+  white-space: normal;
+}
+
+.gesp-handbook .row-demo td button {
+  display: block;
+  width: 100%;
+  min-height: 36px;
+  padding: 4px;
+  border: 1px solid #e8e2ed;
+  border-radius: 5px;
+  background: #fff;
+  color: #3a3350;
+}
+
+.gesp-handbook .lesson .row-demo th[data-axis], .gesp-handbook .row-demo td button[data-axis] {
+  background: #ece7fb;
+}
+
+.gesp-handbook .row-demo td button:hover {
+  border-color: var(--purple);
+}
+
+.gesp-handbook .row-demo td button[aria-pressed="true"] {
+  background: var(--purple);
+  border-color: var(--deep);
+  color: #fff;
+  font-weight: bold;
+}
+
+.gesp-handbook .row-demo ol {
+  display: grid;
+  align-content: center;
+  gap: 7px;
+  margin: 0;
+  padding: 9px 10px 9px 30px;
+  background: #fff;
+  border-radius: 9px;
+  border: 1px solid #ddd6ea;
+  color: #4e455a;
+  font-size: 14px;
+}
+
+.gesp-handbook .row-demo li::marker {
+  color: var(--deep);
+  font-family: var(--mono);
+  font-weight: bold;
+}
+
+.gesp-handbook .row-demo li span, .gesp-handbook .row-demo output span {
+  margin-right: 7px;
+}
+
+.gesp-handbook .row-demo code {
+  font-family: var(--mono);
+  font-size: 14px;
+  color: #382e5b;
+  overflow-wrap: anywhere;
+}
+
+.gesp-handbook .row-demo output {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 9px 11px;
+  margin-top: 10px;
+  border-radius: 6px;
+  background: #e9e3fa;
+  color: #4f4081;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.gesp-handbook .topic-practice {
+  margin-top: 27px;
+  scroll-margin-top: 18px;
+}
+
+.gesp-handbook .topic-practice>header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.gesp-handbook .topic-practice>header h2 {
+  font-size: 22px;
+}
+
+.gesp-handbook .topic-practice .qa-topic {
+  margin-top: 12px;
+}
+
+@container (max-width:1050px) {
+  .gesp-handbook .row-demo-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@container (max-width:600px) {
+  .gesp-handbook .row-demo {
+    padding: 11px;
+  }
+  .gesp-handbook .row-demo ol {
+    font-size: 13px;
+  }
+  .gesp-handbook .row-demo code {
+    font-size: 13px;
+  }
+  .gesp-handbook .lesson-nav {
+    padding: 9px 10px;
+  }
+}
+
+.gesp-handbook .qa-page, .gesp-handbook .qa-topic {
+  --qa-ink: #292638;
+  --qa-purple: #5144b8;
+  --qa-border: #dedbd6;
+  --qa-muted: #64616d;
+  color: var(--qa-ink);
+}
+
+.gesp-handbook .qa-page {
+  padding: clamp(28px, 5vw, 60px) 0 clamp(24px, 4vw, 52px);
+}
+
+.gesp-handbook .qa-heading {
+  margin: 0 0 28px;
+}
+
+.gesp-handbook .qa-heading h1 {
+  margin: 0 0 12px;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.2;
+  letter-spacing: -.04em;
+}
+
+.gesp-handbook .qa-heading p {
+  margin: 0;
+  color: var(--qa-muted);
+  line-height: 1.75;
+}
+
+.gesp-handbook .qa-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(195px, 235px);
+  gap: 20px;
+  align-items: start;
+}
+
+.gesp-handbook .qa-paper, .gesp-handbook .qa-topic, .gesp-handbook .qa-index-card, .gesp-handbook .qa-results {
+  background: #fff;
+  border: 1px solid var(--qa-border);
+  border-radius: 18px;
+}
+
+.gesp-handbook .qa-card {
+  padding: clamp(18px, 3vw, 32px);
+}
+
+.gesp-handbook .qa-kicker {
+  margin: 0 0 14px;
+  color: var(--qa-purple);
+  font-size: .875rem;
+  font-weight: 700;
+}
+
+.gesp-handbook .qa-question {
+  margin: 0 0 20px;
+  font-size: clamp(1.12rem, 2.2vw, 1.4rem);
+  line-height: 1.65;
+  letter-spacing: -.018em;
+}
+
+.gesp-handbook .qa-question, .gesp-handbook .qa-answer-text, .gesp-handbook .qa-explanation {
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+
+.gesp-handbook .qa-card :is(.qa-question, .qa-answer-text, .qa-explanation) code {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-size: .94em;
+}
+
+.gesp-handbook .qa-options {
+  display: grid;
+  gap: 10px;
+}
+
+.gesp-handbook .qa-option {
+  appearance: none;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 14px;
+  min-height: 52px;
+  border: 1px solid var(--qa-border);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--qa-ink);
+  font: inherit;
+  line-height: 1.55;
+  text-align: left;
+  cursor: pointer;
+}
+
+.gesp-handbook .qa-option:not(:disabled):hover {
+  border-color: #8d82cb;
+  background: #f8f7fc;
+}
+
+.gesp-handbook .qa-option:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.gesp-handbook .qa-letter {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  color: #514d60;
+  background: #f2f0f2;
+  font: 600 .88rem/1 "Consolas", monospace;
+}
+
+.gesp-handbook .qa-option.qa-right {
+  border-color: #88b9a6;
+  background: #f3faf6;
+}
+
+.gesp-handbook .qa-right .qa-letter, .gesp-handbook .qa-row-result.is-correct {
+  color: #225742;
+  background: #dff0e7;
+}
+
+.gesp-handbook .qa-option.qa-wrong {
+  border-color: #d9a397;
+  background: #fff7f4;
+}
+
+.gesp-handbook .qa-wrong .qa-letter, .gesp-handbook .qa-row-result.is-wrong {
+  color: #843d30;
+  background: #f9e5df;
+}
+
+.gesp-handbook .qa-verdict {
+  font-weight: 650;
+  font-size: .8125rem;
+  color: #335d4c;
+}
+
+.gesp-handbook .qa-wrong .qa-verdict {
+  color: #843d30;
+}
+
+.gesp-handbook .qa-explanation {
+  padding: 14px 17px;
+  margin-top: 18px;
+  border-left: 3px solid #9c90d5;
+  background: #f6f4fc;
+  line-height: 1.75;
+}
+
+.gesp-handbook .qa-explanation strong {
+  color: var(--qa-purple);
+  font-size: .9rem;
+}
+
+.gesp-handbook .qa-explanation p {
+  margin: 4px 0 0;
+}
+
+.gesp-handbook .qa-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px clamp(18px, 3vw, 32px);
+  border-top: 1px solid var(--qa-border);
+}
+
+.gesp-handbook .qa-btn {
+  display: inline-grid;
+  place-items: center;
+  min-height: 42px;
+  padding: 8px 16px;
+  background: white;
+  border: 1px solid var(--qa-border);
+  color: var(--qa-ink);
+  border-radius: 8px;
+  font: inherit;
+  font-size: .92rem;
+  font-weight: 650;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.gesp-handbook .qa-btn:disabled {
+  color: #77727c;
+  background: #f3f2f2;
+  cursor: default;
+}
+
+.gesp-handbook .qa-primary:not(:disabled) {
+  background: var(--qa-purple);
+  border-color: var(--qa-purple);
+  color: white;
+}
+
+.gesp-handbook .qa-primary:not(:disabled):hover {
+  background: #43379d;
+}
+
+.gesp-handbook .qa-return {
+  margin: 0 auto;
+  color: var(--qa-purple);
+  font-size: .9rem;
+  text-underline-offset: .2em;
+}
+
+.gesp-handbook .qa-index-card {
+  padding: 20px 16px;
+}
+
+.gesp-handbook .qa-index-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.gesp-handbook .qa-index-head h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.gesp-handbook .qa-index-head span {
+  font-size: .8125rem;
+  color: var(--qa-muted);
+}
+
+.gesp-handbook .qa-progress {
+  display: block;
+  width: 100%;
+  height: 6px;
+  border: 0;
+  background: #ece9f0;
+  color: var(--qa-purple);
+  accent-color: var(--qa-purple);
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 14px 0 18px;
+}
+
+.gesp-handbook .qa-progress::-webkit-progress-bar {
+  background: #ece9f0;
+}
+
+.gesp-handbook .qa-progress::-webkit-progress-value {
+  background: var(--qa-purple);
+}
+
+.gesp-handbook .qa-progress::-moz-progress-bar {
+  background: var(--qa-purple);
+}
+
+.gesp-handbook .qa-indices {
+  display: grid;
+  grid-template-columns: repeat(5,minmax(0,1fr));
+  gap: 6px;
+}
+
+.gesp-handbook .qa-index {
+  position: relative;
+  border: 1px solid var(--qa-border);
+  border-radius: 6px;
+  min-width: 0;
+  min-height: 36px;
+  padding: 6px 0;
+  background: white;
+  color: var(--qa-ink);
+  font-size: .9rem;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.gesp-handbook .qa-index small {
+  position: absolute;
+  top: 0;
+  right: 2px;
+  font-size: .625rem;
+  line-height: 1;
+}
+
+.gesp-handbook .qa-index.qa-correct {
+  color: #225742;
+  background: #eef8f2;
+  border-color: #a6c9b7;
+}
+
+.gesp-handbook .qa-index.qa-incorrect {
+  color: #843d30;
+  background: #fdf0ec;
+  border-color: #debbaf;
+}
+
+.gesp-handbook .qa-index[aria-current] {
+  border: 2px solid var(--qa-purple);
+  font-weight: 700;
+}
+
+.gesp-handbook .qa-finish {
+  margin-top: 18px;
+}
+
+.gesp-handbook .qa-results {
+  margin-bottom: 18px;
+  padding: 22px clamp(18px, 3vw, 32px);
+}
+
+.gesp-handbook .qa-results h2 {
+  font-size: 1.3rem;
+  margin: 0 0 12px;
+}
+
+.gesp-handbook .qa-results ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.gesp-handbook .qa-results li {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 0;
+  border-top: 1px solid var(--qa-border);
+}
+
+.gesp-handbook .qa-row-result {
+  border-radius: 5px;
+  font-size: .8125rem;
+  padding: 2px 8px;
+  white-space: nowrap;
+}
+
+.gesp-handbook .qa-review {
+  justify-self: start;
+  padding: 4px 0;
+  background: none;
+  border: 0;
+  color: var(--qa-ink);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+
+.gesp-handbook .qa-review:hover, .gesp-handbook .qa-results button:hover {
+  text-decoration: underline;
+}
+
+.gesp-handbook .qa-results button {
+  color: var(--qa-purple);
+  font-size: .88rem;
+  text-underline-offset: .2em;
+}
+
+.gesp-handbook .qa-topic {
+  margin-top: 24px;
+}
+
+.gesp-handbook .qa-page :is(button,a):focus-visible, .gesp-handbook .qa-topic button:focus-visible {
+  outline: 3px solid #8d7ee3;
+  outline-offset: 2px;
+}
+
+@container (max-width: 1040px) {
+  .gesp-handbook .qa-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .gesp-handbook .qa-indices {
+    grid-template-columns: repeat(auto-fit,minmax(35px, 1fr));
+  }
+}
+
+@container (max-width: 540px) {
+  .gesp-handbook .qa-actions {
+    gap: 6px;
+  }
+  .gesp-handbook .qa-btn {
+    padding: 8px 12px;
+  }
+  .gesp-handbook .qa-indices {
+    grid-template-columns: repeat(5,minmax(0,1fr));
+  }
+  .gesp-handbook .qa-indices button {
+    min-height: 40px;
+  }
+  .gesp-handbook .qa-option {
+    grid-template-columns: 28px minmax(0,1fr);
+    gap: 6px 10px;
+  }
+  .gesp-handbook .qa-letter {
+    width: 27px;
+    height: 27px;
+  }
+  .gesp-handbook .qa-verdict {
+    grid-column: 2;
+  }
+  .gesp-handbook .qa-results li {
+    gap: 8px;
+  }
+}
+/* Keep the reference typography and layout inside the teaching application's scroll pane. */
+.gesp-handbook {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  overflow: auto;
+  container-type: inline-size;
+}
+.gesp-handbook .top-inner { row-gap: 4px; }
+.gesp-handbook .top-tools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+.gesp-handbook .level-select {
+  min-height: 36px;
+  padding: 6px 8px;
+  border: 1px solid #dcdad8;
+  border-radius: 8px;
+  color: #595666;
+  background: #fff;
+  font: 14px var(--sans);
+}
+.gesp-handbook .card { text-align: left; color: var(--ink); }
+.gesp-handbook .card-body { width: 100%; }
+.gesp-handbook .card-title { font-weight: 800; }
+.gesp-handbook .card-description { display: block; }
+.gesp-handbook .article-title { font-size: clamp(30px, 3vw, 46px); }
+.gesp-handbook .crumb button, .gesp-handbook .next-topic button { padding: 0; }
+.gesp-handbook .side button { text-align: left; width: 100%; }
+.gesp-handbook .article-head :focus { outline-offset: 2px; }
+.gesp-handbook .codebox {
+  margin: 15px 0 0;
+  color: #243247;
+  background: transparent;
+}
+.gesp-handbook .code-head {
+  color: #54496b;
+  background: #edeaf4;
+  border: 1px solid #dce3ec;
+  border-bottom: 0;
+}
+.gesp-handbook .code-head + div pre {
+  margin-top: 0;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+.gesp-handbook .copy { color: var(--deep); }
+.gesp-handbook dialog { margin: auto; max-height: 88vh; overflow: auto; }
+.gesp-handbook .related-question-dialog { width: min(860px, calc(100vw - 24px)); }
+.gesp-handbook .related-question-dialog .dialog-head { gap: 12px; }
+.gesp-handbook .search-result { width: 100%; text-align: left; }
+.gesp-handbook .coverage { color: var(--deep); }
+.gesp-handbook .evidence { margin-top: 20px; }
+.gesp-handbook .evidence .example-links { display: grid; gap: 8px; list-style: none; margin: 10px 0; }
+.gesp-handbook .example-links button {
+  display: grid;
+  gap: 3px;
+  width: 100%;
+  padding: 9px 13px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: #fff;
+  color: var(--deep);
+  text-align: left;
+}
+.gesp-handbook .example-links small, .gesp-handbook .archive-caption { color: var(--muted); }
+.gesp-handbook .question-archive summary {
+  cursor: pointer;
+  color: var(--deep);
+  font-weight: 650;
+}
+.gesp-handbook .archive-caption { margin: 6px 0 10px; font-size: 14px; }
+.gesp-handbook .archive-session { margin: 8px 0; }
+.gesp-handbook .archive-session h4 { margin: 0 0 6px; }
+.gesp-handbook .archive-session div, .gesp-handbook .connections div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.gesp-handbook .archive-session button, .gesp-handbook .connections button {
+  padding: 4px 7px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  color: var(--deep);
+  background: white;
+  font-size: 13px;
+}
+.gesp-handbook .connections { margin-top: 15px; display: grid; gap: 8px; }
+.gesp-handbook .connections h4 { width: 100%; }
+.gesp-handbook .qa-results .qa-review { text-decoration: none; }
+.gesp-handbook .qa-actions { flex-wrap: wrap; }
+.gesp-handbook .qa-heading p { color: var(--muted); }
+@container (max-width: 850px) {
+  .gesp-handbook .top-inner { gap: 14px; }
+  .gesp-handbook .top-tools { gap: 6px; }
+  .gesp-handbook .brand-cn { display: none; }
+}
+@container (max-width: 540px) {
+  .gesp-handbook .top-inner { height: auto; min-height: 58px; flex-wrap: wrap; gap: 5px 8px; padding-block: 8px; }
+  .gesp-handbook .main-nav { order: 2; width: 100%; margin: 0; min-height: 34px; }
+  .gesp-handbook .top-tools { margin-left: auto; }
+  .gesp-handbook .filters { flex-wrap: wrap; }
+}
+@container (max-width: 300px) {
+  .gesp-handbook .wrap { width: calc(100% - 16px); }
+  .gesp-handbook .hero-copy { padding: 16px 12px 2px; }
+  .gesp-handbook .hero h1 { font-size: 25px; }
+  .gesp-handbook .hero-actions { flex-wrap: wrap; }
+  .gesp-handbook .top-tools { margin-left: 0; }
+  .gesp-handbook .card { display: flex; }
+  .gesp-handbook .card-visual { height: 91px; }
+}
